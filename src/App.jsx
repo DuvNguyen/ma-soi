@@ -2149,7 +2149,7 @@ export default function App() {
     }
   };
 
-  const handleLynchPlayer = (playerId) => {
+  const executeLynch = (playerId, servantChoice = null) => {
     // Lưu snapshot trước khi treo cổ để hỗ trợ hoàn tác trọn vẹn mọi chuỗi chết phát sinh
     setPreLynchSnapshot({
       players: players.map(p => p instanceof Player ? p.toJSON() : p),
@@ -2174,7 +2174,29 @@ export default function App() {
       gameEndResult
     });
 
-    const result = game.lynchPlayer(playerId);
+    let workingGame = game;
+    let inheritedRole = null;
+    if (servantChoice) {
+      const inheritRes = game.inheritServantRole(servantChoice.servantId, servantChoice.newRoleId, { skipWinCheck: true });
+      if (inheritRes.success) {
+        workingGame = inheritRes.game;
+        inheritedRole = inheritRes.newRole;
+        if (inheritedRole && !rolesInGame.some(r => r.id === inheritedRole.id)) {
+          setRolesInGame(prev => [...prev, inheritedRole]);
+        }
+        const servantPlayer = players.find(p => p.id === servantChoice.servantId);
+        setGameDiary(prev => appendToDiary(prev, {
+          phase: `Ngày ${roundNumber}`,
+          type: 'day',
+          round: roundNumber,
+          logs: [
+            `🗝️ NGƯỜI HẦU KẾ THỪA: ${servantPlayer?.name || `Ghế #${servantChoice.servantId}`} đã lật bài trước khi hành quyết và lấy lá "${inheritedRole.name}" của ${servantChoice.victim.name} (#${servantChoice.victim.id}).`
+          ]
+        }));
+      }
+    }
+
+    const result = workingGame.lynchPlayer(playerId, { cardStolenByServant: Boolean(inheritedRole) });
     if (!result.success) return;
 
     const {
@@ -2284,31 +2306,20 @@ export default function App() {
       });
     }
 
-    // Kiểm tra Người Đầy Tớ Tận Tụy kế thừa vai nạn nhân vừa bị treo cổ
-    const livingServant = nextGame.players.find(p =>
-      p.isAlive &&
-      p.id !== playerId &&
-      ((p.currentRoleId || p.roleId) === 'nguoi-day-to-tan-tuy' || p.getRole()?.id === 'nguoi-day-to-tan-tuy')
-    );
-    const victimRole = target.getRole() || getRole(target.currentRoleId || target.roleId);
+    if (inheritedRole && servantChoice) {
+      const servantPlayer = players.find(p => p.id === servantChoice.servantId);
+      triggerHaptic('confirm');
+      setTimeout(() => {
+        showAlert({
+          title: '🗝️ ĐÃ KẾ THỪA VAI MỚI!',
+          message: `${servantPlayer?.name || `Ghế #${servantChoice.servantId}`} đã lấy lá và chính thức trở thành: ${inheritedRole.name}!\n\nHiệu ứng khi chết của lá cũ không kích hoạt cho ${servantChoice.victim.name}.`,
+          variant: 'cyan',
+          confirmText: 'Đã Trao Thẻ Mới ✓'
+        });
+      }, 150);
+    }
 
-    if (livingServant && victimRole && victimRole.id !== 'nguoi-day-to-tan-tuy') {
-      showConfirm({
-        title: '🗝️ NGƯỜI ĐẦY TỚ TẬN TỤY',
-        message: `Nạn nhân ${target.name} (#${target.id}) vừa bị xử tử trên giàn treo cổ mang vai trò "${victimRole.name}".\n\nNgười Đầy Tớ Tận Tụy (${livingServant.name} #${livingServant.id}) có muốn lật bài từ bỏ thân phận để KẾ THỪA vai trò "${victimRole.name}" không?`,
-        variant: 'cyan',
-        confirmText: `Kế Thừa "${victimRole.name}" 🗝️`,
-        cancelText: 'Giữ Nguyên Vai Đầy Tớ',
-        onConfirm: () => {
-          handleServantInheritRole(livingServant.id, victimRole.id, target);
-        },
-        onCancel: () => {
-          if (endResult) {
-            setGameEndResult(endResult);
-          }
-        }
-      });
-    } else if (endResult) {
+    if (endResult) {
       setGameEndResult(endResult);
       return;
     }
@@ -2351,51 +2362,38 @@ export default function App() {
     }
   };
 
-  const handleServantInheritRole = (servantId, newRoleId, victim) => {
-    const game = new WerewolfGame({
-      roundNumber,
-      isNight,
-      players,
-      deckRoleIds,
-      rolesInGameIds: rolesInGame.map(r => r.id),
-      nightState,
-      nightLogs,
-      gameDiary,
-      isVillageCursed,
-      wolfCanKillDouble,
-      gameEndResult
-    });
+  const handleLynchPlayer = (playerId) => {
+    const target = players.find(p => p.id === playerId && p.isAlive);
+    if (!target) return;
 
-    const res = game.inheritServantRole(servantId, newRoleId);
-    if (!res.success) return;
+    // Luật Người Hầu: quyết định lấy lá TRƯỚC khi người bị treo rời ván (bị khóa nếu Già Làng đã nguyền phe Dân)
+    const livingServant = !isVillageCursed
+      ? players.find(p =>
+          p.isAlive &&
+          p.id !== playerId &&
+          ((p.currentRoleId || p.roleId) === 'nguoi-day-to-tan-tuy' || getPlayerRole(p)?.id === 'nguoi-day-to-tan-tuy')
+        )
+      : null;
+    const victimRole = getPlayerRole(target);
 
-    setPlayers(res.game.players);
-    setGameEndResult(res.gameEndResult);
-
-    if (res.newRole && !rolesInGame.some(r => r.id === res.newRole.id)) {
-      setRolesInGame(prev => [...prev, res.newRole]);
+    if (livingServant && victimRole && victimRole.id !== 'nguoi-day-to-tan-tuy') {
+      showConfirm({
+        title: '🗝️ NGƯỜI ĐẦY TỚ TẬN TỤY',
+        message: `${target.name} (#${target.id}) sắp bị treo cổ (vai "${victimRole.name}").\n\nNgười Đầy Tớ Tận Tụy (${livingServant.name} #${livingServant.id}) có muốn lật bài lấy lá "${victimRole.name}" trước khi ${target.name} rời ván không?`,
+        variant: 'cyan',
+        confirmText: `Lấy Lá "${victimRole.name}" 🗝️`,
+        cancelText: 'Không Lấy (Treo Cổ Bình Thường)',
+        onConfirm: () => {
+          executeLynch(playerId, { servantId: livingServant.id, newRoleId: victimRole.id, victim: target });
+        },
+        onCancel: () => {
+          executeLynch(playerId, null);
+        }
+      });
+      return;
     }
 
-    const servantPlayer = players.find(p => p.id === servantId);
-    const dayServantEntry = {
-      phase: `Ngày ${roundNumber}`,
-      type: 'day',
-      round: roundNumber,
-      logs: [
-        `🗝️ NGƯỜI ĐẦY TỚ KẾ THỪA: ${servantPlayer?.name || `Ghế #${servantId}`} đã lật bài từ bỏ thân phận Người Đầy Tớ Tận Tụy và kế thừa vai "${res.newRole.name}" của ${victim.name} (#${victim.id}) vừa bị xử tử!`
-      ]
-    };
-    setGameDiary(prev => appendToDiary(prev, dayServantEntry));
-    triggerHaptic('confirm');
-
-    setTimeout(() => {
-      showAlert({
-        title: '🗝️ ĐÃ KẾ THỪA VAI MỚI!',
-        message: `${servantPlayer?.name || `Ghế #${servantId}`} đã chính thức trở thành: ${res.newRole.name}!\n\nThẻ Người Đầy Tớ Tận Tụy đã bị loại bỏ khỏi ván đấu. Quản trò vui lòng thu hồi thẻ cũ và trao thẻ mới cho người chơi.`,
-        variant: 'cyan',
-        confirmText: 'Đã Trao Thẻ Mới ✓'
-      });
-    }, 150);
+    executeLynch(playerId, null);
   };
 
   // Kị Sĩ Thách Đấu Quyết Đấu Ban Ngày (Kị Sĩ lật bài 1 lần duy nhất)

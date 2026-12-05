@@ -1580,6 +1580,64 @@ console.log('🧪 Starting Phase 1 Domain Model & Strategy Tests...\n');
       console.log('✅ Test 72: Role Completeness Standard for Oan Nhân (Scapegoat) verified.');
     }
 
-    console.log('\n🎉 ALL 72 DOMAIN ENGINE TESTS PASSED PERFECTLY!\n');
+    // 73. Test Devoted Servant (Người Hầu) stealing card BEFORE lynch cancels victim card death effects
+    {
+      const servantP = new Player({ id: 701, name: 'Người Hầu', roleId: 'nguoi-day-to-tan-tuy', isAlive: true });
+      const elderP = new Player({ id: 702, name: 'Già Làng', roleId: 'gia-lang', isAlive: true, elderLives: 2 });
+      const hunterP = new Player({ id: 703, name: 'Thợ Săn', roleId: 'tho-san', isAlive: true });
+      const wolfP = new Player({ id: 704, name: 'Sói', roleId: 'soi-thuong', isAlive: true });
+      const villagerP = new Player({ id: 705, name: 'Dân', roleId: 'dan-lang', isAlive: true });
+
+      const gameElder = new WerewolfGame({
+        roundNumber: 1,
+        isNight: false,
+        players: [servantP, elderP, hunterP, wolfP, villagerP],
+        rolesInGameIds: ['nguoi-day-to-tan-tuy', 'gia-lang', 'tho-san', 'soi-thuong', 'dan-lang']
+      });
+
+      // A. Servant steals Elder before Elder is lynched -> no Village Curse
+      const inheritElder = gameElder.inheritServantRole(701, 'gia-lang', { skipWinCheck: true });
+      assert.strictEqual(inheritElder.success, true);
+      const lynchElder = inheritElder.game.lynchPlayer(702, { cardStolenByServant: true });
+      assert.strictEqual(lynchElder.elderCurseTriggered, false, 'Village curse must NOT trigger when Servant steals Elder card before lynch');
+      assert.strictEqual(lynchElder.game.isVillageCursed, false);
+      assert.strictEqual(lynchElder.game.getPlayer(701).getRole().id, 'gia-lang');
+      assert.strictEqual(lynchElder.game.getPlayer(701).elderLives, 2);
+
+      // B. Servant steals Hunter before Hunter is lynched -> lynched Hunter does NOT shoot
+      const gameHunter = new WerewolfGame({
+        roundNumber: 1,
+        isNight: false,
+        players: [servantP, hunterP, wolfP, villagerP, new Player({ id: 706, name: 'Dân 2', roleId: 'dan-lang', isAlive: true })],
+        rolesInGameIds: ['nguoi-day-to-tan-tuy', 'tho-san', 'soi-thuong', 'dan-lang']
+      });
+      const inheritHunter = gameHunter.inheritServantRole(701, 'tho-san', { skipWinCheck: true });
+      const lynchHunter = inheritHunter.game.lynchPlayer(703, { cardStolenByServant: true });
+      assert.strictEqual(lynchHunter.hunterTrigger, null, 'Lynched victim must NOT trigger Hunter shot after Servant steals Hunter card');
+      assert.strictEqual(lynchHunter.game.getPlayer(701).getRole().id, 'tho-san');
+
+      // C. Servant steals last Wolf before Wolf is lynched -> game continues (Servant is now Wolf)
+      const gameWolf = new WerewolfGame({
+        roundNumber: 1,
+        isNight: false,
+        players: [
+          servantP,
+          wolfP,
+          villagerP,
+          new Player({ id: 707, name: 'Dân 2', roleId: 'dan-lang', isAlive: true }),
+          new Player({ id: 708, name: 'Dân 3', roleId: 'dan-lang', isAlive: true })
+        ],
+        rolesInGameIds: ['nguoi-day-to-tan-tuy', 'soi-thuong', 'dan-lang']
+      });
+      const inheritWolf = gameWolf.inheritServantRole(701, 'soi-thuong', { skipWinCheck: true });
+      assert.strictEqual(inheritWolf.game.gameEndResult, null, 'skipWinCheck must prevent premature win evaluation before lynched Wolf leaves');
+      const lynchWolf = inheritWolf.game.lynchPlayer(704, { cardStolenByServant: true });
+      assert.strictEqual(lynchWolf.gameEndResult, null, 'Game must continue because Servant inherited the last Wolf role');
+      assert.strictEqual(lynchWolf.game.getPlayer(701).getRole().id, 'soi-thuong');
+
+      console.log('✅ Test 73: Devoted Servant (Người Hầu) pre-lynch card steal verified.');
+    }
+
+    console.log('\n🎉 ALL 73 DOMAIN ENGINE TESTS PASSED PERFECTLY!\n');
   });
 }

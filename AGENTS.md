@@ -52,6 +52,12 @@ This project is indexed by GitNexus as **ma-soi** (939 symbols, 1957 relationshi
 
 # Project Core Rules
 
+## Core Product Philosophy: Real-Life GM Assistant (Mandatory)
+
+- **Purpose**: This app is a **GM Assistant & Memory Tool** to help the Game Master (Quản trò) track and remember real-life Werewolf game details easily — **NOT** a player-facing game or strict rule enforcer.
+- **Full Transparency for the GM**: Never hide actual game state or events from the GM in the UI. For example, do **not** hide who the Werewolves targeted on the Witch step even if the target was Protected or Cursed — the GM needs to see the full truth and will decide what to announce or signal to players in real life by voice/gesture.
+- **Flexible & Non-Restrictive**: Support the GM in recording real-life events, handling edge cases, and recovering from mistakes (Undo/Edit) without over-restricting or replacing the GM's real-life judgment.
+
 ## Mandatory GitNexus Usage
 
 Always use GitNexus when performing any of the following:

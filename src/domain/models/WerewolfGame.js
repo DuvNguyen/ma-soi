@@ -264,13 +264,14 @@ export class WerewolfGame {
   /**
    * Xử lý biểu quyết treo cổ người chơi ban ngày
    */
-  lynchPlayer(playerId) {
+  lynchPlayer(playerId, options = {}) {
+    const { cardStolenByServant = false } = options;
     const target = this.getPlayer(playerId);
     if (!target || !target.isAlive) {
       return { success: false, reason: 'Người chơi không tồn tại hoặc đã qua đời' };
     }
 
-    const targetRole = target.getRole();
+    const targetRole = cardStolenByServant ? null : target.getRole();
 
     // 1. Thiên Sứ (Angel) bị treo cổ Ngày 1 -> Thắng ngay lập tức
     if (targetRole?.id === 'thien-su' && this.roundNumber === 1) {
@@ -407,7 +408,7 @@ export class WerewolfGame {
       lynchedTodayPlayerId: playerId,
       isVillageCursed,
       wolfCanKillDouble,
-      gameEndResult: gameEndResult || this.gameEndResult
+      gameEndResult: cardStolenByServant ? gameEndResult : (gameEndResult || this.gameEndResult)
     });
 
     return {
@@ -433,7 +434,8 @@ export class WerewolfGame {
   /**
    * Kế thừa vai trò cho Người Đầy Tớ Tận Tụy khi có người chơi bị treo cổ
    */
-  inheritServantRole(servantId, targetRoleId) {
+  inheritServantRole(servantId, targetRoleId, options = {}) {
+    const { skipWinCheck = false } = options;
     const servant = this.getPlayer(servantId);
     if (!servant || !servant.isAlive) {
       return { success: false, reason: 'Người đầy tớ không tồn tại hoặc đã qua đời' };
@@ -463,7 +465,7 @@ export class WerewolfGame {
       return p;
     });
 
-    const winResult = checkGameEnd(updatedPlayers);
+    const winResult = skipWinCheck ? { isEnded: false } : checkGameEnd(updatedPlayers);
     const gameEndResult = winResult.isEnded ? winResult : null;
 
     const nextGame = this.clone({
