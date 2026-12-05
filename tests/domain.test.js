@@ -764,7 +764,7 @@ console.log('🧪 Starting Phase 1 Domain Model & Strategy Tests...\n');
     assert.strictEqual(newServant.currentRoleId, 'soi-thuong');
     assert.strictEqual(newServant.originalRoleId, 'nguoi-day-to-tan-tuy');
     assert.strictEqual(newServant.isWolf(), true, 'Servant transformed into Werewolf');
-    assert.strictEqual(newServant.isCursedWolf, true, 'Servant marked as cursed wolf');
+    assert.strictEqual(newServant.isCursedWolf, false, 'Servant keeps inherited wolf role without cursed-wolf override');
     assert.strictEqual(inheritRes.gameEndResult, null, 'Game did not end because 1 wolf vs 2 villagers');
 
     // Servant inheriting Elder gets 2 lives
@@ -1184,7 +1184,7 @@ console.log('🧪 Starting Phase 1 Domain Model & Strategy Tests...\n');
     console.log('✅ Test 60: Người Gọi Hồn (nguoi-goi-hon) cemetery empty exclusion verified.');
 
     // --- TEST 61: Nguyệt Nữ (nguyet-nu) Moon Priestess silence step seal & validation bypass ---
-    assert.ok(nightViewSource.includes("const isCurrentRoleSilencedByMoon = !isWolfStep && roleHolders.some(p => p.id === nightState?.silencedPlayerId && !nightState?.moonPriestessSkipped);"), 'NightPhaseView tính toán nhân vật bị phong ấn bởi Nguyệt Nữ');
+    assert.ok(nightViewSource.includes("const isCurrentRoleSilencedByMoon = !isWolfStep && currentRole?.id !== 'bao-ve' && roleHolders.some(p => p.id === nightState?.silencedPlayerId && !nightState?.moonPriestessSkipped);"), 'NightPhaseView tính toán nhân vật bị phong ấn bởi Nguyệt Nữ');
     assert.ok(nightViewSource.includes("if (isCurrentRoleSilencedByMoon) {\n      return {\n        isValid: true,\n        message: 'Người giữ vai này đã bị Nguyệt Nữ phong ấn năng lực đêm nay',"), 'Tự động mở khóa validation bước đêm khi nhân vật bị Nguyệt Nữ phong ấn');
     const headerSource = fs.readFileSync('src/components/night/NightStepHeader.jsx', 'utf8');
     assert.ok(headerSource.includes('BỊ NGUYỆT NỮ PHONG ẤN NĂNG LỰC ĐÊM NAY'), 'NightStepHeader hiển thị banner phong ấn của Nguyệt Nữ');

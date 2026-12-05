@@ -130,7 +130,13 @@ export class WerewolfGame {
     let isVillageCursed = rawResult.elderKilledByWitch ? true : this.isVillageCursed;
     let nextNightState = { ...this.nightState };
 
-    // 1. Hoàn trả bình cứu cho Phù Thủy nếu Bảo Vệ đỡ đòn thành công
+    // 1. Tiêu hao & hoàn trả bình Phù Thủy khi kết thúc đêm
+    if (nightActions.witchSaved && !this.isVillageCursed) {
+      nextNightState.witchHasHeal = false;
+    }
+    if (nightActions.witchPoisonTargetId && !this.isVillageCursed) {
+      nextNightState.witchHasPoison = false;
+    }
     if (rawResult.refundWitchHeal) {
       nextNightState.witchHasHeal = true;
     }
@@ -170,6 +176,9 @@ export class WerewolfGame {
     }
     if (nightActions.puppeteerTargetId && !nightActions.puppeteerSkipped) {
       nextNightState.puppeteerUsed = true;
+    }
+    if (nightActions.fireWolfTargetId && !nightActions.fireWolfSkipped) {
+      nextNightState.fireWolfBurnCount = (nextNightState.fireWolfBurnCount || 0) + 1;
     }
 
     // 4. Kiểm tra Cảnh Sát Trưởng tử trận trong đêm
@@ -440,8 +449,6 @@ export class WerewolfGame {
           originalRoleId: p.originalRoleId || 'nguoi-day-to-tan-tuy',
           currentRoleId: targetRoleId,
           roleId: targetRoleId,
-          isCursedWolf: isWolf ? true : p.isCursedWolf,
-          curseNight: isWolf ? this.roundNumber : p.curseNight,
           elderLives: targetRoleId === 'gia-lang' ? 2 : p.elderLives
         });
         return updated.recordHistory ? updated.recordHistory({
@@ -501,8 +508,8 @@ export class WerewolfGame {
       updatedPlayers = updatedPlayers.map(p => p.id === targetId ? deadTarget : p);
       logs.push(`🗡️ BÁO THÙ THÀNH CÔNG: Kẻ Báo Thù (${avenger.name}) đã chỉ điểm chính xác kẻ thù đối nghịch (${target.name} #${target.id})! Nạn nhân đã bị trừng phạt gục chết tại chỗ!`);
       if (deadTarget.isSheriff) deadSheriff = deadTarget;
-      if (deadTarget.getRole()?.id === 'soi-con') wolfCanKillDouble = true;
-      if (deadTarget.getRole()?.id === 'tho-san' && !this.isVillageCursed) hunterTrigger = deadTarget;
+      if (deadTarget.getRole()?.id === 'soi-con' || (deadTarget.getRole()?.id === 'anh-em-soi' && !deadTarget.isLittleBrother)) wolfCanKillDouble = true;
+      if (deadTarget.getRole()?.id === 'tho-san' && !this.isVillageCursed && !deadTarget.isPowerBurned) hunterTrigger = deadTarget;
 
       // Lover cascade
       if (deadTarget.loverId) {
@@ -512,7 +519,8 @@ export class WerewolfGame {
           updatedPlayers = updatedPlayers.map(p => p.id === deadPartner.id ? deadPartner : p);
           loverPartnerDied = deadPartner;
           if (deadPartner.isSheriff) deadSheriff = deadPartner;
-          if (deadPartner.getRole()?.id === 'tho-san' && !this.isVillageCursed) hunterTrigger = deadPartner;
+          if (deadPartner.getRole()?.id === 'soi-con' || (deadPartner.getRole()?.id === 'anh-em-soi' && !deadPartner.isLittleBrother)) wolfCanKillDouble = true;
+          if (deadPartner.getRole()?.id === 'tho-san' && !this.isVillageCursed && !deadPartner.isPowerBurned) hunterTrigger = deadPartner;
         }
       }
 
@@ -569,7 +577,6 @@ export class WerewolfGame {
           originalRoleId: 'anh-tu',
           currentRoleId: inheritRoleId,
           roleId: inheritRoleId,
-          isCursedWolf: isWolf ? true : p.isCursedWolf,
           elderLives: inheritRoleId === 'gia-lang' ? 2 : p.elderLives
         });
         const recorded = updated.recordHistory ? updated.recordHistory({
@@ -682,9 +689,9 @@ export class WerewolfGame {
     // Cascade 2: Kiểm tra toàn bộ nạn nhân cho Cảnh Trưởng, Thợ Săn, Sói Con, Ảnh Tử, Đứa Trẻ Hoang Dã
     casualties.forEach(deadP => {
       if (deadP.isSheriff) deadSheriff = deadP;
-      if (deadP.getRole()?.id === 'soi-con') {
+      if (deadP.getRole()?.id === 'soi-con' || (deadP.getRole()?.id === 'anh-em-soi' && !deadP.isLittleBrother)) {
         wolfCanKillDouble = true;
-        logs.push(`🐺 SÓI CON (${deadP.name}) ĐÃ CHẾT! Bầy Ma Sói cuồng nộ: Đêm tiếp theo bầy Sói được cắn 2 người!`);
+        logs.push(`🐺 ${deadP.getRole()?.id === 'anh-em-soi' ? 'SÓI ANH' : 'SÓI CON'} (${deadP.name}) ĐÃ CHẾT! Bầy Ma Sói cuồng nộ: Đêm tiếp theo bầy Sói được cắn 2 người!`);
       }
       if (deadP.getRole()?.id === 'tho-san' && !this.isVillageCursed && !deadP.isPowerBurned) {
         hunterTrigger = deadP;

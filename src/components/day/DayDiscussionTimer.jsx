@@ -87,7 +87,7 @@ export default function DayDiscussionTimer({
                 Bị Câm Lặng: #{silencedPlayer.id} {silencedPlayer.name}
               </h4>
               <p className="text-xs text-purple-300/80 mt-0.5">
-                Bị Nguyệt Nữ khóa miệng trong đêm. Người chơi này bị cấm phát biểu trong suốt ngày hôm nay!
+                Bị Nguyệt Nữ khóa phép trong đêm qua. Toàn bộ năng lực ban đêm của người chơi này đã bị vô hiệu hóa!
               </p>
             </div>
           </div>

@@ -1,5 +1,25 @@
 # Session Handover - Werewolf Moderator Web App
 
+> [!IMPORTANT]
+> **Handover Reading Rule (Token-Saving)**:
+> When starting a new session and reading this handover, **only read the first ~60–100 lines** (the latest section at the top) first. Only read further lines in small chunks if you need older historical context or detect that the relevant logic/context is cut off.
+
+## 0. Phiên Mới Nhất (Branch `fix/role-conflicts-and-ux`) — Vá Xung Đột Role & Chuẩn Hóa Triết Lý GM Assistant
+- **Quyết Định Thiết Kế & Phạm Vi**:
+  - **Loại bỏ `canh-sat-characters` (`Cảnh Sát`)** khỏi [roles.js](file:///projects/werewolf/src/data/roles.js) vì trùng lặp với `canh-sat-truong` (`Cảnh Sát Trưởng`).
+  - **Giữ nguyên UI `cao` (`Cáo`)** với 2 nút thủ công `SOI RA SÓI` / `KHÔNG RA SÓI` (không tự tính 2 người ngồi cạnh vì bàn chơi thực tế ngồi lộn xộn; app đóng vai trò hỗ trợ Quản trò ghi nhận sự kiện, không thay thế Quản trò).
+- **Các Lỗi Logic & UI Đã Vá**:
+  - **Sói Con / Sói Anh cuồng nộ (`wolfCanKillDouble`)**: Xóa bỏ lệnh reset nhầm `setWolfCanKillDouble(false)` trong `handleAdvanceToNight` ([App.jsx](file:///projects/werewolf/src/App.jsx)) vì `WerewolfGame.resolveNight()` đã tự reset sau khi đêm kết thúc.
+  - **Phù Thủy, Sói Lửa, Người Múa Rối (Cho phép sửa sai trong đêm)**: Dời việc trừ `witchHasHeal`, `witchHasPoison`, `fireWolfBurnCount` từ `handleSaveAction` sang `WerewolfGame.resolveNight()` ([WerewolfGame.js](file:///projects/werewolf/src/domain/models/WerewolfGame.js)), và bỏ gán sớm `puppeteerUsed` khi mới chạm ghế.
+  - **Tiên Tri validation**: Sửa `nightState.seerTargetId` ➔ `nightState.seerCheckedId` trong [NightPhaseView.jsx](file:///projects/werewolf/src/components/NightPhaseView.jsx).
+  - **Người Múa Rối (`puppeteerTargetId`)**: Đồng bộ mục tiêu Sói bị thao túng cho [NightWitchStep.jsx](file:///projects/werewolf/src/components/night/NightWitchStep.jsx), [NightSeerStep.jsx](file:///projects/werewolf/src/components/night/NightSeerStep.jsx), [NightSummaryStep.jsx](file:///projects/werewolf/src/components/night/NightSummaryStep.jsx), `soi-lon-xau-xa` và nhật ký đêm.
+  - **Kế thừa / Tráo vai phe Sói**: Bỏ gán nhầm `isCursedWolf: true` trong `inheritServantRole`, `_checkShadowInheritance`, `resolveNightPhase` (Shadow), `thief_swap`, `actor_swap` để không biến Sói Con / Sói Trắng thành `Sói Bị Nguyền`.
+  - **Dược Sĩ & Kẻ Đốt Nhà**: Tách `killedByWolfIds` / `killedByOtherIds` trong [gameLogic.js](file:///projects/werewolf/src/utils/gameLogic.js) để Bình Hồi Phục & ngọn lửa không xóa nhầm cái chết từ thế lực khác; reset `isAsleepByApothecary = false` khi sang đêm mới.
+  - **Nguyệt Nữ (`nguyet-nu`)**: Miễn trừ `bao-ve` khỏi `isCurrentRoleSilencedByMoon`, thực thi khóa phép đêm trong `resolveNightPhase`, và sửa text ở [DayDiscussionTimer.jsx](file:///projects/werewolf/src/components/day/DayDiscussionTimer.jsx) (khóa phép đêm, không phải cấm nói ban ngày).
+  - **Kẻ Báo Thù & Kị Sĩ**: Bổ sung kích hoạt cuồng nộ khi Sói Anh chết bởi Kị Sĩ/Kẻ Báo Thù và kiểm tra `!deadTarget.isPowerBurned` cho Thợ Săn trong `avengerRetaliate`.
+  - **RoleHolderBanner**: Dùng `WOLF_ROLE_IDS` thay cho mảng cứng 4 Sói.
+- **Kiểm Thử**: `npm test` (72/72 domain tests + E2E + API) & `npm run build` **PASS 100%**.
+
 ## 1. Tổng Quan Tiến Độ & Tính Năng Đã Triển Khai
 - **Hoàn Tất Giai Đoạn 3: Tái Cấu Trúc Kiến Trúc & Module Hóa [NightPhaseView.jsx](file:///projects/werewolf/src/components/NightPhaseView.jsx) (Từ 2,282 dòng ➔ 595 dòng)**:
   - **Tách Component Theo Đơn Nhiệm (Single Responsibility Principle)** vào thư mục `src/components/night/`:

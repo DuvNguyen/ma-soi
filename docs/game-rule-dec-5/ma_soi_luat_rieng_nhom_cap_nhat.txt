@@ -1,0 +1,538 @@
+================================================================
+MA SÓI - 14 VAI VÀ LUẬT RIÊNG CỦA NHÓM
+Cập nhật: 05/12/2026
+Dành cho quản trò và người chơi, bàn 14-17 người
+================================================================
+
+Nếu lá bài in sẵn khác với tài liệu này thì ưu tiên tài liệu này.
+
+Danh sách vai:
+   1. Sói thường            8. Thợ Săn
+   2. Sói Quỷ               9. Cáo
+   3. Dân Làng             10. Thần Gấu
+   4. Hai Chị Em           11. Già Làng
+   5. Tiên Tri             12. Hiệp Sĩ Già
+   6. Phù Thủy             13. Cupid
+   7. Bảo Vệ               14. Người Hầu
+Cuối tài liệu: QUY TẮC CỦA QUẢN TRÒ.
+
+Quy ước chung của nhóm (áp dụng cho mọi vai bên dưới):
+  - Người bị loại KHÔNG lật bài, dù chết ban ngày hay ban đêm,
+    vì bất kỳ nguyên nhân nào.
+  - Người bị Sói Quỷ nguyền được tính là Sói kể từ lúc chuyển hóa.
+
+
+================================================================
+1. SÓI THƯỜNG (Werewolf)
+================================================================
+Phe: Sói
+Hoạt động: mỗi đêm, cùng đàn Sói.
+
+MÔ TẢ
+  - Khi quản trò gọi, toàn bộ Sói còn sống mở mắt và nhận mặt đồng
+    đội.
+  - Đàn Sói thống nhất chọn một người ngoài đàn làm mục tiêu cắn.
+  - Sói thường không có kỹ năng riêng. Vai trò là tham gia chọn mục
+    tiêu và thắng cùng phe Sói.
+  - Ban ngày Sói sinh hoạt, tranh luận và bỏ phiếu như mọi người
+    chơi khác.
+
+LƯU Ý
+  - Không được công khai danh tính đồng đội.
+  - Nếu Sói Quỷ dùng lời nguyền, mục tiêu được chọn sẽ chuyển phe
+    bí mật thay vì chết vì cú cắn đó (xem mục 2).
+  - Người bị nguyền từ đêm kế tiếp thức cùng đàn Sói, nên Sói
+    thường sẽ nhận ra đồng đội mới ở lượt Sói.
+  - Cách xét thắng của Sói: xem phần "Điểm cần chốt" cuối tài liệu.
+
+
+================================================================
+2. SÓI QUỶ (Cursed Wolf-Father)
+================================================================
+Phe: Sói
+Hoạt động: mỗi đêm cùng đàn Sói, và có một lần dùng lời nguyền
+trong cả ván.
+
+MÔ TẢ
+  - Sói Quỷ tham gia chọn mục tiêu cắn cùng đàn như Sói thường.
+  - Diễn biến một đêm có nguyền:
+      1. Đàn Sói (Sói thường + Sói Quỷ) thức dậy, thống nhất chọn
+         mục tiêu rồi nhắm mắt.
+      2. Quản trò gọi RIÊNG Sói Quỷ. Sói Quỷ bí mật quyết định có
+         nguyền hay không, lên đúng mục tiêu vừa được chọn.
+      3. Nếu nguyền: người đó KHÔNG chết. Người đó chuyển sang phe
+         Sói, mất toàn bộ kỹ năng của vai cũ và từ đêm kế tiếp thức
+         dậy cùng đàn Sói.
+      4. Quản trò báo riêng cho người bị nguyền biết họ đã sang
+         phe Sói. Không thông báo cho làng, không tiết lộ vai cũ.
+  - Đây là luật riêng của nhóm: người bị nguyền MẤT kỹ năng vai
+    cũ (luật gốc thì giữ).
+
+LƯU Ý
+  - Chỉ nguyền được một lần trong cả ván, và chỉ lên người mà đàn
+    Sói vừa chọn.
+  - Bảo Vệ không ngăn được lời nguyền. Bình cứu của Phù Thủy không
+    giải được lời nguyền.
+  - Sói Quỷ không bị mất kỹ năng khi phe Dân mất kỹ năng.
+  - Quản trò vẫn gọi Sói Quỷ mỗi đêm, kể cả sau khi đã nguyền xong.
+  - Quản trò ghi riêng danh tính người đã chuyển hóa trong sổ.
+
+  Ảnh hưởng của lời nguyền lên từng vai
+  (nguyên tắc: kỹ năng và trạng thái đi theo lá hiện tại; người bị
+  nguyền thành Sói không kỹ năng)
+    - Tiên Tri, Bảo Vệ: được gọi TRƯỚC lượt Sói nên lượt đêm đó đã
+      xong, hiệu ứng đã hoàn tất vẫn giữ. Từ đêm sau mất kỹ năng.
+    - Phù Thủy, Cáo: được gọi SAU lượt Sói nên bị nguyền đêm nào
+      thì mất luôn lượt đêm đó. Quản trò vẫn gọi lượt như thường,
+      dừng như thật và báo riêng cho người đó biết đã bị nguyền.
+    - Phù Thủy mất cả hai bình, kể cả bình chưa dùng.
+    - Thợ Săn: mất quyền bắn.
+    - Thần Gấu: không gầm nữa, tính từ sáng ngay sau đêm bị nguyền.
+    - Hiệp Sĩ Già: không chết nên không kích hoạt phản đòn, và mất
+      kỹ năng.
+    - Người Hầu: mất khả năng lấy lá.
+    - Già Làng: bị nguyền có hiệu lực kể cả ở lần đầu bị tấn công
+      (nguyền không phải là giết). Sau đó nếu bị treo, bị độc hoặc
+      bị bắn thì phe Dân KHÔNG mất kỹ năng, vì đó không còn là
+      Già Làng.
+    - Người trong cặp Cupid: liên kết tình yêu vẫn giữ. Điều kiện
+      thắng của cặp tính theo PHE HIỆN TẠI (xem mục 13).
+    - Dân Làng, Hai Chị Em, Cupid: chỉ đổi phe, không có hiệu ứng
+      nào khác. Người chị em còn lại không được báo gì.
+  Thông tin cho Phù Thủy khi lời nguyền được dùng lên người khác:
+    - Phù Thủy nhận "Đêm nay không có nạn nhân".
+    - Thông tin này PHẢI giống hệt trường hợp Bảo Vệ chặn được cú
+      cắn, để Phù Thủy không phân biệt được hai tình huống.
+
+
+================================================================
+3. DÂN LÀNG (Simple Villager)
+================================================================
+Phe: Dân
+Hoạt động: không thức dậy ban đêm.
+
+MÔ TẢ
+  - Không có kỹ năng ban đêm hay kỹ năng đặc biệt.
+  - Ban ngày thảo luận, phân tích lời khai và bỏ phiếu tìm Sói.
+  - Mục tiêu: cùng phe Dân tìm và loại hết Sói.
+
+LƯU Ý
+  - Dân Làng không biết danh tính của bất kỳ vai nào khác.
+  - Có thể được bầu làm Cảnh Sát Trưởng nếu nhóm dùng chức vụ này
+    (xem "Điểm cần chốt").
+  - Nếu bị Sói Quỷ nguyền thì chỉ đổi sang phe Sói.
+
+
+================================================================
+4. HAI CHỊ EM (Two Sisters)
+================================================================
+Phe: Dân
+Số người: 2 người chơi, mỗi người một lá.
+Hoạt động: đêm đầu tiên.
+
+MÔ TẢ
+  - Đêm đầu, quản trò gọi Hai Chị Em thức dậy. Hai người mở mắt
+    nhận mặt nhau rồi nhắm mắt và tiếp tục ván.
+  - Hai Chị Em biết chắc người còn lại là đồng đội phe Dân.
+  - Họ vẫn bỏ phiếu và bị loại riêng như người chơi khác.
+
+LƯU Ý
+  - Không tự động biết danh tính hay vai của người chơi nào khác.
+  - Một người bị loại thì người còn lại không chết theo.
+  - Không gọi lại từ đêm thứ hai.
+  - Nếu một chị em bị Sói Quỷ nguyền, người còn lại không được
+    báo và vẫn nghĩ đó là đồng đội Dân.
+  - Nếu Người Hầu lấy lá này: nhận vai nhưng không hồi tố bước nhận
+    mặt của đêm đầu.
+
+
+================================================================
+5. TIÊN TRI (Seer)
+================================================================
+Phe: Dân
+Hoạt động: mỗi đêm, trước lượt Sói.
+
+MÔ TẢ
+  - Mỗi đêm chọn một người chơi để kiểm tra.
+  - Quản trò cho Tiên Tri xem riêng lá của người đó.
+  - Tiên Tri dùng thông tin này để định hướng thảo luận và giúp
+    làng tìm Sói.
+
+LƯU Ý
+  - Lá Tiên Tri trong bộ bài có mô tả in nhầm. Nhận diện vai bằng
+    tên và hình lá, dùng chức năng như mô tả ở đây.
+  - Người bị Sói Quỷ nguyền được xem là Sói theo phe hiện tại.
+  - Nếu Tiên Tri bị nguyền: lượt đêm đó đã xong, từ đêm kế tiếp
+    không còn xem bài và thức cùng đàn Sói. Quản trò vẫn gọi lượt
+    Tiên Tri như thường, kể cả khi đã chết hoặc đã bị nguyền.
+  - Phe Dân mất kỹ năng (do Già Làng) thì Tiên Tri mất kỹ năng.
+
+
+================================================================
+6. PHÙ THỦY (Witch)
+================================================================
+Phe: Dân
+Hoạt động: mỗi đêm, sau lượt Sói.
+
+MÔ TẢ
+  - Có hai bình, mỗi bình chỉ dùng một lần trong cả ván:
+      Bình cứu: cứu người vừa bị Sói tấn công đêm đó.
+      Bình độc: chọn một người để đầu độc, người đó bị loại.
+  - Có thể giữ thuốc, dùng một bình hoặc dùng cả hai trong cùng
+    một đêm.
+  - Được tự cứu mình nếu mình là mục tiêu của Sói.
+
+LƯU Ý
+  - Người chết vì thuốc độc không lật bài.
+  - Bình cứu không giải được lời nguyền của Sói Quỷ.
+  - Khi Sói Quỷ nguyền người khác hoặc khi Bảo Vệ chặn được cú
+    cắn, Phù Thủy đều nhận "Đêm nay không có nạn nhân". Chỉ còn
+    bình độc để dùng.
+  - Nếu chính Phù Thủy bị nguyền: đêm đó không dùng được bình nào
+    (kể cả bình độc đã định dùng), mất cả hai bình. Quản trò vẫn
+    gọi lượt Phù Thủy bình thường và báo riêng cho cô biết mình đã
+    sang phe Sói.
+  - Bình đã dùng không hồi lại, kể cả khi Người Hầu lấy lá này.
+  - Phe Dân mất kỹ năng (do Già Làng) thì mất cả hai bình.
+  - Quản trò vẫn gọi lượt Phù Thủy khi hết bình hoặc đã chết.
+
+
+================================================================
+7. BẢO VỆ (Defender)
+================================================================
+Phe: Dân
+Hoạt động: mỗi đêm, trước Tiên Tri và Sói.
+
+MÔ TẢ
+  - Mỗi đêm chọn một người để bảo vệ khỏi cú cắn thông thường của
+    Sói.
+  - Được tự bảo vệ bản thân.
+  - Không được bảo vệ cùng một người hai đêm liên tiếp.
+
+LƯU Ý
+  - Bảo Vệ KHÔNG ngăn được: treo cổ, thuốc độc của Phù Thủy, phát
+    bắn của Thợ Săn, và lời nguyền của Sói Quỷ.
+  - Quản trò phải ghi lại mục tiêu đêm trước để tránh chọn trùng.
+  - Nếu Bảo Vệ bị nguyền: lượt đêm đó đã xong, từ đêm sau mất kỹ
+    năng.
+  - Phe Dân mất kỹ năng (do Già Làng) thì Bảo Vệ mất kỹ năng.
+  - Quản trò vẫn gọi lượt Bảo Vệ kể cả khi đã chết.
+
+
+================================================================
+8. THỢ SĂN (Hunter)
+================================================================
+Phe: Dân
+Kích hoạt: khi bị Sói cắn chết hoặc bị làng bỏ phiếu treo cổ.
+
+MÔ TẢ
+  - Trước khi rời ván, Thợ Săn chọn một người chơi khác để bắn.
+  - Người bị bắn cũng bị loại.
+  - Nếu người bị bắn có hiệu ứng kéo theo người khác (ví dụ thuộc
+    cặp Cupid), quản trò tiếp tục xử lý hiệu ứng đó.
+
+LƯU Ý
+  - Thợ Săn và người bị bắn đều không lật bài.
+  - Theo luật gốc, chỉ bắn khi chết do Sói cắn hoặc bị làng treo.
+    Chết do thuốc độc hoặc chết theo người yêu thì sao: xem "Điểm
+    cần chốt".
+  - Bị Sói Quỷ nguyền: mất quyền bắn.
+  - Phe Dân mất kỹ năng (do Già Làng): không bắn được.
+  - Nếu Người Hầu lấy lá Thợ Săn: người bị treo KHÔNG bắn, Người
+    Hầu giữ quyền bắn cho lần chết sau.
+
+
+================================================================
+9. CÁO (Fox)
+================================================================
+Phe: Dân
+Hoạt động: mỗi đêm khi kỹ năng còn hiệu lực.
+
+MÔ TẢ
+  - Cáo chọn một người còn sống làm người ở giữa của một nhóm ba
+    người ngồi liền nhau.
+  - Quản trò kiểm tra nhóm ba người đó và chỉ trả lời một câu:
+    "có ít nhất một Sói" hoặc "không có Sói".
+  - Có ít nhất một Sói: Cáo giữ kỹ năng, dùng tiếp được đêm sau.
+  - Không có Sói: Cáo mất kỹ năng vĩnh viễn.
+
+LƯU Ý
+  - Quản trò chỉ trả lời có/không, không tiết lộ số lượng hay
+    danh tính Sói.
+  - Khi xác định ba người liền nhau, bỏ qua ghế của người đã chết.
+  - Cáo được phép bỏ qua lượt: khi đó không kiểm tra và không mất
+    kỹ năng.
+  - Người bị Sói Quỷ nguyền được tính là Sói trong lần kiểm tra.
+  - Cáo được gọi SAU lượt Sói. Nếu Cáo bị nguyền đêm nào thì mất
+    lượt đêm đó.
+  - Phe Dân mất kỹ năng (do Già Làng) thì Cáo mất kỹ năng.
+  - Quản trò vẫn gọi lượt Cáo khi đã mất kỹ năng hoặc đã chết.
+
+
+================================================================
+10. THẦN GẤU (Bear Tamer)
+================================================================
+Phe: Dân
+Kiểm tra: mỗi sáng, sau khi quản trò đã xác định người bị loại.
+
+MÔ TẢ
+  - Quản trò tìm người còn sống gần nhất ở bên trái và bên phải
+    Thần Gấu (bỏ qua ghế người đã bị loại).
+  - Nếu ít nhất một trong hai người đó là Sói, quản trò gầm cho cả
+    làng nghe. Nếu cả hai đều không phải Sói thì không gầm.
+  - Tiếng gầm không chỉ đích danh người nào.
+
+LƯU Ý
+  - Khi một hàng xóm chết, người còn sống kế tiếp ở phía đó trở
+    thành hàng xóm mới và được kiểm tra vào buổi sáng tương ứng.
+  - Thần Gấu không được biết người mới bên cạnh có phải Sói không,
+    chỉ nghe gầm hoặc không.
+  - Người bị Sói Quỷ nguyền được tính là Sói.
+  - Thần Gấu bị nguyền: quản trò KHÔNG gầm nữa, tính từ sáng ngay
+    sau đêm bị nguyền.
+  - Phe Dân mất kỹ năng (do Già Làng) thì Thần Gấu mất kỹ năng.
+
+
+================================================================
+11. GIÀ LÀNG (Elder)
+================================================================
+Phe: Dân
+Hoạt động: không có lượt thức riêng, quản trò theo dõi thụ động.
+
+MÔ TẢ
+  - Già Làng sống sót sau cú cắn đầu tiên của Sói.
+  - Bị Sói cắn lần thứ hai thì bị loại.
+  - Già Làng vẫn có thể bị loại ngay bởi: treo cổ, thuốc độc của
+    Phù Thủy hoặc phát bắn của Thợ Săn.
+
+HIỆU ỨNG PHE DÂN MẤT KỸ NĂNG
+  - Già Làng bị loại do làng treo, thuốc độc hoặc Thợ Săn bắn:
+    phe Dân MẤT các kỹ năng đặc biệt đến hết ván.
+  - Già Làng bị Sói cắn chết: phe Dân KHÔNG mất kỹ năng.
+  - Kỹ năng bị mất: Tiên Tri, Phù Thủy (cả hai bình), Bảo Vệ, Cáo,
+    Thần Gấu, Hiệp Sĩ Già (phản đòn), Thợ Săn (phát bắn), Người
+    Hầu.
+  - Không bị ảnh hưởng: liên kết cặp của Cupid (vẫn chết theo nhau,
+    vẫn tính điều kiện thắng riêng), việc Hai Chị Em đã biết nhau,
+    quyền thảo luận và bỏ phiếu, và mọi kỹ năng của phe Sói (kể cả
+    lời nguyền của Sói Quỷ).
+  - Quản trò công bố: "Phe Dân đã mất toàn bộ kỹ năng đặc biệt đến
+    hết ván." Không nói ai là Già Làng.
+
+LƯU Ý
+  - Già Làng không lật bài khi bị loại. Tuy nhiên người vừa bị loại
+    ngay trước thông báo sẽ bị nghi là Già Làng. Nhóm chấp nhận
+    điều này.
+  - Bị Sói Quỷ nguyền: lời nguyền có hiệu lực kể cả ở lần đầu bị
+    tấn công. Người đó thành Sói và sau này nếu bị treo, bị độc
+    hoặc bị bắn thì phe Dân KHÔNG mất kỹ năng.
+  - Nếu Người Hầu lấy lá Già Làng: Người Hầu trở thành Già Làng.
+    Nếu làng lỡ treo nhầm Già Làng thì phe Dân không mất kỹ năng.
+
+
+================================================================
+12. HIỆP SĨ GIÀ (Knight with the Rusty Sword)
+================================================================
+Phe: Dân
+Kích hoạt: thụ động, khi bị đàn Sói cắn chết.
+
+MÔ TẢ
+  - Nếu Hiệp Sĩ Già bị đàn Sói cắn chết, một Sói tham gia cú cắn đó
+    bị thương.
+  - Con Sói bị thương là Sói tham gia cú cắn ở vị trí gần nhất về
+    phía bên trái Hiệp Sĩ Già, theo thứ tự chỗ ngồi vòng tròn.
+  - Con Sói bị thương sống thêm một ngày và bị loại vào đêm kế
+    tiếp.
+  - Sáng hôm sau quản trò thông báo: "Sói chết vì vết thương."
+
+LƯU Ý
+  - Thông báo này làm làng biết người chết là Sói và suy ra Hiệp
+    Sĩ Già đã chết. Đó là phần thưởng của vai, nhóm chấp nhận.
+  - Không kích hoạt nếu Hiệp Sĩ Già chết vì treo cổ, thuốc độc hoặc
+    nguyên nhân khác ngoài cú cắn của Sói.
+  - Hiệp Sĩ Già không lật bài khi chết. Quản trò phải ghi lại con
+    Sói bị thương để xử lý đúng đêm sau.
+  - Bị Sói Quỷ nguyền: không chết nên không kích hoạt, và mất kỹ
+    năng.
+  - Phe Dân mất kỹ năng (do Già Làng) thì không còn phản đòn.
+
+
+================================================================
+13. CUPID (Thần Tình Yêu)
+================================================================
+Phe: mặc định phe Dân
+Hoạt động: chỉ đêm đầu tiên.
+
+MÔ TẢ
+  - Đêm đầu, Cupid chọn hai người chơi làm một cặp đôi. Cupid có
+    thể chọn chính mình.
+  - Quản trò báo riêng cho hai người được ghép để họ nhận mặt nhau.
+    Họ biết nhau là ai nhưng không biết lá nhân vật của nhau.
+  - Nếu một người trong cặp bị loại vì bất kỳ lý do nào, người
+    còn lại chết theo ngay.
+  - Hai người trong cặp không được bỏ phiếu treo nhau.
+
+ĐIỀU KIỆN THẮNG RIÊNG
+  - Cặp đôi khác phe (một Dân, một Sói theo phe hiện tại) có mục
+    tiêu riêng: trở thành hai người sống cuối cùng.
+
+LƯU Ý
+  - Người chết theo cũng không lật bài. Quản trò xử lý cái chết
+    liên hoàn nhưng không tiết lộ vai.
+  - Người trong cặp bị Sói Quỷ nguyền: liên kết tình yêu vẫn giữ,
+    điều kiện thắng tính theo phe HIỆN TẠI. Cặp Dân-Dân có một
+    người bị nguyền thành cặp Dân-Sói, có mục tiêu riêng là hai
+    người sống cuối. Người Dân trong cặp không được báo.
+  - Phe Dân mất kỹ năng (do Già Làng) không làm mất liên kết cặp.
+  - Nếu Người Hầu lấy lá Cupid: nhận vai nhưng không hồi tố bước
+    ghép cặp đêm đầu.
+
+
+================================================================
+14. NGƯỜI HẦU (Devoted Servant)
+================================================================
+Phe: phụ thuộc vào vai mà Người Hầu nhận được
+Hoạt động: ban ngày, ngay sau khi làng chốt người bị treo và
+trước khi người đó rời ván.
+
+MÔ TẢ
+  - Chỉ được lấy lá của người vừa bị LÀNG treo cổ. KHÔNG được lấy
+    lá của người chết ban đêm, người bị độc hoặc người bị Thợ Săn
+    bắn.
+  - Người Hầu CÔNG KHAI lá Người Hầu của mình (cả làng biết người
+    này vừa đổi vai).
+  - Quản trò đưa lá của người bị treo cho Người Hầu xem riêng.
+    Người bị treo vẫn không lật bài và vẫn bị loại khỏi ván.
+  - Người Hầu bỏ vai Người Hầu, nhận vai và phe của lá mới. Vai
+    mới là BÍ MẬT.
+
+QUY TẮC "KỸ NĂNG ĐI THEO LÁ"
+  - Hiệu ứng khi chết của lá bị lấy KHÔNG kích hoạt cho người bị
+    treo, vì lá đã sang Người Hầu trước lúc họ chết. Người Hầu nhận
+    lá thì nhận luôn hiệu ứng đó.
+  - Lấy lá Già Làng: Người Hầu trở thành Già Làng. Làng lỡ treo
+    nhầm Già Làng thì phe Dân không mất kỹ năng.
+  - Lấy lá Thợ Săn: người bị treo không bắn. Người Hầu giữ quyền
+    bắn cho lần chết sau.
+  - Lấy lá của người đang bị nguyền: Người Hầu nhận phe Sói và
+    không có kỹ năng.
+  - Lấy lá đã dùng hết (bình Phù Thủy, lời nguyền Sói Quỷ): không
+    hồi lại.
+  - Lấy lá Cupid hoặc Hai Chị Em: nhận vai nhưng không hồi tố bước
+    đêm đầu.
+  - Nếu phe Dân đã mất kỹ năng (do Già Làng): lá chức năng Dân
+    lấy được cũng không dùng được.
+
+LƯU Ý
+  - Người Hầu bị Sói Quỷ nguyền: mất khả năng lấy lá.
+  - Phe Dân mất kỹ năng (do Già Làng) thì Người Hầu mất kỹ năng.
+  - Người Hầu phải quyết định trước khi quản trò tiến hành bước
+    loại người bị treo.
+
+
+================================================================
+QUY TẮC CỦA QUẢN TRÒ
+================================================================
+
+A. THÔNG BÁO NGƯỜI BỊ LOẠI
+  - Chỉ đọc TÊN người bị loại. Không nói vai. Không cho lật bài.
+  - Hai thông báo đặc biệt được phép nói thêm:
+      "Sói chết vì vết thương" (Hiệp Sĩ Già, mục 12)
+      "Phe Dân đã mất toàn bộ kỹ năng đặc biệt đến hết ván"
+        (Già Làng, mục 11)
+  - Người chơi bị loại phải im lặng, giữ nét mặt trung tính và
+    không ra hiệu cho ai.
+
+B. GỌI ĐỦ MỌI VAI MỖI ĐÊM
+  Vì không ai lật bài, nhịp gọi vai ban đêm là thứ duy nhất có thể
+  vô tình làm lộ vai của ai đó. Do đó:
+  - Gọi ĐỦ mọi vai có lượt ban đêm theo đúng thứ tự, mỗi đêm, kể
+    cả khi vai đó đã chết, đã mất kỹ năng, đã bị nguyền hoặc đã
+    dùng hết lượt (hết bình, Cáo mất kỹ năng...).
+  - Mỗi lượt gọi có khoảng dừng tự nhiên như thật, dù người đó
+    không còn gì để làm.
+  - Sói Quỷ được gọi mỗi đêm, kể cả sau khi đã nguyền.
+  - Các vai chỉ có lượt ở đêm đầu (Cupid, cặp đôi, Hai Chị Em) thì
+    không gọi lại từ đêm thứ hai.
+  - Vai không có trong ván thì bỏ qua.
+
+C. XỬ LÝ LỜI NGUYỀN
+  - Ghi riêng người bị nguyền và phe hiện tại của họ trong sổ.
+  - Phù Thủy nhận "Đêm nay không có nạn nhân" khi lời nguyền được
+    dùng, giống hệt khi Bảo Vệ chặn được cú cắn (mục 2).
+  - Không để việc người bị nguyền không còn được gọi ở lượt vai cũ
+    tạo thành dấu hiệu. Luôn gọi như mục B.
+  - Phù Thủy, Cáo bị nguyền: báo riêng ngay trong lượt gọi của họ.
+    Các vai khác: xem "Điểm cần chốt" về cách báo riêng.
+  - Người bị nguyền thức dậy cùng đàn Sói từ đêm kế tiếp.
+  - Người bị nguyền được tính là Sói với Cáo, Thần Gấu và điều
+    kiện thắng.
+
+D. TRÌNH TỰ ĐÊM ĐẦU TIÊN
+  1. Cupid thức dậy, chọn hai người.
+  2. Cặp đôi thức dậy, nhận mặt nhau rồi ngủ.
+  3. Hai Chị Em thức dậy, nhận mặt nhau rồi ngủ.
+  4. Bảo Vệ thức dậy, chọn người bảo vệ.
+  5. Tiên Tri thức dậy, chọn người xem lá.
+  6. Đàn Sói thức dậy, nhận mặt nhau, chọn mục tiêu, nhắm mắt.
+  7. Sói Quỷ thức dậy riêng, quyết định có nguyền hay không.
+  8. Phù Thủy thức dậy. Quản trò đưa thông tin nạn nhân. Phù Thủy
+     quyết định dùng bình.
+  9. Cáo thức dậy, chọn người ở giữa nhóm ba.
+ 10. Trời sáng.
+
+E. TRÌNH TỰ CÁC ĐÊM TIẾP THEO
+  1. Bảo Vệ.
+  2. Tiên Tri.
+  3. Đàn Sói (kể cả người đã bị nguyền).
+  4. Sói Quỷ (gọi cả khi đã nguyền xong).
+  5. Phù Thủy.
+  6. Cáo.
+  7. Trời sáng.
+  Thứ tự gốc là Bảo Vệ, Tiên Tri, Sói, Phù Thủy. Vị trí của Cáo là
+  sắp xếp vận hành, có thể đổi miễn nhất quán và không lộ thông
+  tin.
+
+F. TRÌNH TỰ BAN NGÀY
+  1. Xử lý kết quả đêm: cắn, độc, phản đòn của Hiệp Sĩ Già, chết
+     theo người yêu...
+  2. Đọc tên người bị loại (không nói vai). Nói thêm thông báo đặc
+     biệt nếu có (mục A).
+  3. Kiểm tra và gầm của Thần Gấu.
+  4. Thảo luận. Người chơi có thể tự khai vai, nhưng lời khai không
+     phải bằng chứng.
+  5. Làng bỏ phiếu chọn người bị treo.
+  6. Người Hầu quyết định có lấy lá hay không (mục 14).
+  7. Xử lý hiệu ứng khi bị loại: Thợ Săn bắn, Cupid chết theo,
+     hiệu ứng Già Làng...
+  8. Người bị loại không lật bài.
+
+G. ĐIỀU KIỆN THẮNG
+  - Phe Dân thắng khi loại hết Sói.
+  - Phe Sói thắng khi loại hết phe Dân (theo luật gốc).
+  - Người bị nguyền tính là Sói từ lúc chuyển hóa.
+  - Cặp Cupid khác phe có mục tiêu riêng: hai người sống cuối.
+
+H. ĐIỂM CẦN CHỐT TRƯỚC KHI CHƠI
+  1. BẢNG CHIA VAI THEO SỐ NGƯỜI (14, 15, 16, 17)
+     Bộ có 14 loại vai nhưng không dùng đủ ở mọi cỡ bàn. Ví dụ bàn
+     14 người với 3 Sói chỉ còn 11 chỗ cho Dân, trong khi bộ có 12
+     lá Dân chức năng. Cần một bảng riêng cho từng số người.
+  2. CÁCH XÉT THẮNG CỦA SÓI
+     Hiện theo luật gốc: Sói thắng khi loại hết Dân. Nếu muốn dùng
+     cách khác (ví dụ số Sói còn sống bằng hoặc hơn số người còn
+     lại), phải ghi rõ trước ván.
+  3. THỢ SĂN BẮN KHI CHẾT DO NGUYÊN NHÂN NÀO
+     Hiện: chỉ khi bị Sói cắn hoặc bị làng treo. Cần chốt có bắn
+     khi chết theo người yêu hoặc bị thuốc độc không.
+  4. CÁCH BÁO RIÊNG CHO NGƯỜI BỊ NGUYỀN
+     Phù Thủy và Cáo được báo trong lượt gọi của họ. Các vai còn
+     lại cần cách báo không phát ra tiếng động hay tạo dấu hiệu.
+     Gợi ý: quản trò chạm nhẹ vai và ra hiệu bằng tay.
+  5. CẢNH SÁT TRƯỞNG
+     Có bầu Cảnh Sát Trưởng ở ngày đầu không, và phiếu của người
+     này có tính nhiều hơn không.
+
+================================================================
+HẾT TÀI LIỆU
+================================================================

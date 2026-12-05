@@ -646,8 +646,9 @@ export default function NightSpecialRolesStep({
     }
 
     const bigBadWolfPlayer = players.find(p => (p.currentRoleId || p.roleId) === 'soi-lon-xau-xa');
+    const effectiveWolfTargetId = nightState.puppeteerTargetId || nightState.wolfTargetId;
     const validVictims = alivePlayers.filter(p => {
-      if (p.id === nightState.wolfTargetId || p.id === nightState.wolfTargetId2) return false;
+      if (p.id === effectiveWolfTargetId || p.id === nightState.wolfTargetId2) return false;
       return canWolvesKillTeammates ? p.id !== bigBadWolfPlayer?.id : !isWolfPlayer(p);
     });
 

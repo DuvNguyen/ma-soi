@@ -942,8 +942,6 @@ export default function App() {
       } else if (type === 'witch') {
         next.witchSaved = payload.saved;
         next.witchPoisonTargetId = payload.poisonTargetId;
-        if (payload.saved) next.witchHasHeal = false;
-        if (payload.poisonTargetId) next.witchHasPoison = false;
       } else if (type === 'cupid') {
         next.cupidChosenIds = payload;
         setPlayers(current => current.map(p => {
@@ -1022,8 +1020,6 @@ export default function App() {
                 originalRoleId: p.originalRoleId || 'an-trom',
                 currentRoleId: targetRoleId,
                 roleId: targetRoleId,
-                isCursedWolf: isWolf ? true : p.isCursedWolf,
-                curseNight: isWolf ? roundNumber : p.curseNight,
                 elderLives: targetRoleId === 'gia-lang' ? 2 : p.elderLives,
                 roleHistory: history
               });
@@ -1034,8 +1030,6 @@ export default function App() {
               currentRoleId: targetRoleId,
               roleId: targetRoleId,
               role: null,
-              isCursedWolf: isWolf ? true : p.isCursedWolf,
-              curseNight: isWolf ? roundNumber : p.curseNight,
               elderLives: targetRoleId === 'gia-lang' ? 2 : p.elderLives,
               roleHistory: history
             };
@@ -1064,8 +1058,6 @@ export default function App() {
                 originalRoleId: p.originalRoleId || 'dien-vien',
                 currentRoleId: targetRoleId,
                 roleId: targetRoleId,
-                isCursedWolf: isWolf ? true : p.isCursedWolf,
-                curseNight: isWolf ? roundNumber : p.curseNight,
                 elderLives: targetRoleId === 'gia-lang' ? 2 : p.elderLives,
                 roleHistory: history
               });
@@ -1076,8 +1068,6 @@ export default function App() {
               currentRoleId: targetRoleId,
               roleId: targetRoleId,
               role: null,
-              isCursedWolf: isWolf ? true : p.isCursedWolf,
-              curseNight: isWolf ? roundNumber : p.curseNight,
               elderLives: targetRoleId === 'gia-lang' ? 2 : p.elderLives,
               roleHistory: history
             };
@@ -1090,7 +1080,6 @@ export default function App() {
         next.apothecarySkipped = !!extra.apothecarySkipped;
       } else if (type === 'puppeteer') {
         next.puppeteerTargetId = payload;
-        next.puppeteerUsed = prev.puppeteerUsed || !!payload;
         next.puppeteerSkipped = !!extra.puppeteerSkipped;
       } else if (type === 'soothsayer') {
         next.soothsayerTargetId = payload;
@@ -1116,9 +1105,6 @@ export default function App() {
       } else if (type === 'fire_wolf') {
         next.fireWolfTargetId = payload;
         next.fireWolfSkipped = !!extra.fireWolfSkipped;
-        if (payload) {
-          next.fireWolfBurnCount = (prev.fireWolfBurnCount || 0) + 1;
-        }
         next.fireWolfActive = false;
       } else if (type === 'wolf_brothers_designate') {
         next.wolfBigBrotherId = payload.bigBrotherId;
@@ -1905,9 +1891,10 @@ export default function App() {
       }
     }
 
-    // 9. Ma Sói tấn công
-    if (nightState.wolfTargetId) {
-      const wolfTarget = players.find(p => p.id === nightState.wolfTargetId);
+    // 9. Ma Sói tấn công (có tính Người Múa Rối)
+    const effectiveWolfTargetId = nightState.puppeteerTargetId || nightState.wolfTargetId;
+    if (effectiveWolfTargetId) {
+      const wolfTarget = players.find(p => p.id === effectiveWolfTargetId);
       if (wolfTarget) {
         nightEvents.push({
           type: 'WOLF_BITE',
@@ -1959,7 +1946,7 @@ export default function App() {
 
     // 13. Phù Thủy
     if (nightState.witchSaved) {
-      const savedP = players.find(p => p.id === nightState.wolfTargetId);
+      const savedP = players.find(p => p.id === effectiveWolfTargetId);
       if (savedP) {
         nightEvents.push({
           type: 'WITCH_SAVE',
@@ -2765,10 +2752,11 @@ export default function App() {
       localStorage.removeItem('werewolf_current_night_step');
     } catch (e) {}
 
-    // Nếu đêm trước đã kích hoạt quyền cắn 2 người thì tắt cờ cuồng sát cho đêm tiếp sau
-    if (wolfCanKillDouble) {
-      setWolfCanKillDouble(false);
-    }
+    // Reset hiệu ứng Thuốc Mê Dược Sĩ (chỉ có hiệu lực 1 ngày)
+    setPlayers(prev => prev.map(p => {
+      if (!p.isAsleepByApothecary) return p;
+      return p instanceof Player ? p.clone({ isAsleepByApothecary: false }) : { ...p, isAsleepByApothecary: false };
+    }));
 
     setNightState(prev => ({
       protectedPlayerId: null,

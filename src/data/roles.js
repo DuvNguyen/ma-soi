@@ -939,34 +939,6 @@ export const ROLES = [
     }
   },
   {
-    "id": "canh-sat-characters",
-    "name": "Cảnh Sát",
-    "enName": "Sheriff's Deputy / Policeman",
-    "expansion": "Ma Sói Characters & New Moon",
-    "team": "Chức vị phong thêm",
-    "teamCode": "V",
-    "faction": "village",
-    "factionType": "village",
-    "isPlayableDeckCard": false,
-    "isAppointedTitle": true,
-    "wakeOrder": 86,
-    "wakeTime": "Mỗi buổi sáng",
-    "shortDesc": "Do Cảnh Sát Trưởng bổ nhiệm. Phụ trách bốc và đọc to các lá bài Sự Kiện của làng mỗi buổi sáng trước khi vote.",
-    "fullDesc": "Cảnh Sát là chức vụ hỗ trợ đặc biệt được Cảnh Sát Trưởng phong thêm cho 1 người chơi ngoài lá nhân vật sẵn có (Cảnh Sát Trưởng không thể tự phong cho chính mình). Trước ván, Quản trò chuẩn bị một số lá Sự Kiện (Event cards). Mỗi sáng sau khi công bố người chết, Quản trò hỏi Cảnh Sát có thông báo gì không, Cảnh Sát sẽ chọn và đọc lớn một lá Sự Kiện làm luật áp dụng cho ngày hôm đó.",
-    "gmCall": "Mỗi sáng: 'Mời Cảnh Sát đọc bản tin Sự Kiện hôm nay.' Cảnh Sát Trưởng có thể bãi chức Cảnh Sát bất cứ lúc nào trước giờ bỏ phiếu.",
-    "notes": [
-      "Khác với Cảnh Sát Trưởng (trưởng làng 2 phiếu vote), Cảnh Sát chuyên trách điều hành Sự Kiện.",
-      "Cảnh Sát Trưởng có thể tước chức và chuyển cho người khác trước giờ biểu quyết."
-    ],
-    "image": "/cards/canh-sat-characters.webp",
-    "colors": {
-      "bg": "#1e3a8a",
-      "border": "#3b82f6",
-      "banner": "#2563eb",
-      "text": "#93c5fd"
-    }
-  },
-  {
     "id": "nguyet-nu",
     "name": "Nguyệt Nữ",
     "enName": "Moon Maiden",

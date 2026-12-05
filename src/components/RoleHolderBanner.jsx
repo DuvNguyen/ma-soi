@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { UserCheck, AlertTriangle, AlertCircle, RefreshCw, ChevronDown, ChevronUp, Skull, ShieldCheck, X, SkipForward } from 'lucide-react';
 import { getRoleCapacity } from '../utils/deckUtils';
-import { getPlayerRole } from '../utils/roleUtils';
+import { getPlayerRole, WOLF_ROLE_IDS } from '../utils/roleUtils';
 import { useGothicDialog } from '../context/GothicDialogContext';
 
 export default function RoleHolderBanner({
@@ -36,7 +36,7 @@ export default function RoleHolderBanner({
   if (!currentRole) return null;
 
   const capacity = isWolfStep 
-    ? (deckRoleIds.filter(id => ['soi-thuong', 'soi-con', 'soi-lon-xau-xa', 'soi-trang'].includes(id)).length || 2)
+    ? (deckRoleIds.filter(id => WOLF_ROLE_IDS.includes(id)).length || 2)
     : getRoleCapacity(currentRole.id, deckRoleIds);
 
   const aliveHolders = holders.filter(p => p.isAlive);

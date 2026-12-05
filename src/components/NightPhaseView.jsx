@@ -310,7 +310,7 @@ export default function NightPhaseView({
 
   const cursedHolder = !isWolfStep && players.find(p => p.isCursedWolf && p.originalRoleId === currentRole?.id);
   const isRoleCursedOut = Boolean(cursedHolder) && !hasHolders;
-  const isCurrentRoleSilencedByMoon = !isWolfStep && roleHolders.some(p => p.id === nightState?.silencedPlayerId && !nightState?.moonPriestessSkipped);
+  const isCurrentRoleSilencedByMoon = !isWolfStep && currentRole?.id !== 'bao-ve' && roleHolders.some(p => p.id === nightState?.silencedPlayerId && !nightState?.moonPriestessSkipped);
 
   const maxWolves = deckRoleIds.filter(id => WOLF_ROLE_IDS.includes(id)).length || 2;
   const currentWolves = players.filter(isWolfPlayer);
@@ -429,7 +429,7 @@ export default function NightPhaseView({
       }
 
       case 'tien-tri': {
-        if (!nightState.seerTargetId) {
+        if (!nightState.seerCheckedId) {
           return { 
             isValid: false, 
             message: 'Tiên Tri phải chọn 1 người để soi bài',
@@ -894,7 +894,7 @@ export default function NightPhaseView({
     }
   }, [safeStepIdx]);
 
-  const wolfVictim = players.find(p => p.id === nightState.wolfTargetId);
+  const wolfVictim = players.find(p => p.id === (nightState.puppeteerTargetId || nightState.wolfTargetId));
 
   return (
     <div 

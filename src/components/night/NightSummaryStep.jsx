@@ -9,7 +9,7 @@ export default function NightSummaryStep({
   onAdvanceToDay
 }) {
   const protectedPlayer = players.find(p => p.id === nightState.protectedPlayerId);
-  const wolfVictim = players.find(p => p.id === nightState.wolfTargetId);
+  const wolfVictim = players.find(p => p.id === (nightState.puppeteerTargetId || nightState.wolfTargetId));
   const bigBadWolfVictim = players.find(p => p.id === nightState.bigBadWolfTargetId);
   const witchPoisonVictim = players.find(p => p.id === nightState.witchPoisonTargetId);
 

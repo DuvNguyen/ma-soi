@@ -35,8 +35,9 @@ export default function NightSeerStep({
         const isTargetWolf = !isUnassigned && targetPlayerModel.getSeerAffiliation({ ...nightState, players }) === 'WOLF';
         
         // Bán Sói (Nửa Người Nửa Sói) nếu đã bị bầy Sói cắn trong đêm nay
+        const effectiveWolfTargetId = nightState?.puppeteerTargetId || nightState?.wolfTargetId;
         const isBittenHalfWolfTonight = (livePlayer?.currentRoleId === 'nua-nguoi-nua-soi' || livePlayer?.roleId === 'nua-nguoi-nua-soi') &&
-          (nightState?.wolfTargetId === livePlayer?.id || nightState?.wolfTargetId2 === livePlayer?.id) &&
+          (effectiveWolfTargetId === livePlayer?.id || nightState?.wolfTargetId2 === livePlayer?.id) &&
           !nightState?.wolfSkipped;
 
         return (
