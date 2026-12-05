@@ -5,6 +5,7 @@ import IconButton from './ui/IconButton';
 import ClawMarks from './ui/ClawMarks';
 import WolfIcon from './ui/WolfIcon';
 import { useGothicDialog } from '../context/GothicDialogContext';
+import { clearCloudDataCache, fetchTemplates, fetchRosters } from '../services/api';
 
 export default function GameSettingsModal({
   isOpen,
@@ -18,7 +19,8 @@ export default function GameSettingsModal({
   isTestMode = false,
   onToggleTestMode
 }) {
-  const { showConfirm } = useGothicDialog();
+  const { showConfirm, showAlert } = useGothicDialog();
+  const [isRefreshingCache, setIsRefreshingCache] = useState(false);
   const [isStandalone, setIsStandalone] = useState(false);
   const [showIosGuide, setShowIosGuide] = useState(false);
 
@@ -286,9 +288,36 @@ export default function GameSettingsModal({
               </div>
             </div>
 
-            <p className="text-[11px] text-slate-400 pl-12">
-              Mọi hành động (gán vai, cắn mồi, bảo vệ, treo cổ, nhật ký chặng) được lưu trữ tức thì và đồng bộ an toàn.
-            </p>
+            <div className="pl-12 flex items-center justify-between gap-2 flex-wrap">
+              <p className="text-[11px] text-slate-400">
+                Bộ bài & nhóm người chơi được cache 7 ngày (tự xóa khi lưu/sửa/xóa).
+              </p>
+              <button
+                type="button"
+                disabled={isRefreshingCache}
+                onClick={async () => {
+                  setIsRefreshingCache(true);
+                  try {
+                    clearCloudDataCache();
+                    await Promise.all([
+                      fetchTemplates({ forceRefresh: true }),
+                      fetchRosters({ forceRefresh: true })
+                    ]);
+                    showAlert({
+                      title: 'ĐÃ LÀM MỚI CACHE',
+                      message: 'Đã xóa cache cũ và tải lại danh sách bộ bài & nhóm người chơi mới nhất từ Neon DB.',
+                      variant: 'cyan'
+                    });
+                  } finally {
+                    setIsRefreshingCache(false);
+                  }
+                }}
+                className="text-xs font-bold px-2.5 py-1 rounded-xl border border-purple-700/80 bg-purple-950/70 hover:bg-purple-900 text-purple-200 flex items-center gap-1.5 cursor-pointer disabled:opacity-50 shrink-0"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${isRefreshingCache ? 'animate-spin' : ''}`} />
+                <span>{isRefreshingCache ? 'Đang tải...' : 'Làm mới cache'}</span>
+              </button>
+            </div>
           </div>
 
           {/* IPHONE PWA APP INSTALLATION CARD */}

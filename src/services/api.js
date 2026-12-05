@@ -58,72 +58,144 @@ export async function checkNeonConnection() {
   }
 }
 
-export async function fetchTemplates() {
+const CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 ngày
+const TEMPLATES_CACHE_KEY = 'werewolf_templates_cache';
+const ROSTERS_CACHE_KEY = 'werewolf_rosters_cache';
+const memoryCache = new Map();
+
+function readCacheEntry(key) {
+  const mem = memoryCache.get(key);
+  if (mem) return mem;
+  if (typeof localStorage === 'undefined') return null;
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) {
+      return { data: parsed, cachedAt: 0 };
+    }
+    if (parsed && Array.isArray(parsed.data)) {
+      memoryCache.set(key, parsed);
+      return parsed;
+    }
+  } catch (err) {
+    console.warn(`Failed to read cache ${key}:`, err);
+  }
+  return null;
+}
+
+function writeCacheEntry(key, data) {
+  const entry = { data, cachedAt: Date.now() };
+  memoryCache.set(key, entry);
+  if (typeof localStorage !== 'undefined') {
+    try {
+      localStorage.setItem(key, JSON.stringify(entry));
+    } catch (err) {
+      console.warn(`Failed to write cache ${key}:`, err);
+    }
+  }
+}
+
+export function clearCacheKey(key) {
+  memoryCache.delete(key);
+  if (typeof localStorage !== 'undefined') {
+    try {
+      localStorage.removeItem(key);
+    } catch (err) {}
+  }
+}
+
+export function clearCloudDataCache() {
+  clearCacheKey(TEMPLATES_CACHE_KEY);
+  clearCacheKey(ROSTERS_CACHE_KEY);
+}
+
+export async function fetchTemplates({ forceRefresh = false } = {}) {
+  const cached = readCacheEntry(TEMPLATES_CACHE_KEY);
+  if (!forceRefresh && cached && (Date.now() - cached.cachedAt < CACHE_TTL_MS)) {
+    return cached.data;
+  }
+
   try {
     const res = await fetch('/api/templates', { cache: 'no-store' });
     const data = await res.json();
     if (data.ok && data.templates) {
+      writeCacheEntry(TEMPLATES_CACHE_KEY, data.templates);
       return data.templates;
     }
   } catch (err) {
     console.error('Failed to fetch templates from Neon DB:', err);
   }
-  return [];
+  return cached ? cached.data : [];
 }
 
 export async function saveTemplateApi(template) {
   const key = `template:save:${template?.id || template?.name || 'unknown'}`;
-  return fetchWithIdempotency(key, '/api/templates', {
+  const res = await fetchWithIdempotency(key, '/api/templates', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(template)
   });
+  if (res?.ok !== false) clearCacheKey(TEMPLATES_CACHE_KEY);
+  return res;
 }
 
 export async function setDefaultTemplateApi(id) {
   const key = `template:default:${id}`;
-  return fetchWithIdempotency(key, `/api/templates/${id}/default`, {
+  const res = await fetchWithIdempotency(key, `/api/templates/${id}/default`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' }
   });
+  if (res?.ok !== false) clearCacheKey(TEMPLATES_CACHE_KEY);
+  return res;
 }
 
 export async function deleteTemplateApi(id) {
   const key = `template:delete:${id}`;
-  return fetchWithIdempotency(key, `/api/templates/${id}`, {
+  const res = await fetchWithIdempotency(key, `/api/templates/${id}`, {
     method: 'DELETE'
   });
+  if (res?.ok !== false) clearCacheKey(TEMPLATES_CACHE_KEY);
+  return res;
 }
 
-export async function fetchRosters() {
+export async function fetchRosters({ forceRefresh = false } = {}) {
+  const cached = readCacheEntry(ROSTERS_CACHE_KEY);
+  if (!forceRefresh && cached && (Date.now() - cached.cachedAt < CACHE_TTL_MS)) {
+    return cached.data;
+  }
+
   try {
-    const res = await fetch('/api/rosters');
+    const res = await fetch('/api/rosters', { cache: 'no-store' });
     const data = await res.json();
     if (data.ok && data.rosters) {
-      localStorage.setItem('werewolf_rosters_cache', JSON.stringify(data.rosters));
+      writeCacheEntry(ROSTERS_CACHE_KEY, data.rosters);
       return data.rosters;
     }
   } catch (err) {
     console.warn('Using cached rosters due to network:', err);
   }
-  const cached = localStorage.getItem('werewolf_rosters_cache');
-  return cached ? JSON.parse(cached) : [];
+  return cached ? cached.data : [];
 }
 
 export async function saveRosterApi(roster) {
   const key = `roster:save:${roster?.id || roster?.name || 'unknown'}`;
-  return fetchWithIdempotency(key, '/api/rosters', {
+  const res = await fetchWithIdempotency(key, '/api/rosters', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(roster)
   });
+  if (res?.ok !== false) clearCacheKey(ROSTERS_CACHE_KEY);
+  return res;
 }
 
 export async function deleteRosterApi(id) {
   const key = `roster:delete:${id}`;
-  return fetchWithIdempotency(key, `/api/rosters/${id}`, {
+  const res = await fetchWithIdempotency(key, `/api/rosters/${id}`, {
     method: 'DELETE'
   });
+  if (res?.ok !== false) clearCacheKey(ROSTERS_CACHE_KEY);
+  return res;
 }
 
 // State sync queue to debounce rapid writes and prevent concurrent sync spamming

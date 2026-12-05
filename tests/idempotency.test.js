@@ -35,7 +35,10 @@ test('Idempotency & Concurrent Request Deduplication Suite', async (t) => {
     deleteRosterApi,
     saveMatchRecordApi,
     deleteMatchRecordApi,
-    syncGameStateApi
+    syncGameStateApi,
+    fetchTemplates,
+    fetchRosters,
+    clearCloudDataCache
   } = await import('../src/services/api.js');
 
   await t.test('1. saveTemplateApi deduplicates rapid concurrent calls into a single HTTP request', async () => {
@@ -130,5 +133,51 @@ test('Idempotency & Concurrent Request Deduplication Suite', async (t) => {
     const sentBody = JSON.parse(fetchCalls[0].options.body);
     assert.equal(sentBody.roundNumber, 4, 'Should send the latest debounced state');
     assert.equal(sentBody.isNight, false);
+  });
+
+  await t.test('6. fetchTemplates & fetchRosters use 7-day cache and auto-invalidate on mutations', async () => {
+    const prevFetch = global.fetch;
+    let getCalls = 0;
+    global.fetch = async (url, options = {}) => {
+      if (!options.method || options.method === 'GET') {
+        getCalls++;
+        if (url === '/api/templates') {
+          return { ok: true, json: async () => ({ ok: true, templates: [{ id: 't1', name: 'Deck 1' }] }) };
+        }
+        if (url === '/api/rosters') {
+          return { ok: true, json: async () => ({ ok: true, rosters: [{ id: 'r1', name: 'Nhóm 1' }] }) };
+        }
+      }
+      return { ok: true, json: async () => ({ ok: true }) };
+    };
+
+    try {
+      clearCloudDataCache();
+      const t1 = await fetchTemplates();
+      const t2 = await fetchTemplates();
+      assert.equal(t1.length, 1);
+      assert.equal(t2.length, 1);
+      assert.equal(getCalls, 1, 'Second fetchTemplates should hit 7-day cache');
+
+      await saveTemplateApi({ id: 't2', name: 'Deck 2' });
+      await fetchTemplates();
+      assert.equal(getCalls, 2, 'saveTemplateApi should invalidate templates cache');
+
+      const r1 = await fetchRosters();
+      const r2 = await fetchRosters();
+      assert.equal(r1.length, 1);
+      assert.equal(r2.length, 1);
+      assert.equal(getCalls, 3, 'Second fetchRosters should hit 7-day cache');
+
+      await saveRosterApi({ id: 'r2', name: 'Nhóm 2' });
+      await fetchRosters();
+      assert.equal(getCalls, 4, 'saveRosterApi should invalidate rosters cache');
+
+      clearCloudDataCache();
+      await fetchTemplates();
+      assert.equal(getCalls, 5, 'clearCloudDataCache should force next fetch to hit network');
+    } finally {
+      global.fetch = prevFetch;
+    }
   });
 });
