@@ -661,7 +661,7 @@ export const ROLES = [
     "teamCode": "V",
     "faction": "village",
     "factionType": "village",
-    "wakeOrder": 4.1,
+    "wakeOrder": 7.2,
     "wakeTime": "Mỗi đêm",
     "shortDesc": "Mỗi đêm chọn nhóm 3 người chơi ngồi liền kề. Nếu có ít nhất 1 Sói thì Quản trò gật đầu và Cáo giữ năng lực. Nếu không có Sói, Cáo mất phép vĩnh viễn.",
     "fullDesc": "Hằng đêm, Cáo thức dậy và chỉ vào một người chơi (người này cùng với 2 người ngồi sát 2 bên tạo thành nhóm 3 người). Quản trò kiểm tra xem trong nhóm 3 người đó có ít nhất một con Sói hay không. Nếu CÓ SÓI, Quản trò gật đầu, Cáo biết có sói lẩn khuất trong nhóm và GIỮ NGUYÊN NĂNG LỰC cho các đêm sau. Nếu HOÀN TOÀN KHÔNG CÓ SÓI, Quản trò lắc đầu và Cáo MẤT HOÀN TOÀN PHÉP THUẬT từ đêm đó.",
