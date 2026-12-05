@@ -30,7 +30,7 @@ export default function GameOverModal({ gameEndResult, onRestartGame }) {
             ? 'bg-rose-600/35'
             : isVillagerWin
             ? 'bg-amber-500/25'
-            : 'bg-purple-600/30'
+            : 'bg-[#332412]'
         }`} />
 
         {/* The Hanging Victory Battle Banner */}
@@ -56,7 +56,7 @@ export default function GameOverModal({ gameEndResult, onRestartGame }) {
               ) : isVillagerWin ? (
                 <Trophy className="w-10 h-10 sm:w-12 sm:h-12 text-amber-900 drop-shadow-[0_3px_6px_rgba(120,53,15,0.8)]" />
               ) : (
-                <Sparkles className="w-10 h-10 sm:w-12 sm:h-12 text-purple-900 drop-shadow-[0_3px_6px_rgba(88,28,135,0.8)]" />
+                <Sparkles className="w-10 h-10 sm:w-12 sm:h-12 text-[#3d2410] drop-shadow-sm" />
               )}
             </div>
 

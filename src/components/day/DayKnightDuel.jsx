@@ -29,8 +29,8 @@ export default function DayKnightDuel({
   // Nếu Kị Sĩ đã lật bài thách đấu rồi trong ván này
   if (knight && knight.hasUsedKnightDuel) {
     return (
-      <div id="day-knight-duel-section" className="p-3.5 rounded-2xl bg-[#090d18] border border-blue-900/40 text-slate-400 text-xs flex items-center gap-3">
-        <div className="w-8 h-8 rounded-xl bg-blue-950/60 border border-blue-800/40 flex items-center justify-center text-blue-400/60 shrink-0">
+      <div id="day-knight-duel-section" className="p-3.5 rounded-[4px] bg-[#161311] border border-[#6b5335]/60 text-[#a89070] text-xs flex items-center gap-3">
+        <div className="w-8 h-8 rounded-[3px] bg-[#2a2016] border border-[#8a6d43]/60 flex items-center justify-center text-[#c59b5f] shrink-0">
           <Swords className="w-4 h-4" />
         </div>
         <span>Kị Sĩ (#{knight.id} {knight.name}) đã kích hoạt quyền lật bài quyết đấu trong ván này.</span>
@@ -41,27 +41,27 @@ export default function DayKnightDuel({
   // TRƯỜNG HỢP 1: Chưa gán Kị Sĩ cho người chơi nào -> Hỗ trợ lộ diện Kị Sĩ tại chỗ
   if (!knight) {
     return (
-      <div id="day-knight-duel-section" className="p-4 rounded-2xl bg-gradient-to-r from-blue-950/80 via-[#0d1629] to-blue-950/80 border border-blue-500/80 shadow-[0_0_20px_rgba(59,130,246,0.3)] space-y-3">
-        <div className="flex items-center gap-3 border-b border-blue-900/60 pb-2.5">
-          <div className="w-10 h-10 rounded-xl bg-blue-900 border border-blue-500 flex items-center justify-center text-blue-300 shadow-[0_0_12px_rgba(59,130,246,0.5)] shrink-0">
+      <div id="day-knight-duel-section" className="p-4 rounded-[4px] bg-[#161311] border-2 border-[#8a6d43] shadow-lg space-y-3">
+        <div className="flex items-center gap-3 border-b border-[#4a392a] pb-2.5">
+          <div className="w-10 h-10 rounded-[3px] bg-[#2a2016] border border-[#c59b5f] flex items-center justify-center text-[#e8cfa8] shrink-0">
             <Swords className="w-5 h-5" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] uppercase font-black tracking-widest text-blue-300">
+              <span className="text-[10px] uppercase font-black tracking-widest text-[#c59b5f]">
                 Kỹ Năng Kị Sĩ Ban Ngày
               </span>
-              <span className="text-[10px] px-1.5 py-0.2 rounded bg-amber-950 border border-amber-600 text-amber-300 font-bold">
+              <span className="text-[10px] px-1.5 py-0.2 rounded-[2px] bg-[#332412] border border-[#8a6d43] text-[#e8cfa8] font-bold">
                 Chờ Lộ Diện
               </span>
             </div>
-            <h4 className="font-cinzel font-black text-white text-sm sm:text-base">
+            <h4 className="font-cinzel font-black text-[#efe2c9] text-sm sm:text-base">
               KỊ SĨ LẬT BÀI THÁCH ĐẤU
             </h4>
           </div>
         </div>
 
-        <p className="text-xs text-blue-200/80">
+        <p className="text-xs text-[#d6c4a8]">
           Chưa chỉ định người giữ vai Kị Sĩ. Chọn người chơi công khai lật thẻ Kị Sĩ để quyết đấu:
         </p>
 
@@ -79,19 +79,19 @@ export default function DayKnightDuel({
                     onAssignRole(p.id, knightRoleObj);
                   }
                 }}
-                className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between active:scale-95 ${
+                className={`p-2.5 rounded-[3px] border text-left transition-all cursor-pointer flex items-center justify-between active:scale-95 ${
                   hasOtherRole
-                    ? 'bg-[#0a0d18] border-slate-800 text-slate-400 hover:border-blue-500/60'
-                    : 'bg-[#101424] hover:bg-blue-950/70 border-blue-800/60 hover:border-blue-400 text-blue-100 shadow-sm'
+                    ? 'bg-[#14110f] border-[#3d2e20] text-[#8c785c] hover:border-[#8a6d43]'
+                    : 'bg-[#1e1813] hover:bg-[#2a2016] border-[#6b5335] hover:border-[#c59b5f] text-[#efe2c9] shadow-sm'
                 }`}
               >
                 <div className="truncate">
                   <div className="font-bold text-xs truncate">#{p.id} {p.name}</div>
-                  <div className="text-[10px] text-slate-400 truncate">
+                  <div className="text-[10px] text-[#a89070] truncate">
                     {pRole ? pRole.name : 'Chưa có vai'}
                   </div>
                 </div>
-                <UserCheck className="w-4 h-4 text-blue-400 shrink-0" />
+                <UserCheck className="w-4 h-4 text-[#c59b5f] shrink-0" />
               </button>
             );
           })}
@@ -133,27 +133,27 @@ export default function DayKnightDuel({
   };
 
   return (
-    <div id="day-knight-duel-section" className="p-4 rounded-2xl bg-gradient-to-r from-blue-950/80 via-[#0d1629] to-blue-950/80 border border-blue-500/80 shadow-[0_0_20px_rgba(59,130,246,0.3)] space-y-3">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-blue-900/60 pb-2.5">
+    <div id="day-knight-duel-section" className="p-4 rounded-[4px] bg-[#161311] border-2 border-[#8a6d43] shadow-lg space-y-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#4a392a] pb-2.5">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-blue-900 border border-blue-500 flex items-center justify-center text-blue-300 shadow-[0_0_12px_rgba(59,130,246,0.5)] shrink-0">
+          <div className="w-10 h-10 rounded-[3px] bg-[#2a2016] border border-[#c59b5f] flex items-center justify-center text-[#e8cfa8] shrink-0">
             <Swords className="w-5 h-5" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] uppercase font-black tracking-widest text-blue-300">
+              <span className="text-[10px] uppercase font-black tracking-widest text-[#c59b5f]">
                 Kỹ Năng Đặc Biệt Ban Ngày
               </span>
-              <span className="text-[10px] px-1.5 py-0.2 rounded bg-blue-900 border border-blue-600 text-blue-200 font-bold">
+              <span className="text-[10px] px-1.5 py-0.2 rounded-[2px] bg-[#2a2016] border border-[#8a6d43] text-[#e8cfa8] font-bold">
                 1 lần duy nhất
               </span>
               {hasLynchedToday && (
-                <span className="text-[10px] px-1.5 py-0.2 rounded bg-amber-950 border border-amber-700 text-amber-300 font-bold flex items-center gap-1">
+                <span className="text-[10px] px-1.5 py-0.2 rounded-[2px] bg-[#332412] border border-[#c59b5f]/70 text-[#f0d6ab] font-bold flex items-center gap-1">
                   <AlertTriangle className="w-3 h-3" /> Đã vote treo cổ
                 </span>
               )}
             </div>
-            <h4 className="font-cinzel font-black text-white text-sm sm:text-base">
+            <h4 className="font-cinzel font-black text-[#efe2c9] text-sm sm:text-base">
               KỊ SĨ LẬT BÀI THÁCH ĐẤU: {knight.name} (#{knight.id})
             </h4>
           </div>
@@ -170,19 +170,19 @@ export default function DayKnightDuel({
       </div>
 
       <div className="flex items-center justify-between gap-2">
-        <p className="text-xs text-blue-200/80">
+        <p className="text-xs text-[#d6c4a8]">
           Chọn 1 người chơi để Kị Sĩ lật bài chỉ mặt điểm tên:
         </p>
 
         {/* Compact search bar */}
         <div className="relative shrink-0">
-          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-3.5 h-3.5 text-[#a89070] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
             placeholder="Tìm tên / #ghế..."
-            className="w-24 sm:w-32 text-xs py-0.5 pl-7 pr-2 rounded-lg bg-black/60 border border-slate-700/80 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-blue-500"
+            className="w-24 sm:w-32 text-xs py-0.5 pl-7 pr-2 rounded-[3px] bg-[#14110f] border border-[#6b5335]/70 text-[#efe2c9] placeholder-[#8c785c] focus:outline-none focus:border-[#c59b5f]"
           />
         </div>
       </div>
@@ -195,19 +195,19 @@ export default function DayKnightDuel({
               key={p.id}
               type="button"
               onClick={() => setSelectedKnightTargetId(p.id)}
-              className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between ${
+              className={`p-2.5 rounded-[3px] border text-left transition-all cursor-pointer flex items-center justify-between ${
                 isSelected
-                  ? 'bg-blue-900/90 border-blue-400 text-white shadow-[0_0_15px_rgba(59,130,246,0.5)] ring-1 ring-blue-400'
-                  : 'bg-[#101424] hover:bg-[#181e35] border-slate-800 text-slate-300'
+                  ? 'bg-[#3d1115] border-[#c59b5f] text-[#efe2c9] ring-1 ring-[#c59b5f]'
+                  : 'bg-[#1e1813] hover:bg-[#2a2016] border-[#4a392a] text-[#d6c4a8]'
               }`}
             >
               <div className="truncate">
                 <div className="font-bold text-xs truncate">#{p.id} {p.name}</div>
-                <div className="text-[10px] text-slate-400 truncate">
+                <div className="text-[10px] text-[#a89070] truncate">
                   {getPlayerRole(p)?.name || 'Chưa lộ'}
                 </div>
               </div>
-              {isSelected && <span className="text-xs text-blue-300 font-bold">⚔️</span>}
+              {isSelected && <span className="text-xs text-[#e8cfa8] font-bold">⚔️</span>}
             </button>
           );
         })}

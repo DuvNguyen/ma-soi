@@ -1,6 +1,7 @@
 import React from 'react';
 import { Star, Award, RotateCcw, ChevronDown, ChevronUp } from 'lucide-react';
 import GothicButton from '../ui/GothicButton';
+import GrimoireFrame from '../ui/GrimoireFrame';
 import { getPlayerRole } from '../../utils/roleUtils';
 
 export default function DaySheriffBanner({
@@ -15,39 +16,33 @@ export default function DaySheriffBanner({
   const sheriffDead = sheriff && !sheriff.isAlive;
 
   return (
-    <div className={`p-4 rounded-2xl border transition-all backdrop-blur-md ${
-      sheriffDead
-        ? 'bg-rose-950/50 border-rose-600/90 shadow-[0_0_20px_rgba(225,29,72,0.3)]'
-        : sheriff
-        ? 'bg-[#151226]/60 border-amber-600/60 shadow-[0_2px_15px_rgba(245,158,11,0.2)]'
-        : 'bg-[#10121d]/60 border-purple-900/60'
-    }`}>
+    <GrimoireFrame variant={sheriffDead ? 'crimson' : 'parchment'}>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className={`w-9 h-9 rounded-xl flex items-center justify-center font-bold text-sm border shrink-0 ${
+          <div className={`w-9 h-9 rounded-[4px] flex items-center justify-center font-bold text-sm border-2 shrink-0 ${
             sheriffDead
-              ? 'bg-rose-900 border-rose-500 text-rose-200'
+              ? 'bg-[#7c1d23] border-[#1a1410] text-[#efe2c9]'
               : sheriff
-              ? 'bg-amber-950 border-amber-500 text-amber-300 shadow-[0_0_12px_rgba(245,158,11,0.5)]'
-              : 'bg-purple-950 border-purple-800 text-purple-300'
+              ? 'bg-[#1a1410] border-[#1a1410] text-[#c59b5f]'
+              : 'bg-[#dfd0b4] border-[#1a1410]/70 text-[#3a2e22]'
           }`}>
             <Star className="w-5 h-5 fill-current" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] uppercase font-black tracking-widest text-amber-400">
+              <span className="text-[10px] uppercase font-black tracking-widest text-[#5c4938]">
                 Cảnh Sát Trưởng
               </span>
-              <span className="text-[10px] px-1.5 py-0.2 rounded bg-amber-950/80 border border-amber-700/80 text-amber-300 font-bold">
+              <span className="text-[10px] px-1.5 py-0.2 rounded-[3px] bg-[#1a1410] text-[#efe2c9] font-bold">
                 Phiếu vote x2
               </span>
             </div>
-            <h4 className="text-sm sm:text-base font-black font-cinzel text-white">
+            <h4 className="text-sm sm:text-base font-black font-cinzel text-[#1a1410]">
               {sheriff ? (
                 <span>
-                  Cảnh Sát Trưởng: <strong className="text-amber-300">{sheriff.name} (#{sheriff.id})</strong>
-                  <span className="text-xs text-slate-400 font-normal ml-2">
-                    (Vai: {getPlayerRole(sheriff)?.name || 'Chưa lộ vai'})
+                  <strong className="text-[#7c1d23]">{sheriff.name} (#{sheriff.id})</strong>
+                  <span className="text-xs text-[#4a392a] font-normal ml-2">
+                    ({getPlayerRole(sheriff)?.name || 'Chưa lộ vai'})
                   </span>
                 </span>
               ) : (
@@ -55,8 +50,8 @@ export default function DaySheriffBanner({
               )}
             </h4>
             {sheriffDead && (
-              <p className="text-xs text-rose-300 font-bold mt-0.5">
-                ⚠️ Cảnh Sát Trưởng đã hy sinh — Cần chỉ định người kế nhiệm.
+              <p className="text-xs text-[#7c1d23] font-bold mt-0.5">
+                Cảnh Sát Trưởng đã hy sinh — Cần chỉ định người kế nhiệm.
               </p>
             )}
           </div>
@@ -64,7 +59,7 @@ export default function DaySheriffBanner({
 
         <div className="flex items-center gap-2 shrink-0">
           <GothicButton
-            variant={sheriffDead ? 'blood' : sheriff ? 'gold' : 'witch'}
+            variant={sheriffDead ? 'blood' : sheriff ? 'primary' : 'secondary'}
             size="sm"
             icon={sheriffDead ? RotateCcw : Award}
             onClick={() => {
@@ -83,10 +78,10 @@ export default function DaySheriffBanner({
 
       {/* Quick Sheriff Selector Drawer */}
       {showSheriffSelector && (
-        <div className="mt-3 pt-3 border-t border-slate-800 animate-fade-in space-y-2">
-          <div className="text-xs text-slate-300 flex items-center justify-between">
+        <div className="mt-3 pt-3 border-t border-[#1a1410]/30 animate-fade-in space-y-2">
+          <div className="text-xs text-[#3a2e22] flex items-center justify-between">
             <span>Chỉ định Cảnh Sát Trưởng (phiếu x2):</span>
-            <span className="text-[11px] text-amber-300/80">Chức vụ song song</span>
+            <span className="text-[11px] text-[#5c4938]">Chức vụ song song</span>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-1.5 max-h-48 overflow-y-auto pr-1">
@@ -120,7 +115,7 @@ export default function DaySheriffBanner({
                   <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border shrink-0 ${
                     isCurrentSheriff
                       ? 'bg-amber-900 text-amber-200 border-amber-500'
-                      : 'bg-slate-900 text-slate-400 border-slate-800'
+                      : 'bg-[#1a1410] text-slate-400 border-slate-800'
                   }`}>
                     {isCurrentSheriff ? 'Đang giữ' : 'Trao'}
                   </span>
@@ -130,6 +125,6 @@ export default function DaySheriffBanner({
           </div>
         </div>
       )}
-    </div>
+    </GrimoireFrame>
   );
 }

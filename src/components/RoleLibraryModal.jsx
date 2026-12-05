@@ -63,10 +63,10 @@ export default function RoleLibraryModal({ isOpen, onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6 bg-black/65 backdrop-blur-sm animate-fade-in touch-manipulation">
-      <div className="bg-[#0e101a]/90 border border-purple-950/80 rounded-2xl sm:rounded-3xl w-full max-w-5xl shadow-[0_0_50px_rgba(0,0,0,0.95)] backdrop-blur-md flex flex-col h-[94vh] max-h-[94vh] overflow-hidden text-slate-100">
+      <div className="bg-[#161311] border border-[#4a392a] rounded-2xl sm:rounded-3xl w-full max-w-5xl shadow-[0_0_50px_rgba(0,0,0,0.95)] backdrop-blur-md flex flex-col h-[94vh] max-h-[94vh] overflow-hidden text-slate-100">
         
         {/* ================= MODAL TOP HEADER ================= */}
-        <div className="p-3 sm:p-4 border-b border-purple-950/60 bg-[#090b14]/95 flex items-center justify-between gap-3 shrink-0">
+        <div className="p-3 sm:p-4 border-b border-[#4a392a] bg-[#161311] flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
             {/* Mobile Back button when inside detail inspector */}
             <div className="md:hidden">
@@ -74,20 +74,20 @@ export default function RoleLibraryModal({ isOpen, onClose }) {
                 <button
                   type="button"
                   onClick={() => setMobileView('grid')}
-                  className="h-9 px-2.5 rounded-xl bg-purple-950/80 border border-purple-700/80 hover:border-purple-400 text-purple-200 text-xs font-bold flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer shadow-sm"
+                  className="h-9 px-2.5 rounded-xl bg-[#2a2016] border border-[#8a6d43]/80 hover:border-[#c59b5f] text-[#efe2c9] text-xs font-bold flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer shadow-sm"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>Bộ Sưu Tập</span>
                 </button>
               ) : (
-                <div className="w-9 h-9 rounded-xl bg-purple-950/70 border border-purple-700/60 flex items-center justify-center text-purple-300 shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-[#2a2016] border border-[#8a6d43]/60 flex items-center justify-center text-[#c59b5f] shrink-0">
                   <BookOpen className="w-4 h-4" />
                 </div>
               )}
             </div>
 
             {/* Desktop Brand Icon */}
-            <div className="hidden md:flex w-9 h-9 rounded-xl bg-purple-950/70 border border-purple-700/60 items-center justify-center text-purple-300 shrink-0">
+            <div className="hidden md:flex w-9 h-9 rounded-xl bg-[#2a2016] border border-[#8a6d43]/60 items-center justify-center text-[#c59b5f] shrink-0">
               <BookOpen className="w-4 h-4" />
             </div>
 
@@ -95,7 +95,7 @@ export default function RoleLibraryModal({ isOpen, onClose }) {
               <h2 className="font-cinzel font-black text-sm sm:text-base md:text-lg text-slate-100 tracking-wide truncate">
                 THƯ VIỆN {ROLES.length} VAI TRÒ
               </h2>
-              <p className="text-[10px] sm:text-xs text-purple-300/70 truncate hidden sm:block">
+              <p className="text-[10px] sm:text-xs text-[#c59b5f] truncate hidden sm:block">
                 Bách khoa toàn thư kỹ năng, thứ tự gọi đêm và khẩu lệnh Quản trò
               </p>
             </div>
@@ -103,14 +103,14 @@ export default function RoleLibraryModal({ isOpen, onClose }) {
 
           <div className="flex items-center gap-1.5 shrink-0">
             {/* View Mode Toggle on Mobile (Grid 3 cols vs List) */}
-            <div className="flex md:hidden items-center bg-[#07080e] border border-purple-950/80 p-0.5 rounded-xl">
+            <div className="flex md:hidden items-center bg-[#161311] border border-[#4a392a] p-0.5 rounded-xl">
               <button
                 type="button"
                 onClick={() => { setDisplayMode('grid'); setMobileView('grid'); }}
                 title="Dạng lưới thẻ bài"
                 aria-label="Chuyển chế độ xem dạng lưới thẻ bài"
                 className={`hit-44 p-1.5 rounded-lg transition-colors cursor-pointer ${
-                  displayMode === 'grid' && mobileView === 'grid' ? 'bg-purple-900/80 text-white' : 'text-slate-400'
+                  displayMode === 'grid' && mobileView === 'grid' ? 'bg-[#332412] text-white' : 'text-slate-400'
                 }`}
               >
                 <LayoutGrid className="w-4 h-4" />
@@ -121,7 +121,7 @@ export default function RoleLibraryModal({ isOpen, onClose }) {
                 title="Dạng danh sách"
                 aria-label="Chuyển chế độ xem dạng danh sách"
                 className={`hit-44 p-1.5 rounded-lg transition-colors cursor-pointer ${
-                  displayMode === 'list' && mobileView === 'grid' ? 'bg-purple-900/80 text-white' : 'text-slate-400'
+                  displayMode === 'list' && mobileView === 'grid' ? 'bg-[#332412] text-white' : 'text-slate-400'
                 }`}
               >
                 <List className="w-4 h-4" />
@@ -138,19 +138,19 @@ export default function RoleLibraryModal({ isOpen, onClose }) {
         </div>
 
         {/* ================= SEARCH & FACTION TABS (HIDDEN IN MOBILE DETAIL) ================= */}
-        <div className={`p-2.5 sm:p-3 border-b border-purple-950/50 bg-[#07080f]/90 shrink-0 ${
+        <div className={`p-2.5 sm:p-3 border-b border-[#4a392a] bg-[#161311] shrink-0 ${
           mobileView === 'detail' ? 'hidden md:block' : 'block'
         }`}>
           <div className="flex flex-col sm:flex-row items-center gap-2">
             {/* Search Input */}
             <div className="relative flex-1 w-full">
-              <Search className="w-4 h-4 text-purple-400/80 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#c59b5f] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Tìm theo tên vai trò, tiếng Anh hoặc kỹ năng..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full bg-[#0d0f1b] border border-purple-950/90 rounded-xl pl-9 pr-8 py-2 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-purple-600 transition-colors"
+                className="w-full bg-[#161311] border border-[#4a392a] rounded-xl pl-9 pr-8 py-2 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-[#c59b5f] transition-colors"
               />
               {searchTerm && (
                 <button
@@ -187,8 +187,8 @@ export default function RoleLibraryModal({ isOpen, onClose }) {
                           ? 'bg-amber-950 text-amber-200 border-amber-600 shadow-[0_0_12px_rgba(245,158,11,0.4)]'
                           : f.id === '?'
                           ? 'bg-emerald-950 text-emerald-200 border-emerald-600 shadow-[0_0_12px_rgba(16,185,129,0.4)]'
-                          : 'bg-purple-950 text-purple-200 border-purple-600 shadow-[0_0_12px_rgba(168,85,247,0.4)]'
-                        : 'bg-[#0d0f1b] border-purple-950/80 text-slate-400 hover:text-slate-200 hover:border-purple-800'
+                          : 'bg-[#2a2016] text-[#efe2c9] border-[#c59b5f] shadow-md'
+                        : 'bg-[#161311] border-[#4a392a] text-slate-400 hover:text-slate-200 hover:border-[#8a6d43]'
                     }`}
                   >
                     {f.label}
@@ -203,12 +203,12 @@ export default function RoleLibraryModal({ isOpen, onClose }) {
         <div className="flex-1 flex overflow-hidden relative">
 
           {/* ---------------- LEFT: CODEX INVENTORY (ROLES LIST/GRID) ---------------- */}
-          <div className={`w-full md:w-80 lg:w-96 md:border-r border-purple-950/70 overflow-y-auto p-2 sm:p-2.5 bg-[#0b0c15] ${
+          <div className={`w-full md:w-80 lg:w-96 md:border-r border-[#4a392a] overflow-y-auto p-2 sm:p-2.5 bg-[#161311] ${
             mobileView === 'detail' ? 'hidden md:block' : 'block'
           }`}>
             {filteredRoles.length === 0 ? (
               <div className="p-8 text-center text-slate-500">
-                <Search className="w-8 h-8 mx-auto mb-2 opacity-40 text-purple-400" />
+                <Search className="w-8 h-8 mx-auto mb-2 opacity-40 text-[#c59b5f]" />
                 <p className="text-xs">Không tìm thấy vai trò nào phù hợp</p>
               </div>
             ) : displayMode === 'grid' ? (
@@ -233,20 +233,20 @@ export default function RoleLibraryModal({ isOpen, onClose }) {
                             ? 'bg-gradient-to-b from-[#382009] to-[#1c1004] border-amber-500 shadow-[0_0_18px_rgba(245,158,11,0.6)] ring-1 ring-amber-400'
                             : isVariable
                             ? 'bg-gradient-to-b from-[#06301d] to-[#03190e] border-emerald-500 shadow-[0_0_18px_rgba(16,185,129,0.6)] ring-1 ring-emerald-400'
-                            : 'bg-gradient-to-b from-[#280d47] to-[#140624] border-purple-500 shadow-[0_0_18px_rgba(168,85,247,0.6)] ring-1 ring-purple-400'
+                            : 'bg-gradient-to-b from-[#280d47] to-[#140624] border-[#c59b5f] shadow-md ring-1 ring-[#c59b5f]'
                           : isWolf
                           ? 'bg-[#150406] hover:bg-[#23060a] border-rose-900/60 hover:border-rose-600 text-slate-200'
                           : isNeutral
                           ? 'bg-[#170e04] hover:bg-[#241606] border-amber-900/60 hover:border-amber-600 text-slate-200'
                           : isVariable
-                          ? 'bg-[#04160e] hover:bg-[#072517] border-emerald-900/60 hover:border-emerald-600 text-slate-200'
-                          : 'bg-[#0f111d] hover:bg-[#171a2e] border-purple-950/70 hover:border-purple-600 text-slate-300'
+                          ? 'bg-[#161311] hover:bg-[#161311] border-emerald-900/60 hover:border-emerald-600 text-slate-200'
+                          : 'bg-[#161311] hover:bg-[#171a2e] border-[#4a392a] hover:border-[#c59b5f] text-slate-300'
                       }`}
                     >
                       {/* Top Badges: Wake order & Team */}
                       <div className="w-full flex items-center justify-between mb-1 px-0.5">
                         <span className={`text-[9px] font-mono font-bold px-1 rounded ${
-                          isWolf ? 'bg-rose-950/80 text-rose-300' : isNeutral ? 'bg-amber-950/80 text-amber-300' : isVariable ? 'bg-emerald-950/80 text-emerald-300' : 'bg-purple-950/80 text-purple-300'
+                          isWolf ? 'bg-rose-950/80 text-rose-300' : isNeutral ? 'bg-amber-950/80 text-amber-300' : isVariable ? 'bg-emerald-950/80 text-emerald-300' : 'bg-[#2a2016] text-[#c59b5f]'
                         }`}>
                           {r.wakeOrder < 80 ? `#${r.wakeOrder}` : '☀️'}
                         </span>
@@ -311,14 +311,14 @@ export default function RoleLibraryModal({ isOpen, onClose }) {
                             ? 'bg-gradient-to-r from-amber-950 to-[#281705] border-amber-500 text-white shadow-md'
                             : isVariable
                             ? 'bg-gradient-to-r from-emerald-950 to-[#042816] border-emerald-500 text-white shadow-md'
-                            : 'bg-gradient-to-r from-purple-950 to-[#200638] border-purple-500 text-white shadow-md'
+                            : 'bg-[#1e1813] border-[#c59b5f] text-white shadow-md'
                           : isWolf
                           ? 'bg-[#160406] hover:bg-[#24060a] border-rose-900/60 text-slate-200'
                           : isNeutral
                           ? 'bg-[#180e04] hover:bg-[#261706] border-amber-900/60 text-slate-200'
                           : isVariable
-                          ? 'bg-[#04180e] hover:bg-[#062617] border-emerald-900/60 text-slate-200'
-                          : 'bg-[#0f111d] hover:bg-[#16192c] border-purple-950/60 text-slate-300'
+                          ? 'bg-[#161311] hover:bg-[#161311] border-emerald-900/60 text-slate-200'
+                          : 'bg-[#161311] hover:bg-[#16192c] border-[#4a392a] text-slate-300'
                       }`}
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
@@ -329,7 +329,7 @@ export default function RoleLibraryModal({ isOpen, onClose }) {
                             ? 'bg-amber-950 text-amber-300 border-amber-800'
                             : isVariable
                             ? 'bg-emerald-950 text-emerald-300 border-emerald-800'
-                            : 'bg-slate-900 text-slate-300 border-purple-950'
+                            : 'bg-[#1a1410] text-slate-300 border-[#4a392a]'
                         }`}>
                           {r.wakeOrder < 80 ? r.wakeOrder : '☀️'}
                         </div>
@@ -360,25 +360,25 @@ export default function RoleLibraryModal({ isOpen, onClose }) {
           </div>
 
           {/* ---------------- RIGHT: RPG CARD INSPECTOR (FULL DETAIL) ---------------- */}
-          <div className={`flex-1 overflow-y-auto p-3 sm:p-5 md:p-6 space-y-4 bg-[#0a0c14] ${
+          <div className={`flex-1 overflow-y-auto p-3 sm:p-5 md:p-6 space-y-4 bg-[#161311] ${
             mobileView === 'grid' ? 'hidden md:block' : 'block'
           }`}>
             {activeRole ? (
               <div className="max-w-2xl mx-auto space-y-4">
                 
                 {/* Mobile Sub-Navigation Bar: Previous / Next Card Navigation */}
-                <div className="flex items-center justify-between border-b border-purple-950/60 pb-3">
+                <div className="flex items-center justify-between border-b border-[#4a392a] pb-3">
                   <button
                     type="button"
                     onClick={handlePrevRole}
-                    className="hit-44 h-8 px-2.5 rounded-lg bg-purple-950/60 hover:bg-purple-900/80 border border-purple-800/60 text-purple-200 text-xs font-bold flex items-center gap-1 transition-all active:scale-95 cursor-pointer"
+                    className="hit-44 h-8 px-2.5 rounded-lg bg-[#2a2016] hover:bg-[#332412] border border-[#6b5335] text-[#efe2c9] text-xs font-bold flex items-center gap-1 transition-all active:scale-95 cursor-pointer"
                   >
                     <ChevronLeft className="w-4 h-4" />
                     <span>Trước</span>
                   </button>
 
                   <div className="text-center">
-                    <span className="text-[11px] font-mono text-purple-300/80 font-bold">
+                    <span className="text-[11px] font-mono text-[#c59b5f] font-bold">
                       {currentIndex + 1} / {filteredRoles.length} Thẻ Bài
                     </span>
                   </div>
@@ -386,7 +386,7 @@ export default function RoleLibraryModal({ isOpen, onClose }) {
                   <button
                     type="button"
                     onClick={handleNextRole}
-                    className="hit-44 h-8 px-2.5 rounded-lg bg-purple-950/60 hover:bg-purple-900/80 border border-purple-800/60 text-purple-200 text-xs font-bold flex items-center gap-1 transition-all active:scale-95 cursor-pointer"
+                    className="hit-44 h-8 px-2.5 rounded-lg bg-[#2a2016] hover:bg-[#332412] border border-[#6b5335] text-[#efe2c9] text-xs font-bold flex items-center gap-1 transition-all active:scale-95 cursor-pointer"
                   >
                     <span>Sau</span>
                     <ChevronRight className="w-4 h-4" />
@@ -402,7 +402,7 @@ export default function RoleLibraryModal({ isOpen, onClose }) {
                         ? 'border-rose-500 shadow-[0_0_30px_rgba(225,29,72,0.6)] ring-1 ring-rose-400'
                         : activeRole.teamCode === '3'
                         ? 'border-amber-500 shadow-[0_0_30px_rgba(245,158,11,0.6)] ring-1 ring-amber-400'
-                        : 'border-purple-500 shadow-[0_0_30px_rgba(168,85,247,0.5)] ring-1 ring-purple-400'
+                        : 'border-[#c59b5f] shadow-md ring-1 ring-[#c59b5f]'
                     }`}>
                       {activeRole.image ? (
                         <img
@@ -435,7 +435,7 @@ export default function RoleLibraryModal({ isOpen, onClose }) {
                         [{activeRole.teamCode}] {activeRole.team}
                       </span>
 
-                      <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-purple-950/80 border border-purple-800 text-purple-300 font-medium">
+                      <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-[#2a2016] border border-[#8a6d43] text-[#c59b5f] font-medium">
                         {activeRole.expansion || 'Ma Sói Cơ Bản'}
                       </span>
                     </div>
@@ -455,7 +455,7 @@ export default function RoleLibraryModal({ isOpen, onClose }) {
                           ? 'bg-rose-950/30 border-rose-900/50 text-rose-200'
                           : activeRole.teamCode === '3'
                           ? 'bg-amber-950/30 border-amber-900/50 text-amber-200'
-                          : 'bg-purple-950/30 border-purple-900/50 text-purple-200'
+                          : 'bg-[#2a2016] border-[#6b5335] text-[#efe2c9]'
                       }`}>
                         {activeRole.shortDesc}
                       </p>
@@ -466,8 +466,8 @@ export default function RoleLibraryModal({ isOpen, onClose }) {
                 {/* RPG Lore & Mechanics Bento Panels */}
                 <div className="space-y-2.5 pt-1 text-left">
                   {/* Detailed Description */}
-                  <div className="p-3 sm:p-4 rounded-xl bg-[#0f111d] border border-purple-950/80 shadow-sm">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-purple-300 mb-1.5 flex items-center gap-1.5">
+                  <div className="p-3 sm:p-4 rounded-xl bg-[#161311] border border-[#4a392a] shadow-sm">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#c59b5f] mb-1.5 flex items-center gap-1.5">
                       <span>📖 Chi Tiết Năng Lực & Luật Chơi:</span>
                     </h4>
                     <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
@@ -477,11 +477,11 @@ export default function RoleLibraryModal({ isOpen, onClose }) {
 
                   {/* GM Script */}
                   {activeRole.gmCall && (
-                    <div className="p-3 sm:p-4 rounded-xl bg-purple-950/20 border border-purple-900/40 shadow-sm">
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-purple-300 mb-1 flex items-center gap-1.5">
+                    <div className="p-3 sm:p-4 rounded-xl bg-[#2a2016] border border-[#6b5335] shadow-sm">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-[#c59b5f] mb-1 flex items-center gap-1.5">
                         <span>🗣️ Kịch Bản Quản Trò Gọi Thức Dậy:</span>
                       </h4>
-                      <p className="text-xs sm:text-sm text-purple-200 italic leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#efe2c9] italic leading-relaxed">
                         "{activeRole.gmCall}"
                       </p>
                     </div>

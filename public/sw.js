@@ -1,5 +1,5 @@
 // Service Worker for Quản Trò Ma Sói PWA
-const CACHE_NAME = 'werewolf-pwa-v3';
+const CACHE_NAME = 'werewolf-pwa-v5';
 
 const STATIC_ASSETS = [
   '/',
@@ -10,9 +10,14 @@ const STATIC_ASSETS = [
   '/apple-touch-icon.png',
   '/icon-192.png',
   '/icon-512.png',
-  '/bg-day-sun.jpg',
-  '/bg-night-moon.jpg',
+  '/bg-day-woodcut-v1.webp',
+  '/bg-night-woodcut-v1.webp',
+  '/bg-day-woodcut-mobile-v1.webp',
+  '/bg-night-woodcut-mobile-v1.webp',
   '/parchment-bg.png',
+  '/grimoire-parchment.jpg',
+  '/grimoire-leather.jpg',
+  '/card-back.jpg',
   '/victory-banner.png',
   '/wolf-icon.png'
 ];

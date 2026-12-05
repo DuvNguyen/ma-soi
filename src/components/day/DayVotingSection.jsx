@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Flame, Check, RotateCcw, Sparkles, Gavel, UserX, Star, Scale } from 'lucide-react';
 import GothicButton from '../ui/GothicButton';
 import GothicBadge from '../ui/GothicBadge';
+import GrimoireFrame, { GrimoireRibbon } from '../ui/GrimoireFrame';
 import PlayerSeatCard from '../ui/PlayerSeatCard';
 import SearchInput from '../ui/SearchInput';
 import WolfIcon from '../ui/WolfIcon';
@@ -37,11 +38,11 @@ export default function DayVotingSection({
   });
 
   return (
-    <div className="p-5 rounded-2xl bg-[#0f111c]/60 backdrop-blur-md border border-purple-900/60 shadow-[0_4px_25px_rgba(0,0,0,0.6)] space-y-4">
+    <GrimoireFrame innerClassName="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div className="flex items-center justify-between w-full sm:w-auto gap-3">
-          <h3 className="font-bold text-base text-slate-100 flex items-center gap-2 font-cinzel">
-            <Flame className="w-5 h-5 text-orange-400" />
+          <h3 className="font-bold text-base text-[#1a1410] flex items-center gap-2 font-cinzel">
+            <Flame className="w-5 h-5 text-[#7c1d23]" />
             BIỂU QUYẾT TREO CỔ
           </h3>
           {hasStutteringJudge && nightState?.stutteringJudgeSignal && (
@@ -152,7 +153,7 @@ export default function DayVotingSection({
               const badges = (
                 <div className="flex items-center gap-1 flex-wrap">
                   {nightState?.ravenTargetId === p.id && !nightState?.ravenSkipped && (
-                    <span className="text-[10px] px-1 py-0.2 rounded font-black bg-purple-950 text-purple-300 border border-purple-600" title="Quạ phạt (+2)">
+                    <span className="text-[10px] px-1 py-0.2 rounded font-black bg-[#2a2016] text-[#c59b5f] border border-[#c59b5f]" title="Quạ phạt (+2)">
                       🪶 +2
                     </span>
                   )}
@@ -173,9 +174,9 @@ export default function DayVotingSection({
 
               const subtext = (
                 <div className="flex items-center justify-between gap-1 w-full text-caption">
-                  <span className="truncate text-slate-300">
+                  <span className={`min-w-0 truncate ${isSelected ? 'text-[#f5e6d3]' : 'text-[#4a392a]'}`}>
                     {p.isCursedWolf && origRole ? (
-                      <span className="text-rose-300 font-bold">{pRole?.name}</span>
+                      <span className={`font-bold ${isSelected ? 'text-[#f5c2c7]' : 'text-[#63171e]'}`}>{pRole?.name}</span>
                     ) : (
                       pRole?.name || 'Chưa lộ vai'
                     )}
@@ -251,6 +252,6 @@ export default function DayVotingSection({
           )}
         </>
       )}
-    </div>
+    </GrimoireFrame>
   );
 }

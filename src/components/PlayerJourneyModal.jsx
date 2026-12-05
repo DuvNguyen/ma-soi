@@ -50,7 +50,7 @@ export default function PlayerJourneyModal({ isOpen, onClose, player: initialPla
       case 'HYPNOTIZED':
         return <span className="text-sm">🎵</span>;
       default:
-        return <Sparkles className="w-4 h-4 text-purple-400" />;
+        return <Sparkles className="w-4 h-4 text-[#c59b5f]" />;
     }
   };
 
@@ -118,7 +118,7 @@ export default function PlayerJourneyModal({ isOpen, onClose, player: initialPla
       title="CHUỖI BIẾN ĐỔI VAI TRÒ"
       subtitle={`Hành trình thân phận của #${player.id} ${player.name}`}
       icon={Workflow}
-      iconColor="text-purple-400"
+      iconColor="text-[#c59b5f]"
       maxWidth="max-w-2xl"
       showClawMarks={true}
       showWolfWatermark={true}
@@ -137,7 +137,7 @@ export default function PlayerJourneyModal({ isOpen, onClose, player: initialPla
                   onClick={() => setSelectedPlayerId(p.id)}
                   className={`px-2.5 py-1 rounded-xl text-xs font-bold border transition-all shrink-0 cursor-pointer flex items-center gap-1.5 ${
                     isSelected
-                      ? 'bg-purple-950 border-purple-500 text-purple-200 shadow-md ring-1 ring-purple-500/50'
+                      ? 'bg-[#2a2016] border-[#c59b5f] text-[#efe2c9] shadow-md ring-1 ring-[#c59b5f]'
                       : 'bg-black/40 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
                   }`}
                 >
@@ -153,14 +153,14 @@ export default function PlayerJourneyModal({ isOpen, onClose, player: initialPla
         {/* Player Profile & Mode Toggle */}
         <div className={`p-3.5 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
           !player.isAlive
-            ? 'bg-[#0e0f17] border-slate-800'
+            ? 'bg-[#161311] border-slate-800'
             : isWolf
             ? 'bg-gradient-to-r from-[#240609] to-[#120204] border-rose-800/80 shadow-[0_0_15px_rgba(225,29,72,0.3)]'
-            : 'bg-[#101222] border-purple-900/70'
+            : 'bg-[#161311] border-[#6b5335]'
         }`}>
           <div className="flex items-center gap-3">
             <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-sm shrink-0 border ${
-              isWolf ? 'bg-rose-950 text-rose-300 border-rose-600' : 'bg-purple-950 text-purple-300 border-purple-700'
+              isWolf ? 'bg-rose-950 text-rose-300 border-rose-600' : 'bg-[#2a2016] text-[#c59b5f] border-[#8a6d43]'
             }`}>
               #{player.id}
             </div>
@@ -180,7 +180,7 @@ export default function PlayerJourneyModal({ isOpen, onClose, player: initialPla
               </div>
 
               <div className="text-xs text-slate-300 mt-0.5 flex flex-wrap items-center gap-1.5">
-                <span>Hiện tại: <strong className={isWolf ? 'text-rose-300' : 'text-purple-300'}>{currentRole?.name || 'Chưa gán vai'}</strong></span>
+                <span>Hiện tại: <strong className={isWolf ? 'text-rose-300' : 'text-[#c59b5f]'}>{currentRole?.name || 'Chưa gán vai'}</strong></span>
                 {originalRole && originalRole.id !== currentRole?.id && (
                   <span className="text-[11px] text-slate-400">
                     (Ban đầu: <strong className="text-slate-300">{originalRole.name}</strong>)
@@ -197,7 +197,7 @@ export default function PlayerJourneyModal({ isOpen, onClose, player: initialPla
               onClick={() => setViewMode('graph')}
               className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                 viewMode === 'graph'
-                  ? 'bg-purple-900/80 border border-purple-500/80 text-purple-200 shadow-sm'
+                  ? 'bg-[#332412] border border-[#c59b5f] text-[#efe2c9] shadow-sm'
                   : 'text-slate-400 hover:text-slate-200 border border-transparent'
               }`}
             >
@@ -209,7 +209,7 @@ export default function PlayerJourneyModal({ isOpen, onClose, player: initialPla
               onClick={() => setViewMode('timeline')}
               className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                 viewMode === 'timeline'
-                  ? 'bg-purple-900/80 border border-purple-500/80 text-purple-200 shadow-sm'
+                  ? 'bg-[#332412] border border-[#c59b5f] text-[#efe2c9] shadow-sm'
                   : 'text-slate-400 hover:text-slate-200 border border-transparent'
               }`}
             >
@@ -223,7 +223,7 @@ export default function PlayerJourneyModal({ isOpen, onClose, player: initialPla
         {viewMode === 'graph' ? (
           history.length === 0 ? (
             <div className="p-6 text-center rounded-2xl bg-black/40 border border-slate-800/80 text-slate-400 space-y-2">
-              <div className="w-10 h-10 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-center mx-auto text-slate-500">
+              <div className="w-10 h-10 rounded-xl bg-[#1a1410] border border-slate-800 flex items-center justify-center mx-auto text-slate-500">
                 <CheckCircle2 className="w-5 h-5" />
               </div>
               <div className="text-xs font-bold text-slate-300">Thân Phận Đồng Nhất</div>
@@ -232,9 +232,9 @@ export default function PlayerJourneyModal({ isOpen, onClose, player: initialPla
               </p>
             </div>
           ) : (
-            <div className="p-3.5 sm:p-5 rounded-2xl bg-[#090b14] border border-slate-800/80 space-y-3">
+            <div className="p-3.5 sm:p-5 rounded-2xl bg-[#161311] border border-slate-800/80 space-y-3">
               <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                <Workflow className="w-3.5 h-3.5 text-purple-400" />
+                <Workflow className="w-3.5 h-3.5 text-[#c59b5f]" />
                 <span>SƠ ĐỒ TIẾN HÓA VAI TRÒ ({nodes.length} NÚT THÂN PHẬN)</span>
               </div>
 
@@ -252,16 +252,16 @@ export default function PlayerJourneyModal({ isOpen, onClose, player: initialPla
                         node.isCurrent
                           ? isNodeWolf
                             ? 'bg-gradient-to-b from-[#26050b] to-[#120205] border-rose-600 shadow-[0_0_20px_rgba(225,29,72,0.3)] ring-1 ring-rose-500/50'
-                            : 'bg-gradient-to-b from-[#1c142c] to-[#0d0c18] border-purple-500 shadow-[0_0_20px_rgba(168,85,247,0.3)] ring-1 ring-purple-400/50'
-                          : 'bg-[#101220] border-slate-800/90'
+                            : 'bg-gradient-to-b from-[#1c142c] to-[#0d0c18] border-[#c59b5f] shadow-md ring-1 ring-[#c59b5f]'
+                          : 'bg-[#161311] border-slate-800/90'
                       }`}>
                         {/* Giai đoạn */}
                         <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full uppercase tracking-wider mb-2 border ${
                           node.isCurrent
                             ? isNodeWolf
                               ? 'bg-rose-950 text-rose-200 border-rose-700 font-bold'
-                              : 'bg-purple-950 text-purple-200 border-purple-700 font-bold'
-                            : 'bg-slate-900 text-slate-400 border-slate-800'
+                              : 'bg-[#2a2016] text-[#efe2c9] border-[#8a6d43] font-bold'
+                            : 'bg-[#1a1410] text-slate-400 border-slate-800'
                         }`}>
                           {node.stageLabel}
                         </span>
@@ -292,7 +292,7 @@ export default function PlayerJourneyModal({ isOpen, onClose, player: initialPla
                             {node.role?.name || node.roleId}
                           </div>
                           <div className={`text-[10px] mt-0.5 font-mono ${
-                            isNodeWolf ? 'text-rose-400' : isNodeThird ? 'text-purple-400' : 'text-slate-400'
+                            isNodeWolf ? 'text-rose-400' : isNodeThird ? 'text-[#c59b5f]' : 'text-slate-400'
                           }`}>
                             {node.role?.team || 'Phe Dân Làng'}
                           </div>
@@ -303,19 +303,19 @@ export default function PlayerJourneyModal({ isOpen, onClose, player: initialPla
                       {edge && (
                         <div className="flex md:flex-col items-center justify-center gap-1.5 shrink-0 my-2 md:my-0 px-2 py-1 w-full md:w-auto">
                           {/* Thời điểm (Phase) */}
-                          <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded-md bg-purple-950/90 border border-purple-800 text-purple-300 shrink-0">
+                          <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded-md bg-[#2a2016] border border-[#8a6d43] text-[#c59b5f] shrink-0">
                             {edge.phase}
                           </span>
 
                           {/* Mũi tên chỉ hướng */}
-                          <div className="flex items-center justify-center gap-1 text-purple-400 my-0.5">
-                            <div className="hidden md:block w-8 sm:w-12 h-0.5 bg-gradient-to-r from-purple-800 to-purple-500"></div>
+                          <div className="flex items-center justify-center gap-1 text-[#c59b5f] my-0.5">
+                            <div className="hidden md:block w-8 sm:w-12 h-0.5 bg-[#2a2016]"></div>
                             <ArrowRight className="hidden md:block w-4 h-4 shrink-0" />
-                            <ArrowDown className="block md:hidden w-4 h-4 shrink-0 text-purple-400" />
+                            <ArrowDown className="block md:hidden w-4 h-4 shrink-0 text-[#c59b5f]" />
                           </div>
 
                           {/* Nguyên nhân biến đổi trên đường mũi tên */}
-                          <div className="max-w-[150px] text-center p-2 rounded-xl bg-black/80 border border-purple-800/60 shadow-sm" title={edge.detail}>
+                          <div className="max-w-[150px] text-center p-2 rounded-xl bg-black/80 border border-[#6b5335] shadow-sm" title={edge.detail}>
                             <div className="text-[11px] font-bold text-amber-200 leading-tight">
                               {edge.title}
                             </div>
@@ -337,7 +337,7 @@ export default function PlayerJourneyModal({ isOpen, onClose, player: initialPla
           /* Chế độ hiển thị 2: DÒNG THỜI GIAN VĂN BẢN (TIMELINE LIST) */
           history.length === 0 ? (
             <div className="p-6 text-center rounded-2xl bg-black/40 border border-slate-800/80 text-slate-400 space-y-2">
-              <div className="w-10 h-10 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-center mx-auto text-slate-500">
+              <div className="w-10 h-10 rounded-xl bg-[#1a1410] border border-slate-800 flex items-center justify-center mx-auto text-slate-500">
                 <CheckCircle2 className="w-5 h-5" />
               </div>
               <div className="text-xs font-bold text-slate-300">Thân Phận Đồng Nhất</div>
@@ -355,12 +355,12 @@ export default function PlayerJourneyModal({ isOpen, onClose, player: initialPla
                 return (
                   <div
                     key={idx}
-                    className="p-3.5 rounded-2xl bg-[#0f111d] border border-purple-900/50 hover:border-purple-700/70 transition-all space-y-2 relative shadow-sm"
+                    className="p-3.5 rounded-2xl bg-[#161311] border border-[#6b5335] hover:border-[#8a6d43]/70 transition-all space-y-2 relative shadow-sm"
                   >
                     {/* Step Header */}
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <div className="w-6 h-6 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center shrink-0">
+                        <div className="w-6 h-6 rounded-lg bg-[#1a1410] border border-slate-700 flex items-center justify-center shrink-0">
                           {getEventIcon(event.type)}
                         </div>
                         <span className="font-bold text-xs sm:text-sm text-slate-200">
@@ -368,24 +368,24 @@ export default function PlayerJourneyModal({ isOpen, onClose, player: initialPla
                         </span>
                       </div>
 
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-purple-950/80 border border-purple-800 text-purple-300 font-mono shrink-0">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#2a2016] border border-[#8a6d43] text-[#c59b5f] font-mono shrink-0">
                         {event.phase || `Sự kiện #${idx + 1}`}
                       </span>
                     </div>
 
                     {/* Detailed Explanation */}
-                    <p className="text-xs text-slate-300 leading-relaxed bg-[#0a0c16]/70 p-2.5 rounded-xl border border-slate-800/80 font-sans">
+                    <p className="text-xs text-slate-300 leading-relaxed bg-[#161311] p-2.5 rounded-xl border border-slate-800/80 font-sans">
                       {event.detail}
                     </p>
 
                     {/* Role Transition Badges if available */}
                     {hasTransition && (
                       <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-400 pt-0.5">
-                        <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">
+                        <span className="px-2 py-0.5 rounded bg-[#1a1410] border border-slate-800 text-slate-300">
                           {fromRoleObj.name}
                         </span>
-                        <ArrowRight className="w-3 h-3 text-purple-400 shrink-0" />
-                        <span className="px-2 py-0.5 rounded bg-purple-950/80 border border-purple-700 text-purple-200 font-bold">
+                        <ArrowRight className="w-3 h-3 text-[#c59b5f] shrink-0" />
+                        <span className="px-2 py-0.5 rounded bg-[#2a2016] border border-[#8a6d43] text-[#efe2c9] font-bold">
                           {toRoleObj.name}
                         </span>
                       </div>

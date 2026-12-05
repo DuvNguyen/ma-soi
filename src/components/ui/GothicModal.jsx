@@ -33,17 +33,17 @@ export default function GothicModal({
   if (!isOpen) return null;
 
   const toneHeaderMap = {
-    witch: 'from-purple-950/80 to-transparent border-purple-900/60 text-purple-200',
-    blood: 'from-rose-950/80 to-transparent border-rose-900/60 text-rose-200',
-    gold: 'from-amber-950/80 to-transparent border-amber-900/60 text-amber-200',
-    neutral: 'from-slate-900/80 to-transparent border-slate-800 text-slate-200'
+    witch: 'from-[#2a2016] to-transparent border-[#8a6d43]/60 text-[#e8cfa8]',
+    blood: 'from-[#3d1115] to-transparent border-[#8c272e]/60 text-[#f0b9bd]',
+    gold: 'from-[#332412] to-transparent border-[#c59b5f]/60 text-[#f0d6ab]',
+    neutral: 'from-[#1a1410] to-transparent border-[#4a392a] text-[#e6d5b8]'
   };
 
   const toneIconMap = {
-    witch: 'bg-purple-950/90 border-purple-700/80 text-purple-300',
-    blood: 'bg-rose-950/90 border-rose-600/80 text-rose-300',
-    gold: 'bg-amber-950/90 border-amber-600/80 text-amber-300',
-    neutral: 'bg-slate-900/90 border-slate-700/80 text-slate-300'
+    witch: 'bg-[#2a2016] border-[#c59b5f]/70 text-[#e8cfa8]',
+    blood: 'bg-[#3d1115] border-[#8c272e] text-[#f0b9bd]',
+    gold: 'bg-[#332412] border-[#c59b5f] text-[#f0d6ab]',
+    neutral: 'bg-[#1a1410] border-[#6b5335] text-[#d6c4a8]'
   };
 
   const headerTone = toneHeaderMap[iconTone] || toneHeaderMap.witch;
@@ -58,7 +58,7 @@ export default function GothicModal({
       aria-label={title}
     >
       <div
-        className={`relative w-full ${maxWidth} rounded-card bg-[var(--color-surface-1)] border border-[var(--color-line)] shadow-2xl overflow-hidden my-auto flex flex-col max-h-[92dvh] ${className}`}
+        className={`relative w-full ${maxWidth} rounded-[4px] bg-[#14110f] border-2 border-[#8a6d43] shadow-2xl overflow-hidden my-auto flex flex-col max-h-[92dvh] ${className}`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Bar */}

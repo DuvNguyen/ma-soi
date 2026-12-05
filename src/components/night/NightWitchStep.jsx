@@ -36,14 +36,14 @@ export default function NightWitchStep({
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-2">
-        <Sparkles className="w-5 h-5 text-purple-400" />
-        <h4 className="font-bold text-sm text-purple-200 font-cinzel">
+        <Sparkles className="w-5 h-5 text-[#c59b5f]" />
+        <h4 className="font-bold text-sm text-[#e8cfa8] font-cinzel">
           Thuốc Phù Thủy
         </h4>
       </div>
 
       {/* Victim Status */}
-      <div className="p-4 rounded-2xl bg-[#0c0d18]/60 backdrop-blur-sm border border-purple-950 flex items-center justify-between shadow-inner">
+      <div className="p-4 rounded-[4px] bg-[#161311] border border-[#8a6d43] flex items-center justify-between shadow-inner">
         <div>
           <span className="text-xs text-slate-400 block">Nạn nhân vừa bị Sói cắn đêm nay:</span>
           {wolfVictim ? (
@@ -71,18 +71,18 @@ export default function NightWitchStep({
       {/* Poison Action */}
       <div className="space-y-2">
         <div className="flex items-center justify-between gap-2 flex-wrap">
-          <span className="text-xs font-bold text-purple-300 uppercase tracking-wider">
+          <span className="text-xs font-bold text-[#c59b5f] uppercase tracking-wider">
             Dùng Bình Độc (Giết 1 Người):
           </span>
           <div className="flex items-center gap-2">
             <div className="relative">
-              <Search className="w-3 h-3 text-slate-400 absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-3 h-3 text-[#a89070] absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={poisonSearchQuery}
                 onChange={(e) => setPoisonSearchQuery(e.target.value)}
                 placeholder="Tìm tên..."
-                className="w-24 sm:w-32 text-xs py-0.5 pl-6 pr-2 rounded-lg bg-slate-900/90 border border-slate-700 text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-purple-500"
+                className="w-24 sm:w-32 text-xs py-0.5 pl-6 pr-2 rounded-[3px] bg-[#14110f] border border-[#6b5335] text-[#efe2c9] placeholder:text-[#8c785c] focus:outline-none focus:border-[#c59b5f]"
               />
             </div>
             {nightState.witchPoisonTargetId && (
@@ -120,10 +120,10 @@ export default function NightWitchStep({
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
               <button
                 onClick={() => onSaveAction('witch', { saved: nightState.witchSaved, poisonTargetId: null })}
-                className={`p-2.5 rounded-xl border text-xs font-bold text-left transition-colors cursor-pointer ${
+                className={`p-2.5 rounded-[3px] border text-xs font-bold text-left transition-colors cursor-pointer ${
                   nightState.witchPoisonTargetId === null
-                    ? 'bg-purple-950/80 border-purple-500 text-purple-200 shadow-md'
-                    : 'bg-[#10121d] border-slate-800 text-slate-400 hover:text-slate-200'
+                    ? 'bg-[#2a2016] border-[#c59b5f] text-[#f0d6ab] shadow-sm'
+                    : 'bg-[#14110f] border-[#4a392a] text-[#a89070] hover:text-[#efe2c9]'
                 }`}
               >
                 🚫 Không Dùng Bình Độc

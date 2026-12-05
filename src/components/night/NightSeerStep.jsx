@@ -17,8 +17,8 @@ export default function NightSeerStep({
     <div className="space-y-3 sm:space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Eye className="w-5 h-5 text-purple-400" />
-          <h4 className="font-bold text-sm text-purple-200 font-cinzel">
+          <Eye className="w-5 h-5 text-[#c59b5f]" />
+          <h4 className="font-bold text-sm text-[#e8cfa8] font-cinzel">
             Mục tiêu soi đêm nay
           </h4>
         </div>
@@ -124,7 +124,7 @@ export default function NightSeerStep({
               )}
 
               {livePlayer.isCursedWolf && (
-                <div className="text-[11px] text-purple-300 italic font-medium">
+                <div className="text-[11px] text-[#c59b5f] italic font-medium">
                   (Đã bị Sói Nguyền lây nhiễm thành Sói)
                 </div>
               )}
@@ -138,7 +138,7 @@ export default function NightSeerStep({
           </div>
         );
       })() : (
-        <div className="p-2.5 rounded-xl bg-purple-950/30 border border-purple-900/50 text-xs text-purple-300 text-center">
+        <div className="p-2.5 rounded-xl bg-[#2a2016] border border-[#6b5335] text-xs text-[#c59b5f] text-center">
           Chọn người chơi trong danh sách để soi vai trò:
         </div>
       )}

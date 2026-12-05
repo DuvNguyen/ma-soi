@@ -56,19 +56,22 @@ export default function DeckInventoryRadar({
   const allAssigned = remainingRoles.length === 0 || unassignedPlayers.length === 0;
 
   return (
-    <div className="mb-2.5 sm:mb-4 rounded-xl sm:rounded-2xl bg-gradient-to-r from-[#12091d] via-[#101222] to-[#0d101d] border border-purple-900/60 p-2 sm:p-3 shadow-[0_4px_20px_rgba(0,0,0,0.6)]">
+    <div
+      className="mb-2.5 sm:mb-4 rounded-[6px] bg-[#14110f] border border-[#8a6d43]/75 p-2.5 sm:p-3 shadow-[0_4px_16px_rgba(0,0,0,0.65)]"
+      style={{ backgroundImage: "url('/grimoire-leather.jpg')", backgroundSize: '300px 300px' }}
+    >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-2.5">
         {/* Left: Summary status */}
         <div className="flex items-center gap-2 sm:gap-3">
-          <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-purple-950 border border-purple-600/60 flex items-center justify-center text-purple-300 font-bold shrink-0 shadow-[0_0_10px_rgba(168,85,247,0.3)]">
-            <Layers className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+          <div className="w-7 h-9 rounded-[3px] overflow-hidden border border-[#8a6d43]/80 shrink-0 shadow-sm">
+            <img src="/card-back.jpg" alt="Kho bài" className="w-full h-full object-cover" />
           </div>
           <div>
             <div className="flex items-center gap-1.5 sm:gap-2">
-              <span className="text-[11px] sm:text-xs font-black font-cinzel text-purple-200 uppercase tracking-wider">
-                Kho Bài (Deck Radar):
+              <span className="text-[11px] sm:text-xs font-black font-cinzel text-[#e8d8be] uppercase tracking-wider">
+                Kho Bài:
               </span>
-              <span className="text-[10px] sm:text-[11px] font-bold px-1.5 sm:px-2 py-0.2 rounded-full bg-purple-950/80 border border-purple-700 text-purple-300">
+              <span className="text-[10px] sm:text-[11px] font-bold px-1.5 sm:px-2 py-0.2 rounded-[3px] bg-[#1a1410] border border-[#8a6d43]/60 text-[#c59b5f]">
                 Đã gán: {assignedCount}/{totalCount}
               </span>
             </div>
@@ -114,7 +117,7 @@ export default function DeckInventoryRadar({
 
       {/* Expanded Remaining Roles Pill List */}
       {isExpanded && (
-        <div className="mt-3 pt-3 border-t border-purple-950/50 space-y-2 animate-fade-in">
+        <div className="mt-3 pt-3 border-t border-[#4a392a] space-y-2 animate-fade-in">
           <div className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">
             Các lá bài chưa lộ diện trong Deck:
           </div>
@@ -129,7 +132,7 @@ export default function DeckInventoryRadar({
                     className={`inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-xl border ${
                       isWolf
                         ? 'bg-rose-950/80 text-rose-200 border-rose-700/80 shadow-[0_0_8px_rgba(225,29,72,0.3)]'
-                        : 'bg-purple-950/70 text-purple-200 border-purple-700/70'
+                        : 'bg-[#2a2016] text-[#efe2c9] border-[#8a6d43]'
                     }`}
                   >
                     <span className="flex items-center gap-1">{isWolf ? <WolfIcon className="w-3.5 h-3.5 shrink-0" /> : '✨'} {r.name}</span>

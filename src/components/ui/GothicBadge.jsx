@@ -21,18 +21,18 @@ export default function GothicBadge({
   };
 
   const toneMap = {
-    neutral: 'bg-slate-900/90 border-slate-700/70 text-slate-300',
-    dark: 'bg-[var(--color-surface-2)] border-[var(--color-line)] text-slate-300',
-    wolf: 'bg-rose-950/80 border-rose-600/80 text-rose-300 shadow-[0_0_10px_rgba(225,29,72,0.35)]',
-    blood: 'bg-rose-950/80 border-rose-600/80 text-rose-300 shadow-[0_0_10px_rgba(225,29,72,0.35)]',
-    village: 'bg-purple-950/80 border-purple-600/80 text-purple-300 shadow-[0_0_10px_rgba(124,58,237,0.25)]',
-    witch: 'bg-purple-950/80 border-purple-600/80 text-purple-300 shadow-[0_0_10px_rgba(124,58,237,0.25)]',
-    villager: 'bg-blue-950/80 border-blue-700/70 text-blue-300 shadow-[0_0_8px_rgba(37,99,235,0.2)]',
-    lover: 'bg-pink-950/80 border-pink-500/80 text-pink-300 shadow-[0_0_10px_rgba(236,72,153,0.3)]',
-    gold: 'bg-amber-950/80 border-amber-600/80 text-amber-300 shadow-[0_0_8px_rgba(245,158,11,0.25)]',
-    warning: 'bg-amber-950/80 border-amber-600/80 text-amber-300 shadow-[0_0_8px_rgba(245,158,11,0.25)]',
-    success: 'bg-emerald-950/80 border-emerald-600/80 text-emerald-300 shadow-[0_0_8px_rgba(16,185,129,0.2)]',
-    danger: 'bg-red-950/80 border-red-600/80 text-red-300 shadow-[0_0_10px_rgba(239,68,68,0.3)]'
+    neutral: 'bg-[#1a1410] border-[#6b5335] text-[#d6c4a8]',
+    dark: 'bg-[#14110f] border-[#4a392a] text-[#d6c4a8]',
+    wolf: 'bg-[#3d1115] border-[#8c272e] text-[#f0b9bd]',
+    blood: 'bg-[#3d1115] border-[#8c272e] text-[#f0b9bd]',
+    village: 'bg-[#2a2016] border-[#8a6d43] text-[#e8cfa8]',
+    witch: 'bg-[#2a2016] border-[#8a6d43] text-[#e8cfa8]',
+    villager: 'bg-[#231c15] border-[#6b5335] text-[#e6d5b8]',
+    lover: 'bg-[#421520] border-[#96364c] text-[#f2c4ce]',
+    gold: 'bg-[#332412] border-[#c59b5f] text-[#f0d6ab]',
+    warning: 'bg-[#332412] border-[#c59b5f] text-[#f0d6ab]',
+    success: 'bg-[#1f2618] border-[#6d8252] text-[#d4e0c5]',
+    danger: 'bg-[#4a1216] border-[#a8323a] text-[#f7c8cb]'
   };
 
   const activeKey = variant || tone;

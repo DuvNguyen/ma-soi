@@ -33,8 +33,8 @@ export default function IconButton({
   };
 
   const variantStyles = {
-    ghost: 'bg-transparent hover:bg-slate-800/80 text-slate-400 hover:text-slate-100 border border-transparent hover:border-slate-700/60',
-    solid: 'bg-[var(--color-surface-2)] hover:bg-slate-800 text-slate-300 hover:text-white border border-[var(--color-line)] shadow-sm',
+    ghost: 'bg-transparent hover:bg-[#35251b] text-[#d1b897] hover:text-[#fff0d1] border border-transparent hover:border-[#67492f]',
+    solid: 'bg-surface-2 hover:bg-[#35251b] text-[#e2cbab] hover:text-[#fff0d1] border border-line shadow-sm',
     danger: 'bg-rose-950/70 hover:bg-rose-900 text-rose-300 hover:text-rose-100 border border-rose-800/80 hover:border-rose-500 shadow-sm',
     gold: 'bg-amber-950/60 hover:bg-amber-900/80 text-amber-300 hover:text-amber-100 border border-amber-800/80 hover:border-amber-500 shadow-sm'
   };

@@ -71,7 +71,7 @@ export default function DayNightTransition({
         size={hasLynchedToday ? 'lg' : 'md'}
         icon={Moon}
         onClick={handleTransition}
-        className={hasLynchedToday ? 'shadow-2xl shadow-purple-950/80' : 'opacity-90'}
+        className={hasLynchedToday ? 'shadow-xl' : 'opacity-90'}
       >
         <span>Hết ngày ➔ Ban đêm</span>
       </GothicButton>

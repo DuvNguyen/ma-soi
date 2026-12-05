@@ -866,17 +866,17 @@ export default function UnifiedGameSetupModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center modal-safe-overlay bg-black/80 backdrop-blur-md animate-fade-in overflow-hidden"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 modal-safe-overlay bg-black/80 backdrop-blur-md animate-fade-in overflow-hidden"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="bg-[#121422] border border-slate-800 rounded-2xl sm:rounded-3xl w-full max-w-4xl shadow-2xl flex flex-col h-full max-h-full sm:max-h-[90vh] overflow-hidden relative my-auto">
+      <div className="grimoire-book w-full max-w-4xl flex flex-col max-h-[92dvh] sm:max-h-[90vh] overflow-hidden relative my-auto" role="dialog" aria-modal="true" aria-label="Thiết lập ván">
         {/* ============================================================== */}
         {/* PHYSICAL FOLDER TOP TABS: TAB 1 (BỘ BÀI) & TAB 2 (NGƯỜI CHƠI)  */}
         {/* ============================================================== */}
-        <div className="bg-[#090a12] px-3 sm:px-6 pt-2.5 sm:pt-3 border-b border-slate-800 flex items-end justify-between shrink-0">
-          <div className="flex items-end gap-1.5 sm:gap-2 -mb-[1px]">
+        <div className="bg-[#161311] px-2 sm:px-6 pt-2.5 sm:pt-3 border-b border-slate-800 flex items-end justify-between gap-2 shrink-0">
+          <div className="grid grid-cols-3 items-end gap-1 sm:flex sm:gap-2 -mb-px flex-1 min-w-0">
             {/* Tab 1: Folder Ear for Deck Selection */}
             <button
               type="button"
@@ -884,15 +884,16 @@ export default function UnifiedGameSetupModal({
                 triggerHaptic('light');
                 setActiveTab('deck');
               }}
-              className={`px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-t-xl sm:rounded-t-2xl font-bold text-xs sm:text-sm transition-all flex items-center gap-1.5 sm:gap-2 cursor-pointer border-t-2 ${
+              aria-pressed={activeTab === 'deck'}
+              className={`px-1 sm:px-6 py-2 sm:py-2.5 min-h-11 rounded-t-md font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1 sm:gap-2 cursor-pointer border-t-2 ${
                 activeTab === 'deck'
-                  ? 'bg-[#121422] text-amber-300 border-amber-500 border-x border-slate-800 relative z-10 shadow-[0_-4px_12px_rgba(0,0,0,0.6)]'
-                  : 'bg-[#0a0c16]/90 text-slate-400 hover:text-slate-200 border-transparent hover:bg-[#101220]'
+                  ? 'bg-[#161311] text-amber-300 border-amber-500 border-x border-slate-800 relative z-10 shadow-[0_-4px_12px_rgba(0,0,0,0.6)]'
+                  : 'bg-[#161311] text-slate-400 hover:text-slate-200 border-transparent hover:bg-[#161311]'
               }`}
             >
-              <Layers className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400 shrink-0" />
-              <span>1. Chọn Bộ Bài</span>
-              <span className="text-[10px] sm:text-[11px] px-1.5 py-0.5 rounded-md bg-amber-950/80 border border-amber-800/80 text-amber-300 font-mono">
+              <Layers className="hidden sm:block w-4 h-4 text-amber-400 shrink-0" />
+              <span>Bộ Bài</span>
+              <span className="hidden sm:inline text-caption px-1.5 py-0.5 rounded-md bg-amber-950/80 border border-amber-800/80 text-amber-300 font-mono">
                 {selectedRoleIds.length} lá
               </span>
             </button>
@@ -904,15 +905,16 @@ export default function UnifiedGameSetupModal({
                 triggerHaptic('light');
                 setActiveTab('players');
               }}
-              className={`px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-t-xl sm:rounded-t-2xl font-bold text-xs sm:text-sm transition-all flex items-center gap-1.5 sm:gap-2 cursor-pointer border-t-2 ${
+              aria-pressed={activeTab === 'players'}
+              className={`px-1 sm:px-6 py-2 sm:py-2.5 min-h-11 rounded-t-md font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1 sm:gap-2 cursor-pointer border-t-2 ${
                 activeTab === 'players'
-                  ? 'bg-[#121422] text-purple-200 border-purple-500 border-x border-slate-800 relative z-10 shadow-[0_-4px_12px_rgba(0,0,0,0.6)]'
-                  : 'bg-[#0a0c16]/90 text-slate-400 hover:text-slate-200 border-transparent hover:bg-[#101220]'
+                  ? 'bg-[#161311] text-[#efe2c9] border-[#c59b5f] border-x border-slate-800 relative z-10 shadow-[0_-4px_12px_rgba(0,0,0,0.6)]'
+                  : 'bg-[#161311] text-slate-400 hover:text-slate-200 border-transparent hover:bg-[#161311]'
               }`}
             >
-              <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-purple-400 shrink-0" />
-              <span>2. Người Chơi</span>
-              <span className="text-[10px] sm:text-[11px] px-1.5 py-0.5 rounded-md bg-purple-950/80 border border-purple-800/80 text-purple-300 font-mono">
+              <Users className="hidden sm:block w-4 h-4 text-[#c59b5f] shrink-0" />
+              <span>Người Chơi</span>
+              <span className="hidden sm:inline text-caption px-1.5 py-0.5 rounded-md bg-[#2a2016] border border-[#6b5335] text-[#c59b5f] font-mono">
                 {playerNames.length} slot
               </span>
             </button>
@@ -924,15 +926,16 @@ export default function UnifiedGameSetupModal({
                 triggerHaptic('light');
                 setActiveTab('rosters');
               }}
-              className={`px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-t-xl sm:rounded-t-2xl font-bold text-xs sm:text-sm transition-all flex items-center gap-1.5 sm:gap-2 cursor-pointer border-t-2 ${
+              aria-pressed={activeTab === 'rosters'}
+              className={`px-1 sm:px-6 py-2 sm:py-2.5 min-h-11 rounded-t-md font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1 sm:gap-2 cursor-pointer border-t-2 ${
                 activeTab === 'rosters'
-                  ? 'bg-[#121422] text-rose-300 border-rose-500 border-x border-slate-800 relative z-10 shadow-[0_-4px_12px_rgba(0,0,0,0.6)]'
-                  : 'bg-[#0a0c16]/90 text-slate-400 hover:text-slate-200 border-transparent hover:bg-[#101220]'
+                  ? 'bg-[#161311] text-rose-300 border-rose-500 border-x border-slate-800 relative z-10 shadow-[0_-4px_12px_rgba(0,0,0,0.6)]'
+                  : 'bg-[#161311] text-slate-400 hover:text-slate-200 border-transparent hover:bg-[#161311]'
               }`}
             >
-              <Bookmark className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-rose-400 shrink-0" />
-              <span>3. Nhóm Đã Lưu</span>
-              <span className="text-[10px] sm:text-[11px] px-1.5 py-0.5 rounded-md bg-rose-950/80 border border-rose-800/80 text-rose-300 font-mono">
+              <Bookmark className="hidden sm:block w-4 h-4 text-rose-400 shrink-0" />
+              <span>Nhóm Đã Lưu</span>
+              <span className="hidden sm:inline text-caption px-1.5 py-0.5 rounded-md bg-rose-950/80 border border-rose-800/80 text-rose-300 font-mono">
                 {rosters.length} nhóm
               </span>
             </button>
@@ -943,7 +946,7 @@ export default function UnifiedGameSetupModal({
             icon={X}
             label="Đóng cửa sổ thiết lập ván đấu"
             onClick={onClose}
-            className="mb-1.5 sm:mb-2"
+            className="mb-1.5 sm:mb-2 shrink-0"
           />
         </div>
 
@@ -965,7 +968,7 @@ export default function UnifiedGameSetupModal({
                     value={templateSearchQuery}
                     onChange={(e) => setTemplateSearchQuery(e.target.value)}
                     placeholder="Tìm kiếm bộ bài..."
-                    className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-slate-200 focus:outline-none focus:border-purple-500"
+                    className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#1a1410] border border-slate-800 text-xs text-slate-200 focus:outline-none focus:border-[#c59b5f]"
                   />
                 </div>
 
@@ -975,7 +978,7 @@ export default function UnifiedGameSetupModal({
                     disabled={isSavingTemplate}
                     onClick={handleRestoreDeletedPresets}
                     title="Nạp lại các bộ bài mẫu chuẩn vào Database"
-                    className="px-2.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs text-slate-300 hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-1 cursor-pointer"
+                    className="px-2.5 py-2 rounded-xl bg-[#1a1410] hover:bg-[#2a2016] border border-slate-700 text-xs text-slate-300 hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-1 cursor-pointer"
                   >
                     <Undo2 className="w-3.5 h-3.5 text-slate-400" />
                     <span>{isSavingTemplate ? 'Đang nạp...' : 'Nạp Bộ Mẫu'}</span>
@@ -987,22 +990,22 @@ export default function UnifiedGameSetupModal({
                       setNewTemplateNameInput(`Bộ bài ${selectedRoleIds.length} lá mới`);
                       setIsSavingAsNew(true);
                     }}
-                    className="px-3 py-2 rounded-xl bg-slate-900 hover:bg-purple-950/80 border border-slate-700 hover:border-purple-500 text-slate-200 text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="px-3 py-2 rounded-xl bg-[#1a1410] hover:bg-[#2a2016] border border-slate-700 hover:border-[#c59b5f] text-slate-200 text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                   >
-                    <Plus className="w-3.5 h-3.5 text-purple-400" />
+                    <Plus className="w-3.5 h-3.5 text-[#c59b5f]" />
                     <span>Tạo Bộ Bài Mới</span>
                   </button>
                 </div>
               </div>
 
               {allTemplates.length === 0 && !loading && (
-                <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 text-center space-y-2">
+                <div className="p-4 rounded-2xl bg-[#1a1410] border border-slate-800 text-center space-y-2">
                   <p className="text-xs text-slate-400">Chưa có bộ bài nào trong cơ sở dữ liệu.</p>
                   <button
                     type="button"
                     disabled={isSavingTemplate}
                     onClick={handleRestoreDeletedPresets}
-                    className="px-3 py-1.5 rounded-xl bg-purple-900 hover:bg-purple-800 text-purple-200 text-xs font-bold disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-1.5 cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl bg-[#332412] hover:bg-[#4a3620] text-[#efe2c9] text-xs font-bold disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <Undo2 className="w-3.5 h-3.5" />
                     <span>{isSavingTemplate ? 'Đang nạp...' : 'Nạp 3 bộ bài mẫu mặc định vào Database'}</span>
@@ -1012,9 +1015,9 @@ export default function UnifiedGameSetupModal({
 
               {/* Form Save New Template Modal Box */}
               {isSavingAsNew && (
-                <form onSubmit={handleSaveAsNewTemplate} className="p-3.5 rounded-2xl bg-[#161828] border border-purple-500/60 space-y-3 animate-fade-in">
+                <form onSubmit={handleSaveAsNewTemplate} className="p-3.5 rounded-2xl bg-[#161828] border border-[#c59b5f] space-y-3 animate-fade-in">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-purple-300">Lưu cấu hình hiện tại thành bộ bài mới:</span>
+                    <span className="text-xs font-bold text-[#c59b5f]">Lưu cấu hình hiện tại thành bộ bài mới:</span>
                     <button 
                       type="button" 
                       onClick={() => setIsSavingAsNew(false)} 
@@ -1031,7 +1034,7 @@ export default function UnifiedGameSetupModal({
                       onChange={(e) => setNewTemplateNameInput(e.target.value)}
                       placeholder="Đặt tên bộ bài..."
                       aria-label="Tên bộ bài mới"
-                      className="flex-1 p-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-purple-500"
+                      className="flex-1 p-2 rounded-xl bg-[#1a1410] border border-slate-700 text-xs text-white focus:outline-none focus:border-[#c59b5f]"
                       autoFocus
                     />
                     <GothicButton variant="gold" size="sm" type="submit" icon={Save} disabled={isSavingTemplate}>
@@ -1094,10 +1097,10 @@ export default function UnifiedGameSetupModal({
                         }}
                         className={`p-3.5 sm:p-4 rounded-2xl border text-left transition-all cursor-pointer relative flex flex-col justify-between ${
                           isEditing
-                            ? 'col-span-full bg-gradient-to-br from-purple-950/80 via-[#131525] to-amber-950/50 border-amber-500 shadow-xl shadow-purple-950/50 ring-1 ring-amber-500/50'
+                            ? 'col-span-full bg-[#1e1813] border-amber-500 shadow-xl shadow-md ring-1 ring-amber-500/50'
                             : isSelected
-                            ? 'bg-gradient-to-br from-purple-950/70 via-[#181a2e] to-amber-950/40 border-amber-500 shadow-lg shadow-purple-950/50'
-                            : 'bg-[#141624] hover:bg-[#1a1c2e] border-slate-800 hover:border-slate-700 text-slate-300'
+                            ? 'bg-[#1e1813] border-amber-500 shadow-lg shadow-md'
+                            : 'bg-[#161311] hover:bg-[#1a1c2e] border-slate-800 hover:border-slate-700 text-slate-300'
                         }`}
                       >
                         <div>
@@ -1109,7 +1112,7 @@ export default function UnifiedGameSetupModal({
                                   value={editingDeckName}
                                   onChange={(e) => setEditingDeckName(e.target.value)}
                                   placeholder="Tên bộ bài..."
-                                  className="w-full px-2.5 py-1 rounded-lg bg-slate-900 border border-amber-500 text-sm font-bold text-slate-100 focus:outline-none focus:ring-1 focus:ring-amber-400"
+                                  className="w-full px-2.5 py-1 rounded-lg bg-[#1a1410] border border-amber-500 text-sm font-bold text-slate-100 focus:outline-none focus:ring-1 focus:ring-amber-400"
                                 />
                               </div>
                             ) : (
@@ -1126,7 +1129,7 @@ export default function UnifiedGameSetupModal({
                               </div>
                             )}
                             <div className="flex items-center gap-1.5 shrink-0">
-                              <span className="text-[10px] font-mono text-slate-400 bg-slate-900/90 px-2 py-0.5 rounded-md border border-slate-800">
+                              <span className="text-[10px] font-mono text-slate-400 bg-[#1a1410] px-2 py-0.5 rounded-md border border-slate-800">
                                 {wolfs} Sói • {villagers} Phe Dân
                               </span>
                               <span className="text-[11px] font-mono font-bold text-amber-300 bg-amber-950/80 px-2 py-0.5 rounded-md border border-amber-800/80">
@@ -1142,7 +1145,7 @@ export default function UnifiedGameSetupModal({
                                 value={editingDeckDesc}
                                 onChange={(e) => setEditingDeckDesc(e.target.value)}
                                 placeholder="Mô tả bộ bài (không bắt buộc)..."
-                                className="w-full px-2.5 py-1 rounded-lg bg-slate-900/80 border border-slate-700 text-[11px] text-slate-300 focus:outline-none focus:border-amber-500"
+                                className="w-full px-2.5 py-1 rounded-lg bg-[#1a1410] border border-slate-700 text-[11px] text-slate-300 focus:outline-none focus:border-amber-500"
                               />
                             </div>
                           ) : (
@@ -1163,8 +1166,8 @@ export default function UnifiedGameSetupModal({
                                     isWolf
                                       ? 'bg-rose-950/60 text-rose-200 border-rose-900/50'
                                       : isVillagerBasic
-                                      ? 'bg-slate-900/90 text-slate-300 border-slate-700'
-                                      : 'bg-purple-950/40 text-purple-200 border-purple-800/50'
+                                      ? 'bg-[#1a1410] text-slate-300 border-slate-700'
+                                      : 'bg-[#2a2016] text-[#efe2c9] border-[#6b5335]'
                                   }`}
                                 >
                                   <span>{item.role.name}</span>
@@ -1194,8 +1197,8 @@ export default function UnifiedGameSetupModal({
                                   <WolfIcon className="w-3 h-3 text-rose-400" />
                                   <span>{wolfCount} Sói</span>
                                 </span>
-                                <span className="px-2 py-0.5 rounded-full bg-purple-950/80 border border-purple-800 text-purple-300 font-mono text-[11px] flex items-center gap-1">
-                                  <Sparkles className="w-3 h-3 text-purple-400" />
+                                <span className="px-2 py-0.5 rounded-full bg-[#2a2016] border border-[#8a6d43] text-[#c59b5f] font-mono text-[11px] flex items-center gap-1">
+                                  <Sparkles className="w-3 h-3 text-[#c59b5f]" />
                                   <span>{villagerCount} Dân</span>
                                 </span>
                                 <span className="px-2 py-0.5 rounded-full bg-amber-950/60 border border-amber-800/80 text-amber-300 font-medium text-[11px] flex items-center gap-1" title="Cảnh Sát Trưởng là chức danh mặc định có sẵn trong trận đấu (bầu ban ngày, phiếu x2) và không chiếm slot lá bài">
@@ -1211,7 +1214,7 @@ export default function UnifiedGameSetupModal({
                                   value={roleSearchQuery}
                                   onChange={(e) => setRoleSearchQuery(e.target.value)}
                                   placeholder="Tìm vai trò..."
-                                  className="w-full pl-7 pr-2 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-white focus:outline-none focus:border-amber-500"
+                                  className="w-full pl-7 pr-2 py-1 rounded-lg bg-[#1a1410] border border-slate-800 text-[11px] text-white focus:outline-none focus:border-amber-500"
                                 />
                               </div>
                             </div>
@@ -1228,12 +1231,12 @@ export default function UnifiedGameSetupModal({
                                       count > 0
                                         ? isWolf
                                           ? 'bg-rose-950/40 border-rose-800/80 text-rose-200'
-                                          : 'bg-purple-950/40 border-purple-800/80 text-purple-200'
-                                        : 'bg-slate-900/40 border-slate-800/60 text-slate-400'
+                                          : 'bg-[#2a2016] border-[#6b5335] text-[#efe2c9]'
+                                        : 'bg-[#1a1410] border-slate-800/60 text-slate-400'
                                     }`}
                                   >
                                     <div className="flex items-center gap-1.5 truncate mr-2">
-                                      {isWolf ? <WolfIcon className="w-3.5 h-3.5 text-rose-400 shrink-0" /> : <Sparkles className="w-3.5 h-3.5 text-purple-400 shrink-0" />}
+                                      {isWolf ? <WolfIcon className="w-3.5 h-3.5 text-rose-400 shrink-0" /> : <Sparkles className="w-3.5 h-3.5 text-[#c59b5f] shrink-0" />}
                                       <span className="text-xs font-bold truncate">{role.name}</span>
                                     </div>
 
@@ -1261,11 +1264,11 @@ export default function UnifiedGameSetupModal({
                             </div>
 
                             {/* Action Bar inside card editor */}
-                            <div className="pt-2.5 border-t border-slate-800/80 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 bg-[#0b0c16]/90 p-2.5 rounded-xl border border-purple-900/50">
+                            <div className="pt-2.5 border-t border-slate-800/80 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 bg-[#161311] p-2.5 rounded-xl border border-[#6b5335]">
                               <div className="flex items-center gap-2 text-xs text-slate-300">
                                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                                 <span>
-                                  Cấu hình: <strong className="text-amber-300 font-mono">{selectedRoleIds.length} lá</strong> ⟷ <strong className="text-purple-300 font-mono">{selectedRoleIds.length} slot người chơi</strong>
+                                  Cấu hình: <strong className="text-amber-300 font-mono">{selectedRoleIds.length} lá</strong> ⟷ <strong className="text-[#c59b5f] font-mono">{selectedRoleIds.length} slot người chơi</strong>
                                 </span>
                               </div>
 
@@ -1273,9 +1276,9 @@ export default function UnifiedGameSetupModal({
                                 type="button"
                                 disabled={isSavingTemplate}
                                 onClick={handleSaveDeckConfig}
-                                className="w-full sm:w-auto px-5 py-2 rounded-xl bg-gradient-to-r from-purple-700 via-indigo-600 to-purple-800 hover:from-purple-600 hover:to-indigo-500 border border-purple-400 text-white text-xs font-bold shadow-[0_0_15px_rgba(168,85,247,0.4)] disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+                                className="w-full sm:w-auto px-5 py-2 rounded-xl bg-[#2a2016] hover:bg-[#332412] border border-[#c59b5f] text-white text-xs font-bold shadow-md disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
                               >
-                                <Save className="w-3.5 h-3.5 text-purple-200" />
+                                <Save className="w-3.5 h-3.5 text-[#efe2c9]" />
                                 <span>{isSavingTemplate ? 'Đang lưu...' : 'Lưu'}</span>
                               </button>
                             </div>
@@ -1315,7 +1318,7 @@ export default function UnifiedGameSetupModal({
                               className={`px-2 py-1.5 rounded-xl border text-xs font-semibold disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center gap-1 cursor-pointer ${
                                 t.isDefault
                                   ? 'bg-amber-950/70 border-amber-500/80 text-amber-300 shadow-sm'
-                                  : 'bg-slate-900 hover:bg-amber-950/40 border-slate-700 hover:border-amber-600/50 text-slate-400 hover:text-amber-300'
+                                  : 'bg-[#1a1410] hover:bg-amber-950/40 border-slate-700 hover:border-amber-600/50 text-slate-400 hover:text-amber-300'
                               }`}
                             >
                               <Star className={`w-3.5 h-3.5 ${t.isDefault ? 'fill-amber-400 text-amber-400' : ''}`} />
@@ -1340,7 +1343,7 @@ export default function UnifiedGameSetupModal({
                               className={`px-2.5 py-1.5 rounded-xl border text-xs font-bold disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center gap-1.5 cursor-pointer ${
                                 isEditing
                                   ? 'bg-amber-950/80 border-amber-500 text-amber-200 shadow-sm'
-                                  : 'bg-slate-900 hover:bg-amber-950/50 border-slate-700 hover:border-amber-500/80 text-slate-300 hover:text-amber-300'
+                                  : 'bg-[#1a1410] hover:bg-amber-950/50 border-slate-700 hover:border-amber-500/80 text-slate-300 hover:text-amber-300'
                               }`}
                             >
                               <SlidersHorizontal className="w-3.5 h-3.5 text-amber-400" />
@@ -1372,10 +1375,10 @@ export default function UnifiedGameSetupModal({
           {activeTab === 'players' && (
             <div className="space-y-4 animate-fade-in">
               {/* Header Box: 1 Deck = 1 Group Explanation & Tools */}
-              <div className="p-3.5 rounded-2xl bg-[#0f111d] border border-purple-900/60 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+              <div className="p-3.5 rounded-2xl bg-[#161311] border border-[#6b5335] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                 <div>
-                  <div className="text-xs font-bold text-purple-300 flex items-center gap-2">
-                    <Users className="w-4 h-4 text-purple-400" />
+                  <div className="text-xs font-bold text-[#c59b5f] flex items-center gap-2">
+                    <Users className="w-4 h-4 text-[#c59b5f]" />
                     <span>DANH SÁCH {playerNames.length} NGƯỜI CHƠI ({selectedRoleIds.length} LÁ BÀI)</span>
                   </div>
                   <p className="text-[11px] text-slate-400 mt-0.5">
@@ -1387,18 +1390,18 @@ export default function UnifiedGameSetupModal({
                   <button
                     type="button"
                     onClick={handleAddPlayer}
-                    className="flex-1 sm:flex-initial px-3 py-1.5 rounded-xl bg-purple-950/80 hover:bg-purple-900 border border-purple-500/80 text-xs font-bold text-purple-200 transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm active:scale-95"
+                    className="flex-1 sm:flex-initial px-3 py-1.5 rounded-xl bg-[#2a2016] hover:bg-[#332412] border border-[#c59b5f] text-xs font-bold text-[#efe2c9] transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm active:scale-95"
                   >
-                    <Plus className="w-3.5 h-3.5 text-purple-300" />
+                    <Plus className="w-3.5 h-3.5 text-[#c59b5f]" />
                     <span>Thêm Người</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={handleOpenBulkEdit}
-                    className="flex-1 sm:flex-initial px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-purple-950/80 border border-slate-700 hover:border-purple-500 text-xs font-bold text-slate-200 transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm active:scale-95"
+                    className="flex-1 sm:flex-initial px-3 py-1.5 rounded-xl bg-[#1a1410] hover:bg-[#2a2016] border border-slate-700 hover:border-[#c59b5f] text-xs font-bold text-slate-200 transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm active:scale-95"
                   >
-                    <Edit3 className="w-3.5 h-3.5 text-purple-400" />
+                    <Edit3 className="w-3.5 h-3.5 text-[#c59b5f]" />
                     <span>Sửa Nhiều</span>
                   </button>
 
@@ -1420,7 +1423,7 @@ export default function UnifiedGameSetupModal({
                       type="button"
                       onClick={() => setActiveTab('rosters')}
                       title="Xem danh sách nhóm người chơi đã lưu trong Neon DB"
-                      className="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-rose-500/80 text-xs font-bold text-slate-300 hover:text-rose-200 transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm active:scale-95"
+                      className="px-2.5 py-1.5 rounded-xl bg-[#1a1410] hover:bg-[#2a2016] border border-slate-700 hover:border-rose-500/80 text-xs font-bold text-slate-300 hover:text-rose-200 transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm active:scale-95"
                     >
                       <Users className="w-3.5 h-3.5 text-rose-400" />
                       <span>Chọn Nhóm ({rosters.length})</span>
@@ -1458,10 +1461,10 @@ export default function UnifiedGameSetupModal({
                       className={`flex items-center gap-2 p-2 rounded-xl transition-colors ${
                         isEmpty
                           ? 'bg-[#181528] border border-amber-500/50 focus-within:border-amber-400'
-                          : 'bg-[#141624] border border-slate-800 focus-within:border-purple-500'
+                          : 'bg-[#161311] border border-slate-800 focus-within:border-[#c59b5f]'
                       }`}
                     >
-                      <span className="w-8 h-8 rounded-lg bg-purple-950/80 border border-purple-800/80 text-purple-300 font-bold text-xs flex items-center justify-center shrink-0">
+                      <span className="w-8 h-8 rounded-lg bg-[#2a2016] border border-[#6b5335] text-[#c59b5f] font-bold text-xs flex items-center justify-center shrink-0">
                         #{idx + 1}
                       </span>
                       <input
@@ -1492,9 +1495,9 @@ export default function UnifiedGameSetupModal({
               <button
                 type="button"
                 onClick={handleAddPlayer}
-                className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl border border-dashed border-purple-800/70 hover:border-purple-500 bg-purple-950/20 hover:bg-purple-950/40 text-purple-300 hover:text-purple-200 text-xs font-bold transition-all cursor-pointer active:scale-98"
+                className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl border border-dashed border-[#6b5335] hover:border-[#c59b5f] bg-[#2a2016] hover:bg-[#2a2016] text-[#c59b5f] hover:text-[#efe2c9] text-xs font-bold transition-all cursor-pointer active:scale-98"
               >
-                <Plus className="w-4 h-4 text-purple-400" />
+                <Plus className="w-4 h-4 text-[#c59b5f]" />
                 <span>Thêm Người Chơi Mới (Ghế #{playerNames.length + 1})</span>
               </button>
             </div>
@@ -1507,7 +1510,7 @@ export default function UnifiedGameSetupModal({
             <div className="space-y-4 animate-fade-in">
               {isCreatingRoster ? (
                 /* FORM TẠO / SỬA NHÓM */
-                <form onSubmit={handleSaveRosterForm} className="p-4 sm:p-5 rounded-2xl bg-[#0f111d] border border-rose-900/60 space-y-4">
+                <form onSubmit={handleSaveRosterForm} className="p-4 sm:p-5 rounded-2xl bg-[#161311] border border-rose-900/60 space-y-4">
                   <div className="flex items-center justify-between border-b border-slate-800 pb-2.5">
                     <h3 className="font-bold text-sm text-rose-200 flex items-center gap-2">
                       <Bookmark className="w-4 h-4 text-rose-400" />
@@ -1535,7 +1538,7 @@ export default function UnifiedGameSetupModal({
                       placeholder="VD: Hội Chơi Thứ Bảy, Nhóm UTE, Bạn Cấp 3..."
                       value={rosterFormName}
                       onChange={(e) => setRosterFormName(e.target.value)}
-                      className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-rose-500"
+                      className="w-full bg-[#1a1410] border border-slate-800 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-rose-500"
                     />
                   </div>
 
@@ -1564,7 +1567,7 @@ export default function UnifiedGameSetupModal({
                       placeholder={"Nhập tên người chơi, mỗi tên trên một dòng hoặc cách nhau bằng dấu phẩy:\nVí dụ: Vĩ, Phú, Nam, Sou, Tốt, Như, UTE 1, UTE 2, Linh Nhi, Lồi"}
                       value={rosterFormNamesText}
                       onChange={(e) => setRosterFormNamesText(e.target.value)}
-                      className="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-rose-500 leading-relaxed font-mono"
+                      className="w-full bg-[#1a1410] border border-slate-800 rounded-xl p-3 text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-rose-500 leading-relaxed font-mono"
                     />
                   </div>
 
@@ -1590,7 +1593,7 @@ export default function UnifiedGameSetupModal({
                             )
                           )}
                         </div>
-                        <div className="flex flex-wrap gap-1.5 p-2.5 rounded-xl bg-slate-900/60 border border-slate-800 max-h-24 overflow-y-auto">
+                        <div className="flex flex-wrap gap-1.5 p-2.5 rounded-xl bg-[#1a1410] border border-slate-800 max-h-24 overflow-y-auto">
                           {parsed.map((name, idx) => (
                             <span
                               key={idx}
@@ -1639,7 +1642,7 @@ export default function UnifiedGameSetupModal({
                         value={rosterSearchQuery}
                         onChange={(e) => setRosterSearchQuery(e.target.value)}
                         placeholder="Tìm kiếm nhóm người chơi hoặc tên thành viên..."
-                        className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-slate-200 focus:outline-none focus:border-rose-500"
+                        className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#1a1410] border border-slate-800 text-xs text-slate-200 focus:outline-none focus:border-rose-500"
                       />
                     </div>
 
@@ -1659,7 +1662,7 @@ export default function UnifiedGameSetupModal({
                       Đang tải danh sách nhóm từ Neon Postgres...
                     </div>
                   ) : filteredRosters.length === 0 ? (
-                    <div className="py-12 text-center text-slate-500 text-sm p-6 rounded-2xl bg-[#0f111d] border border-slate-800">
+                    <div className="py-12 text-center text-slate-500 text-sm p-6 rounded-2xl bg-[#161311] border border-slate-800">
                       {rosterSearchQuery.trim() ? (
                         <>Không tìm thấy nhóm người chơi khớp với từ khóa "{rosterSearchQuery}".</>
                       ) : (
@@ -1675,7 +1678,7 @@ export default function UnifiedGameSetupModal({
                         return (
                           <div
                             key={r.id}
-                            className={`p-3.5 sm:p-4 rounded-2xl bg-[#141624] border transition-all flex flex-col justify-between shadow-lg ${
+                            className={`p-3.5 sm:p-4 rounded-2xl bg-[#161311] border transition-all flex flex-col justify-between shadow-lg ${
                               isMatch ? 'border-rose-900/70 hover:border-rose-600/60' : 'border-slate-800 hover:border-slate-700'
                             }`}
                           >
@@ -1701,7 +1704,7 @@ export default function UnifiedGameSetupModal({
                                 {(r.playerNames || []).map((name, i) => (
                                   <span
                                     key={i}
-                                    className="text-[11px] px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-slate-300 font-medium"
+                                    className="text-[11px] px-2 py-0.5 rounded-md bg-[#1a1410] border border-slate-800 text-slate-300 font-medium"
                                   >
                                     {name}
                                   </span>
@@ -1731,7 +1734,7 @@ export default function UnifiedGameSetupModal({
                                 <button
                                   type="button"
                                   onClick={(e) => handleStartEditRoster(r, e)}
-                                  className="hit-44 text-xs text-purple-400 hover:text-purple-300 flex items-center gap-1 transition-colors cursor-pointer"
+                                  className="hit-44 text-xs text-[#c59b5f] hover:text-[#c59b5f] flex items-center gap-1 transition-colors cursor-pointer"
                                   title="Chỉnh sửa danh sách nhóm này"
                                 >
                                   <Edit3 className="w-3.5 h-3.5" />
@@ -1763,7 +1766,7 @@ export default function UnifiedGameSetupModal({
         {/* ============================================================== */}
         {/* MODAL FOOTER: ALWAYS PINNED, PROPER SAFE BOTTOM PADDING        */}
         {/* ============================================================== */}
-        <div className="p-2.5 sm:p-4 border-t border-slate-800 bg-[#0d0e17] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 shrink-0 z-20">
+        <div className="p-2.5 sm:p-4 border-t border-slate-800 bg-[#161311] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 shrink-0 z-20">
           <div className="flex items-center justify-center sm:justify-start min-w-0">
             <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-amber-300 bg-amber-950/60 border border-amber-800/80 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl max-w-full truncate">
               <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-400 shrink-0" />
@@ -1796,17 +1799,17 @@ export default function UnifiedGameSetupModal({
           }}
         >
           <div
-            className="bg-[#121422] border-2 border-purple-500/80 rounded-2xl sm:rounded-3xl shadow-2xl max-w-lg w-full p-4 sm:p-5 space-y-3.5 relative animate-scale-up"
+            className="bg-[#161311] border-2 border-[#c59b5f] rounded-2xl sm:rounded-3xl shadow-2xl max-w-lg w-full p-4 sm:p-5 space-y-3.5 relative animate-scale-up"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="flex items-center justify-between pb-2.5 border-b border-purple-900/60">
+            <div className="flex items-center justify-between pb-2.5 border-b border-[#6b5335]">
               <div className="flex items-center gap-2">
-                <Edit3 className="w-4 h-4 text-purple-400" />
-                <h3 className="font-cinzel font-bold text-sm sm:text-base text-purple-200">
+                <Edit3 className="w-4 h-4 text-[#c59b5f]" />
+                <h3 className="font-cinzel font-bold text-sm sm:text-base text-[#efe2c9]">
                   Sửa Nhiều Người Chơi
                 </h3>
-                <span className="px-2 py-0.5 rounded-full bg-purple-950/80 border border-purple-800 text-purple-300 font-mono text-[11px] font-bold">
+                <span className="px-2 py-0.5 rounded-full bg-[#2a2016] border border-[#8a6d43] text-[#c59b5f] font-mono text-[11px] font-bold">
                   {validBulkLinesCount} người
                 </span>
               </div>
@@ -1819,10 +1822,10 @@ export default function UnifiedGameSetupModal({
             </div>
 
             {/* Multi-line editor: Line numbers column + Textarea with exact pixel lock */}
-            <div className="relative flex bg-[#0a0c16] border border-purple-900/80 rounded-xl overflow-hidden focus-within:border-purple-500">
+            <div className="relative flex bg-[#161311] border border-[#6b5335] rounded-xl overflow-hidden focus-within:border-[#c59b5f]">
               <div
                 ref={lineNumbersRef}
-                className="w-12 select-none border-r border-slate-800/80 bg-slate-950/60 shrink-0 overflow-hidden"
+                className="w-12 select-none border-r border-slate-800/80 bg-[#161311] shrink-0 overflow-hidden"
                 style={{
                   paddingTop: '8px',
                   paddingBottom: '8px',
@@ -1840,7 +1843,7 @@ export default function UnifiedGameSetupModal({
                       fontFamily: 'monospace',
                       boxSizing: 'border-box'
                     }}
-                    className="text-right pr-2.5 text-purple-400 font-bold select-none"
+                    className="text-right pr-2.5 text-[#c59b5f] font-bold select-none"
                   >
                     #{idx + 1}
                   </div>
@@ -1872,7 +1875,7 @@ export default function UnifiedGameSetupModal({
             {/* Footer Actions */}
             <div className="flex items-center justify-between gap-2 pt-1 border-t border-slate-800/80">
               <span className="text-[11px] text-slate-400 truncate">
-                Tương ứng <strong className="text-purple-300 font-mono">{validBulkLinesCount} slot</strong>
+                Tương ứng <strong className="text-[#c59b5f] font-mono">{validBulkLinesCount} slot</strong>
               </span>
 
               <div className="flex items-center gap-2">
@@ -1909,7 +1912,7 @@ export default function UnifiedGameSetupModal({
           }}
         >
           <div
-            className="bg-[#121422] border-2 border-rose-600/80 rounded-2xl sm:rounded-3xl shadow-2xl max-w-md w-full p-4 sm:p-5 space-y-4 relative animate-scale-up"
+            className="bg-[#161311] border-2 border-rose-600/80 rounded-2xl sm:rounded-3xl shadow-2xl max-w-md w-full p-4 sm:p-5 space-y-4 relative animate-scale-up"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-slate-800 pb-2.5">
@@ -1946,11 +1949,11 @@ export default function UnifiedGameSetupModal({
                   placeholder="VD: Hội Thứ 7, Nhóm UTE, Bạn Cấp 3..."
                   value={newRosterNameInput}
                   onChange={(e) => setNewRosterNameInput(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-rose-500"
+                  className="w-full bg-[#1a1410] border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-rose-500"
                 />
               </div>
 
-              <div className="max-h-28 overflow-y-auto p-2 rounded-xl bg-slate-900/60 border border-slate-800 flex flex-wrap gap-1">
+              <div className="max-h-28 overflow-y-auto p-2 rounded-xl bg-[#1a1410] border border-slate-800 flex flex-wrap gap-1">
                 {playerNames.filter(Boolean).map((name, i) => (
                   <span key={i} className="text-[11px] px-2 py-0.5 rounded bg-rose-950/60 text-rose-200 border border-rose-900/60 font-medium">
                     {i + 1}. {name}

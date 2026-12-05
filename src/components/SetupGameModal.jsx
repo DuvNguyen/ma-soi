@@ -68,7 +68,7 @@ export default function SetupGameModal({ isOpen, onClose, onStartGame }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm animate-fade-in">
-      <div className="bg-[#12141f]/90 border border-slate-800 rounded-3xl w-full max-w-2xl overflow-hidden shadow-2xl backdrop-blur-md flex flex-col max-h-[92vh]">
+      <div className="bg-[#161311] border border-slate-800 rounded-3xl w-full max-w-2xl overflow-hidden shadow-2xl backdrop-blur-md flex flex-col max-h-[92vh]">
         {/* Header */}
         <div className="p-5 border-b border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -107,7 +107,7 @@ export default function SetupGameModal({ isOpen, onClose, onStartGame }) {
                     className={`p-3 rounded-2xl border text-left transition-all flex flex-col justify-between ${
                       isSelected
                         ? 'bg-rose-950/40 border-rose-500 shadow-md shadow-rose-950/40 text-rose-100'
-                        : 'bg-slate-900/60 hover:bg-slate-800/80 border-slate-800 text-slate-300'
+                        : 'bg-[#1a1410] hover:bg-[#2a2016] border-slate-800 text-slate-300'
                     }`}
                   >
                     <div>
@@ -129,7 +129,7 @@ export default function SetupGameModal({ isOpen, onClose, onStartGame }) {
           </div>
 
           {/* 2. Player count slider */}
-          <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
+          <div className="p-4 rounded-2xl bg-[#1a1410] border border-slate-800">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
                 2. Số Lượng Người Chơi:
@@ -166,7 +166,7 @@ export default function SetupGameModal({ isOpen, onClose, onStartGame }) {
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-1.5 p-3 rounded-2xl bg-slate-900/60 border border-slate-800 min-h-[70px]">
+            <div className="flex flex-wrap gap-1.5 p-3 rounded-2xl bg-[#1a1410] border border-slate-800 min-h-[70px]">
               {selectedRoleIds.map((id, index) => {
                 const r = ROLES.find(x => x.id === id);
                 return (
@@ -194,7 +194,7 @@ export default function SetupGameModal({ isOpen, onClose, onStartGame }) {
         </div>
 
         {/* Footer */}
-        <div className="p-5 border-t border-purple-950/60 bg-[#0d0e18] flex items-center justify-between">
+        <div className="p-5 border-t border-[#4a392a] bg-[#161311] flex items-center justify-between">
           <div className="text-xs text-slate-400">
             {selectedRoleIds.length !== playerCount ? (
               <span className="text-amber-400 font-medium">

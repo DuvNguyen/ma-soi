@@ -93,10 +93,10 @@ export default function NightBodyguardStep({
         <button
           type="button"
           onClick={() => onSaveAction('protect', null, { protectSkipped: true })}
-          className={`text-xs px-3 py-1.5 rounded-xl border transition-all font-bold cursor-pointer ${
+          className={`text-xs px-3 py-1.5 rounded-[3px] border transition-all font-bold cursor-pointer ${
             nightState.protectSkipped
-              ? 'bg-amber-950 border-amber-500 text-amber-200 shadow-md'
-              : 'bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-300'
+              ? 'bg-[#332412] border-[#c59b5f] text-[#f0d6ab] shadow-sm'
+              : 'bg-[#1a1410] hover:bg-[#2a2016] border-[#6b5335] text-[#d6c4a8]'
           }`}
         >
           🚫 Đêm Nay Không Bảo Vệ Ai

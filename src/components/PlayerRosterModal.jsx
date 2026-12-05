@@ -238,7 +238,7 @@ export default function PlayerRosterModal({
                   placeholder="VD: Hội chơi Ma Sói Thứ Bảy, Nhóm Bạn Đại Học..."
                   value={rosterName}
                   onChange={(e) => setRosterName(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-[#1a1410] border border-slate-800 rounded-xl px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-[#c59b5f]"
                 />
               </div>
 
@@ -257,7 +257,7 @@ export default function PlayerRosterModal({
                   <button
                     type="button"
                     onClick={handleCopyCurrentGameNames}
-                    className="hit-44 text-caption text-indigo-400 hover:text-indigo-300 flex items-center gap-1 underline font-medium cursor-pointer"
+                    className="hit-44 text-caption text-[#c59b5f] hover:text-[#c59b5f] flex items-center gap-1 underline font-medium cursor-pointer"
                   >
                     <Clipboard className="w-3.5 h-3.5" />
                     Lấy tên từ ván chơi hiện tại
@@ -271,7 +271,7 @@ Ví dụ:
 Ngọc, Hoàng, Minh, Linh, Tuấn, Hương, Đạt, Phương, Quân, Trang, Việt, Anh, Long, Duy"
                   value={rawNamesText}
                   onChange={(e) => setRawNamesText(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-sm text-slate-200 focus:outline-none focus:border-indigo-500 leading-relaxed font-mono"
+                  className="w-full bg-[#1a1410] border border-slate-800 rounded-xl p-3 text-sm text-slate-200 focus:outline-none focus:border-[#c59b5f] leading-relaxed font-mono"
                 />
                 <p className="text-[11px] text-slate-500 mt-1">
                   Có thể dán trực tiếp danh sách tên từ Messenger / Zalo / Excel.
@@ -297,11 +297,11 @@ Ngọc, Hoàng, Minh, Linh, Tuấn, Hương, Đạt, Phương, Quân, Trang, Vi�
                       )
                     )}
                   </div>
-                  <div className="flex flex-wrap gap-1.5 p-3 rounded-xl bg-slate-900/60 border border-slate-800 max-h-28 overflow-y-auto">
+                  <div className="flex flex-wrap gap-1.5 p-3 rounded-xl bg-[#1a1410] border border-slate-800 max-h-28 overflow-y-auto">
                     {parsedNames.map((name, idx) => (
                       <span
                         key={idx}
-                        className="text-xs px-2.5 py-1 rounded-lg bg-indigo-950/70 text-indigo-200 border border-indigo-800/60 font-medium"
+                        className="text-xs px-2.5 py-1 rounded-lg bg-[#2a2016] text-[#efe2c9] border border-[#8a6d43] font-medium"
                       >
                         {idx + 1}. {name}
                       </span>
@@ -363,7 +363,7 @@ Ngọc, Hoàng, Minh, Linh, Tuấn, Hương, Đạt, Phương, Quân, Trang, Vi�
                     return (
                       <div
                         key={r.id}
-                        className={`p-4 rounded-2xl bg-[#141624] border transition-all flex flex-col justify-between shadow-lg ${
+                        className={`p-4 rounded-2xl bg-[#161311] border transition-all flex flex-col justify-between shadow-lg ${
                           isMatched ? 'border-slate-800 hover:border-slate-700' : 'border-amber-900/60'
                         }`}
                       >
@@ -374,7 +374,7 @@ Ngọc, Hoàng, Minh, Linh, Tuấn, Hương, Đạt, Phương, Quân, Trang, Vi�
                             </h4>
                             <span className={`text-xs font-bold px-2 py-0.5 rounded-lg border ${
                               isMatched 
-                                ? 'text-indigo-400 bg-indigo-950/80 border-indigo-800/40' 
+                                ? 'text-[#c59b5f] bg-[#2a2016] border-[#8a6d43]' 
                                 : 'text-amber-400 bg-amber-950/80 border-amber-800/60'
                             }`}>
                               {r.playerNames.length} người
@@ -386,7 +386,7 @@ Ngọc, Hoàng, Minh, Linh, Tuấn, Hương, Đạt, Phương, Quân, Trang, Vi�
                             {r.playerNames.map((name, i) => (
                               <span
                                 key={i}
-                                className="text-[11px] px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-slate-300"
+                                className="text-[11px] px-2 py-0.5 rounded-md bg-[#1a1410] border border-slate-800 text-slate-300"
                               >
                                 {name}
                               </span>
@@ -401,7 +401,7 @@ Ngọc, Hoàng, Minh, Linh, Tuấn, Hương, Đạt, Phương, Quân, Trang, Vi�
                           )}
                         </div>
 
-                        <div className="mt-4 pt-3 border-t border-purple-950/60 flex items-center justify-between">
+                        <div className="mt-4 pt-3 border-t border-[#4a392a] flex items-center justify-between">
                           <div className="flex items-center gap-3">
                             <button
                               type="button"
@@ -416,7 +416,7 @@ Ngọc, Hoàng, Minh, Linh, Tuấn, Hương, Đạt, Phương, Quân, Trang, Vi�
                             <button
                               type="button"
                               onClick={(e) => handleStartEdit(r, e)}
-                              className="hit-44 text-xs text-purple-400 hover:text-purple-300 flex items-center gap-1 transition-colors cursor-pointer"
+                              className="hit-44 text-xs text-[#c59b5f] hover:text-[#c59b5f] flex items-center gap-1 transition-colors cursor-pointer"
                               title="Chỉnh sửa danh sách nhóm này"
                             >
                               <Edit3 className="w-3.5 h-3.5" />

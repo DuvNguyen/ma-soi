@@ -165,7 +165,7 @@ export default function NightWerewolvesStep({
 
           {/* BÁN SÓI BỊ CẮN BANNER */}
           {target1 && (target1.currentRoleId === 'nua-nguoi-nua-soi' || target1.roleId === 'nua-nguoi-nua-soi') && !nightState.wolfSkipped && (
-            <div className="mt-2.5 p-2.5 rounded-xl bg-purple-950/80 border border-purple-500/80 text-xs text-purple-200 flex items-center gap-2 animate-fade-in shadow-md">
+            <div className="mt-2.5 p-2.5 rounded-[3px] bg-[#2a2016] border border-[#c59b5f] text-xs text-[#e8cfa8] flex items-center gap-2 animate-fade-in">
               <span className="text-base shrink-0">🐺⚡</span>
               <span><strong>Bán Sói (Nửa Người Nửa Sói)</strong> bị cắn: Sẽ không chết sáng mai mà lập tức thức tỉnh gen Sói, trở thành Ma Sói! (Tiên Tri soi đêm nay sẽ ra Sói).</span>
             </div>
@@ -188,17 +188,17 @@ export default function NightWerewolvesStep({
           const cursedP = players.find(p => p.id === nightState.lastCursedVictimId);
           const origRole = getPlayerOriginalRole(cursedP);
           return (
-            <div className="p-3.5 rounded-2xl bg-gradient-to-r from-purple-950/90 via-[#260736] to-[#160421] border border-purple-500/80 text-xs text-purple-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-[0_0_20px_rgba(168,85,247,0.35)] animate-fade-in">
+            <div className="p-3.5 rounded-[4px] bg-[#290b0f] border border-[#8c272e] text-xs text-[#f7d5d8] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 animate-fade-in">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-purple-900 border border-purple-400 flex items-center justify-center text-sm shrink-0">
+                <div className="w-8 h-8 rounded-[3px] bg-[#3d1115] border border-[#c59b5f]/60 flex items-center justify-center text-sm shrink-0">
                   🔮
                 </div>
                 <div>
-                  <div className="font-bold text-white flex items-center gap-1.5">
+                  <div className="font-bold text-[#efe2c9] flex items-center gap-1.5">
                     <span>Đã nguyền {cursedP?.name} thành Ma Sói</span>
-                    <span className="text-[10px] text-amber-300 font-normal">({origRole?.name || 'Chưa lộ vai'})</span>
+                    <span className="text-[10px] text-[#f0d6ab] font-normal">({origRole?.name || 'Chưa lộ vai'})</span>
                   </div>
-                  <div className="text-[11px] text-purple-300/80">
+                  <div className="text-[11px] text-[#e5a9ad]">
                     Bầy Sói chọn tiếp 1 người bên dưới để cắn.
                   </div>
                 </div>
@@ -206,7 +206,7 @@ export default function NightWerewolvesStep({
               <button
                 type="button"
                 onClick={() => onSaveAction('undo_curse_convert', nightState.lastCursedVictimId)}
-                className="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-purple-900 hover:bg-purple-800 border border-purple-500 text-purple-200 transition-all cursor-pointer self-end sm:self-auto shrink-0 shadow-sm"
+                className="text-[11px] font-bold px-2.5 py-1 rounded-[3px] bg-[#3d1115] hover:bg-[#4a1216] border border-[#c59b5f]/60 text-[#f7d5d8] transition-all cursor-pointer self-end sm:self-auto shrink-0 shadow-sm"
                 title="Hủy nguyền & phục hồi vai ban đầu"
               >
                 ↩ Hoàn tác nguyền
@@ -232,12 +232,12 @@ export default function NightWerewolvesStep({
 
         {/* SÓI CẮN ĐỒNG LOẠI BADGE NẾU BẬT RULE */}
         {canWolvesKillTeammates && (
-          <div className="p-2 sm:p-2.5 rounded-xl bg-purple-950/60 border border-purple-600 text-purple-200 text-xs flex items-center justify-between gap-2 shadow-sm">
+          <div className="p-2 sm:p-2.5 rounded-[3px] bg-[#2a2016] border border-[#c59b5f] text-[#e8cfa8] text-xs flex items-center justify-between gap-2 shadow-sm">
             <div className="flex items-center gap-1.5 font-bold">
               <span>🐺⚡</span>
               <span>Đã bật luật: Ma Sói có thể cắn chính đồng loại</span>
             </div>
-            <span className="text-[10px] px-2 py-0.5 rounded bg-purple-900 border border-purple-500 font-mono text-purple-200">
+            <span className="text-[10px] px-2 py-0.5 rounded-[2px] bg-[#1a1410] border border-[#8a6d43] font-mono text-[#f0d6ab]">
               Cắn tự do
             </span>
           </div>
@@ -286,8 +286,8 @@ export default function NightWerewolvesStep({
             onClick={() => onSaveAction('wolves', null, { wolfSkipped: true })}
             className={`text-xs px-3 py-1.5 rounded-xl border transition-all font-bold cursor-pointer ${
               nightState.wolfSkipped
-                ? 'bg-amber-950 border-amber-500 text-amber-200 shadow-md'
-                : 'bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-300'
+                ? 'bg-[#332412] border-[#c59b5f] text-[#f0d6ab] shadow-sm'
+                : 'bg-[#1a1410] hover:bg-[#2a2016] border-[#6b5335] text-[#d6c4a8]'
             }`}
           >
             🚫 Đêm Nay Không Cắn Ai
@@ -310,20 +310,20 @@ export default function NightWerewolvesStep({
 
       {/* SÓI NGUYỀN LÂY NHIỄM PANEL */}
       {wolfVictim && !isWolfPlayer(wolfVictim) && !nightState.wolfSkipped && canCursedWolfInfect && (
-        <div className="p-4 rounded-2xl border transition-all mt-3 bg-gradient-to-r from-[#220736] via-[#160424] to-[#220736] border-purple-600/90 shadow-[0_0_25px_rgba(168,85,247,0.4)] animate-fade-in">
+        <div className="p-4 rounded-[4px] border-2 transition-all mt-3 bg-[#290b0f] border-[#8c272e] shadow-md animate-fade-in">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-base shrink-0 border bg-purple-900 border-purple-400 text-purple-200 shadow-md">
+              <div className="w-9 h-9 rounded-[3px] flex items-center justify-center font-bold text-base shrink-0 border bg-[#3d1115] border-[#c59b5f]/70 text-[#f0d6ab] shadow-sm">
                 🔮
               </div>
               <div>
-                <div className="font-bold text-sm text-purple-200 flex items-center gap-2">
+                <div className="font-bold text-sm text-[#efe2c9] flex items-center gap-2">
                   <span>SÓI NGUYỀN (SÓI QUỶ)</span>
-                  <span className="text-[10px] px-2 py-0.5 rounded font-mono bg-purple-950 text-purple-300 border border-purple-800">
+                  <span className="text-[10px] px-2 py-0.5 rounded-[2px] font-mono bg-[#1a1410] text-[#f0d6ab] border border-[#8a6d43]">
                     1 lần/ván
                   </span>
                 </div>
-                <p className="text-xs text-slate-300 mt-0.5">
+                <p className="text-xs text-[#e5a9ad] mt-0.5">
                   Đồng hóa thành Ma Sói (giữ vai gốc). Bầy Sói được chọn cắn tiếp.
                 </p>
               </div>
@@ -333,7 +333,7 @@ export default function NightWerewolvesStep({
               <button
                 type="button"
                 onClick={() => onSaveAction('curse_convert', wolfVictim.id)}
-                className="px-3.5 py-2 rounded-xl text-xs font-black transition-all border cursor-pointer flex items-center gap-1.5 shadow-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white border-purple-300 hover:scale-105 active:scale-95"
+                className="px-3.5 py-2 rounded-[3px] text-xs font-black transition-all border cursor-pointer flex items-center gap-1.5 shadow-md bg-[#7c1d23] hover:bg-[#8c272e] text-[#efe2c9] border-[#c59b5f] active:scale-95"
               >
                 <span>🔮 Nguyền thành Sói</span>
               </button>

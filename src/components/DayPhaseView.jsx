@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Sun, Scale } from 'lucide-react';
+import { Scale } from 'lucide-react';
 import triggerHaptic from '../utils/haptics';
 import { useGothicDialog } from '../context/GothicDialogContext';
 import { getPlayerRole } from '../utils/roleUtils';
@@ -87,17 +87,6 @@ export default function DayPhaseView({
 
   return (
     <div className="space-y-6 max-w-4xl mx-auto">
-      {/* Day Header */}
-      <div className="text-center pt-2">
-        <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 font-bold text-xs uppercase tracking-wider mb-2">
-          <Sun className="w-4 h-4 text-amber-400" />
-          Ban Ngày - Ngày Thứ {roundNumber}
-        </div>
-        <h2 className="text-2xl sm:text-3xl font-cinzel font-black tracking-wider text-slate-100">
-          LÀNG THỨC GIẤC & BIỂU QUYẾT
-        </h2>
-      </div>
-
       {/* 1. Casualty Announcement Card */}
       <DayCasualtyAnnouncement
         players={players}

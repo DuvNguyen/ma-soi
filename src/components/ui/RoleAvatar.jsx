@@ -36,7 +36,7 @@ export default function RoleAvatar({ role, size = 'md', dead = false, className 
       <div
         style={{ width: `${px}px`, height: `${px}px` }}
         aria-label={label || role?.name || 'Vai trò'}
-        className={`rounded-control bg-slate-900 border flex items-center justify-center shrink-0 ${factionBorder} ${
+        className={`rounded-control bg-[#1a1410] border flex items-center justify-center shrink-0 ${factionBorder} ${
           dead ? 'grayscale opacity-50' : ''
         } ${className}`}
       >

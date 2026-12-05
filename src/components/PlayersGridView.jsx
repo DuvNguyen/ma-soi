@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Heart, Skull, Shield, Eye, UserCheck, AlertCircle, Sparkles, Star, Edit3, Users, Scale, History } from 'lucide-react';
 import GothicBadge from './ui/GothicBadge';
+import GrimoireFrame, { GrimoireRibbon } from './ui/GrimoireFrame';
 import PlayerSeatCard from './ui/PlayerSeatCard';
 import WolfIcon from './ui/WolfIcon';
 import { isWolfPlayer, getPlayerRole, getPlayerOriginalRole, isHostileThirdParty } from '../utils/roleUtils';
@@ -17,70 +18,68 @@ export default function PlayersGridView({ players, onOpenAssignRole, onOpenRoste
 
   return (
     <div className="space-y-4 sm:space-y-6 max-w-5xl mx-auto">
-      {/* Overview Stat Badges - Compact Gothic Style */}
+      {/* Overview Stat Badges - Vintage Grimoire */}
       <div className={`grid gap-2 sm:gap-3 ${thirdPartyCount > 0 ? 'grid-cols-2 sm:grid-cols-5' : 'grid-cols-2 sm:grid-cols-4'}`}>
-        <div className="p-2.5 sm:p-3 rounded-xl bg-[#0f111a] border border-slate-800 flex items-center gap-2.5 shadow-sm">
-          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center text-emerald-400 shrink-0">
-            <Heart className="w-4 h-4 fill-emerald-500/20" />
+        <div className="p-2.5 sm:p-3 rounded-[4px] bg-[#161311] border border-[#6b5335]/60 flex items-center gap-2.5 shadow-sm">
+          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-[3px] bg-[#1f2618] border border-[#6d8252] flex items-center justify-center text-[#d4e0c5] shrink-0">
+            <Heart className="w-4 h-4" />
           </div>
           <div className="min-w-0">
-            <div className="text-[10px] uppercase font-bold tracking-wider text-slate-400">Còn sống</div>
-            <div className="text-xs sm:text-sm font-black text-slate-100 truncate">{aliveCount} người</div>
+            <div className="text-[10px] uppercase font-bold tracking-wider text-[#a89070]">Còn sống</div>
+            <div className="text-xs sm:text-sm font-black text-[#efe2c9] truncate">{aliveCount} người</div>
           </div>
         </div>
 
         {/* Werewolves Alive Badge */}
-        <div className="p-2.5 sm:p-3 rounded-xl bg-gradient-to-r from-[#240508] to-[#120204] border border-rose-600/90 shadow-[0_0_12px_rgba(225,29,72,0.35)] flex items-center gap-2.5">
-          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-rose-950 border border-rose-500 flex items-center justify-center text-rose-300 shrink-0">
-            <WolfIcon className="w-4 h-4 sm:w-5 sm:h-5 text-rose-400" />
+        <div className="p-2.5 sm:p-3 rounded-[4px] bg-[#290b0f] border border-[#7c1d23] flex items-center gap-2.5 shadow-sm">
+          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-[3px] bg-[#3d1115] border border-[#8c272e] flex items-center justify-center text-[#f0b9bd] shrink-0">
+            <WolfIcon className="w-4 h-4 sm:w-5 sm:h-5 text-[#f0b9bd]" />
           </div>
           <div className="min-w-0">
-            <div className="text-[10px] uppercase font-bold tracking-wider text-rose-400">Phe Sói</div>
-            <div className="text-xs sm:text-sm font-black text-rose-200 truncate">{wolfCount} con sống</div>
+            <div className="text-[10px] uppercase font-bold tracking-wider text-[#e5a9ad]">Phe Sói</div>
+            <div className="text-xs sm:text-sm font-black text-[#f7d5d8] truncate">{wolfCount} con sống</div>
           </div>
         </div>
 
-        <div className="p-2.5 sm:p-3 rounded-xl bg-[#0a1224] border border-blue-900/60 flex items-center gap-2.5">
-          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-blue-950 border border-blue-800 flex items-center justify-center text-blue-300 text-base sm:text-lg shrink-0 select-none">
+        <div className="p-2.5 sm:p-3 rounded-[4px] bg-[#1e1813] border border-[#8a6d43] flex items-center gap-2.5">
+          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-[3px] bg-[#2a2016] border border-[#c59b5f] flex items-center justify-center text-[#e8cfa8] text-base sm:text-lg shrink-0 select-none">
             👨‍🌾
           </div>
           <div className="min-w-0">
-            <div className="text-[10px] uppercase font-bold tracking-wider text-blue-400">Phe Dân</div>
-            <div className="text-xs sm:text-sm font-black text-blue-200 truncate">{villagerCount} người sống</div>
+            <div className="text-[10px] uppercase font-bold tracking-wider text-[#c59b5f]">Phe Dân</div>
+            <div className="text-xs sm:text-sm font-black text-[#efe2c9] truncate">{villagerCount} người sống</div>
           </div>
         </div>
 
         {thirdPartyCount > 0 && (
-          <div className="p-2.5 sm:p-3 rounded-xl bg-[#1b0a2a] border border-purple-600/90 shadow-[0_0_12px_rgba(168,85,247,0.3)] flex items-center gap-2.5">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-purple-950 border border-purple-500 flex items-center justify-center text-purple-300 text-base sm:text-lg shrink-0 select-none">
+          <div className="p-2.5 sm:p-3 rounded-[4px] bg-[#241a12] border border-[#c59b5f] flex items-center gap-2.5">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-[3px] bg-[#332412] border border-[#c59b5f] flex items-center justify-center text-[#f0d6ab] text-base sm:text-lg shrink-0 select-none">
               ⚔️
             </div>
             <div className="min-w-0">
-              <div className="text-[10px] uppercase font-bold tracking-wider text-purple-300">Phe Thứ 3</div>
-              <div className="text-xs sm:text-sm font-black text-purple-200 truncate">{thirdPartyCount} người sống</div>
+              <div className="text-[10px] uppercase font-bold tracking-wider text-[#c59b5f]">Phe Thứ 3</div>
+              <div className="text-xs sm:text-sm font-black text-[#f0d6ab] truncate">{thirdPartyCount} người sống</div>
             </div>
           </div>
         )}
 
-        <div className="p-2.5 sm:p-3 rounded-xl bg-[#170826] border border-purple-900/60 flex items-center gap-2.5">
-          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-purple-950 border border-purple-800 flex items-center justify-center text-purple-300 shrink-0">
-            <Skull className="w-4 h-4 text-purple-300" />
+        <div className="p-2.5 sm:p-3 rounded-[4px] bg-[#14110f] border border-[#4a392a] flex items-center gap-2.5">
+          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-[3px] bg-[#1a1410] border border-[#6b5335] flex items-center justify-center text-[#a89070] shrink-0">
+            <Skull className="w-4 h-4 text-[#a89070]" />
           </div>
           <div className="min-w-0">
-            <div className="text-[10px] uppercase font-bold tracking-wider text-purple-400">Hy sinh</div>
-            <div className="text-xs sm:text-sm font-black text-purple-200 truncate">{players.length - aliveCount} người</div>
+            <div className="text-[10px] uppercase font-bold tracking-wider text-[#8c785c]">Hy sinh</div>
+            <div className="text-xs sm:text-sm font-black text-[#d6c4a8] truncate">{players.length - aliveCount} người</div>
           </div>
         </div>
       </div>
 
       {/* THEATRE / CINEMA SEATS MATRIX CONTAINER */}
-      <div className="p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-[#0b0d18] border border-purple-950/80 shadow-[0_4px_30px_rgba(0,0,0,0.8)] relative overflow-hidden">
+      <GrimoireFrame>
         {/* Theatre Stage Arc Indicator & Action Header */}
-        <div className="relative mb-5 flex flex-col sm:flex-row items-center justify-between gap-2.5 pb-2 border-b border-purple-950/60">
+        <div className="relative mb-5 flex flex-col sm:flex-row items-center justify-between gap-2.5 pb-3 border-b border-[#1a1410]/30">
           <div className="flex items-center gap-2">
-            <span className="text-[10px] sm:text-[11px] uppercase font-black tracking-widest text-purple-300 bg-purple-950/80 px-3 py-1 rounded-full border border-purple-700/80 shadow-sm font-cinzel">
-              ✦ SÂN KHẤU QUẢN TRÒ • VÒNG TRÒN LÀNG ✦
-            </span>
+            <GrimoireRibbon>Vòng Tròn Làng</GrimoireRibbon>
           </div>
 
           <div className="flex items-center gap-2">
@@ -99,10 +98,10 @@ export default function PlayersGridView({ players, onOpenAssignRole, onOpenRoste
               <button
                 type="button"
                 onClick={onOpenRosters}
-                className="px-3 py-1.5 rounded-xl bg-purple-950/80 hover:bg-purple-900 border border-purple-600 hover:border-purple-400 text-purple-200 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-md hover:scale-105 active:scale-95"
+                className="px-3 py-1.5 rounded-xl bg-[#2a2016] hover:bg-[#332412] border border-[#c59b5f] hover:border-[#c59b5f] text-[#efe2c9] text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-md hover:scale-105 active:scale-95"
                 title="Mở danh sách nhóm người chơi để đổi hoặc sửa tên"
               >
-                <Edit3 className="w-3.5 h-3.5 text-purple-300" />
+                <Edit3 className="w-3.5 h-3.5 text-[#c59b5f]" />
                 <span>Sửa Nhóm Người</span>
               </button>
             )}
@@ -110,7 +109,7 @@ export default function PlayersGridView({ players, onOpenAssignRole, onOpenRoste
         </div>
 
         {/* Theatre Matrix Seats Grid */}
-        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-2 sm:gap-3 max-h-[62vh] overflow-y-auto custom-scrollbar pr-1">
+        <div className="grimoire-seat-grid grid gap-2 sm:gap-3">
           {players.map(p => {
             const partner = p.loverId ? players.find(x => x.id === p.loverId) : null;
             const isWolf = isWolfPlayer(p);
@@ -137,10 +136,10 @@ export default function PlayersGridView({ players, onOpenAssignRole, onOpenRoste
                       e.stopPropagation();
                       setJourneyPlayer(p);
                     }}
-                    className="hit-44 px-1 py-0.2 rounded bg-purple-950 hover:bg-purple-900 border border-purple-500/80 text-purple-200 text-caption flex items-center gap-0.5 cursor-pointer shadow-sm ml-0.5"
+                    className="hit-44 px-1 py-0.2 rounded bg-[#2a2016] hover:bg-[#332412] border border-[#c59b5f] text-[#efe2c9] text-caption flex items-center gap-0.5 cursor-pointer shadow-sm ml-0.5"
                     title="Xem nhật ký các lần biến đổi vai trò của người chơi này"
                   >
-                    <History className="w-2.5 h-2.5 text-purple-300" />
+                    <History className="w-2.5 h-2.5 text-[#c59b5f]" />
                     <span>{p.roleHistory.length}</span>
                   </button>
                 )}
@@ -151,7 +150,7 @@ export default function PlayersGridView({ players, onOpenAssignRole, onOpenRoste
               if (!hasRole) {
                 return !p.isAlive
                   ? <span className="text-rose-400/90 font-medium">Tử trận</span>
-                  : <span className="text-slate-500 italic">Chưa gán</span>;
+                  : <span className="text-[#655341] italic">Chưa gán</span>;
               }
               if (p.isCursedWolf && origRole) {
                 return (
@@ -159,7 +158,7 @@ export default function PlayersGridView({ players, onOpenAssignRole, onOpenRoste
                     <span className="text-caption font-bold px-1 py-0.5 rounded flex items-center justify-center gap-1 truncate bg-rose-950 text-rose-200 border border-rose-600 shadow-sm" title={pRole?.name}>
                       <WolfIcon className="w-2.5 h-2.5 shrink-0" /> {pRole?.name}
                     </span>
-                    <span className="text-[10px] text-purple-300 font-medium block truncate" title={`Vai ban đầu: ${origRole.name}`}>
+                    <span className="text-[10px] text-[#c59b5f] font-medium block truncate" title={`Vai ban đầu: ${origRole.name}`}>
                       🔮 Trúng nguyền
                     </span>
                   </div>
@@ -172,7 +171,7 @@ export default function PlayersGridView({ players, onOpenAssignRole, onOpenRoste
                       ? 'bg-rose-950 text-rose-300 border border-rose-800'
                       : isServant
                       ? 'bg-cyan-950 text-cyan-300 border border-cyan-800'
-                      : 'bg-purple-950 text-purple-300 border border-purple-800'
+                      : 'bg-[#2a2016] text-[#c59b5f] border border-[#8a6d43]'
                   }`}>
                     {pRole?.name || 'Đã gán vai'}
                   </span>
@@ -199,7 +198,7 @@ export default function PlayersGridView({ players, onOpenAssignRole, onOpenRoste
                   )}
                   {p.isAlive && (p.currentRoleId === 'anh-tu' || p.roleId === 'anh-tu' || pRole?.id === 'anh-tu') && (
                     p.shadowHostId ? (
-                      <span className="text-[10px] text-purple-300 font-medium block truncate bg-purple-950/50 border border-purple-800/60 rounded px-1 py-0.5 mt-0.5" title={`Bản thể: Ghế #${p.shadowHostId}`}>
+                      <span className="text-[10px] text-[#c59b5f] font-medium block truncate bg-[#2a2016] border border-[#6b5335] rounded px-1 py-0.5 mt-0.5" title={`Bản thể: Ghế #${p.shadowHostId}`}>
                         👻 Bản thể: #{p.shadowHostId}
                       </span>
                     ) : (
@@ -219,7 +218,7 @@ export default function PlayersGridView({ players, onOpenAssignRole, onOpenRoste
                 role={pRole}
                 partner={partner}
                 mode="view"
-                showAvatar={hasRole}
+                showAvatar
                 badges={badges}
                 subtext={renderSubtext()}
                 onClick={() => onOpenAssignRole(p)}
@@ -229,25 +228,25 @@ export default function PlayersGridView({ players, onOpenAssignRole, onOpenRoste
         </div>
 
         {/* Theatre Seat Legend */}
-        <div className="mt-5 pt-3 border-t border-purple-950/60 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-[10px] sm:text-xs text-slate-400">
+        <div className="mt-5 pt-3 border-t border-[#8a6d43]/40 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-[10px] sm:text-xs text-[#4a392a]">
           <div className="flex items-center gap-1.5">
-            <span className="w-3 h-3 rounded bg-rose-600/90 border border-rose-400 shadow-[0_0_6px_rgba(225,29,72,0.6)]"></span>
+            <span className="w-3 h-3 rounded-[2px] bg-[#7c1d23] border border-[#3d0c10]"></span>
             <span>Ghế Ma Sói</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="w-3 h-3 rounded bg-[#101322] border border-purple-600"></span>
+            <span className="w-3 h-3 rounded-[2px] bg-[#efe2c9] border border-[#8a6d43]"></span>
             <span>Ghế Dân Làng</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="w-3 h-3 rounded bg-[#081a2e] border border-cyan-500 shadow-[0_0_6px_rgba(6,182,212,0.4)]"></span>
+            <span className="w-3 h-3 rounded-[2px] bg-[#d6c19e] border border-[#6b5335]"></span>
             <span>Người Hầu</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="w-3 h-3 rounded bg-black/80 border border-slate-800"></span>
+            <span className="w-3 h-3 rounded-[2px] bg-[#1a1410] border border-[#4a392a]"></span>
             <span>Ghế Đã Hy Sinh</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <Heart className="w-3.5 h-3.5 text-pink-400 fill-pink-500" />
+            <Heart className="w-3.5 h-3.5 text-[#7c1d23] fill-[#7c1d23]" />
             <span>Cặp Đôi Yêu Nhau</span>
           </div>
           <div className="flex items-center gap-1.5">
@@ -259,7 +258,7 @@ export default function PlayersGridView({ players, onOpenAssignRole, onOpenRoste
             <span>Bị Câm Lặng</span>
           </div>
         </div>
-      </div>
+      </GrimoireFrame>
 
       {/* Player Transformation Journey Modal */}
       <PlayerJourneyModal

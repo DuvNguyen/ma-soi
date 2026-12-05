@@ -1,6 +1,7 @@
 import React from 'react';
-import { Skull, AlertTriangle, Crosshair, Swords } from 'lucide-react';
+import { Skull, Crosshair, Swords } from 'lucide-react';
 import { getPlayerRole, isWolfPlayer } from '../../utils/roleUtils';
+import GrimoireFrame, { GrimoireRibbon } from '../ui/GrimoireFrame';
 
 export default function DayCasualtyAnnouncement({
   players,
@@ -25,84 +26,79 @@ export default function DayCasualtyAnnouncement({
   const detailLogs = (nightLogs || []).filter(log => !log.startsWith('Đêm qua có ') && !log.startsWith('Đêm qua bình yên'));
 
   return (
-    <div className="space-y-2">
-      {/* SỐ LƯỢNG NGƯỜI CHẾT VÀ TÊN TỪNG NGƯỜI */}
-      <div className={`p-3.5 sm:p-4 rounded-2xl border flex items-center gap-3 font-cinzel text-sm sm:text-base font-black ${
-        deadTonight.length > 0
-          ? 'bg-rose-950/80 border-rose-500 text-rose-100 shadow-[0_0_20px_rgba(225,29,72,0.35)]'
-          : 'bg-emerald-950/70 border-emerald-500/80 text-emerald-200 shadow-md'
-      }`}>
-        <Skull className={`w-5 h-5 shrink-0 ${deadTonight.length > 0 ? 'text-rose-400 drop-shadow-[0_0_8px_rgba(225,29,72,0.8)]' : 'text-emerald-400'}`} />
-        <div className="flex-1">
-          {deadTonight.length > 0 ? (
-            <span>
-              Đêm qua có <span className="text-rose-300 underline font-black">{deadTonight.length} người chết</span>: {deadTonight.map(p => `${p.name} (#${p.id})`).join(', ')}.
-            </span>
-          ) : (
-            <span className="text-emerald-300">
-              Đêm qua bình yên, không có ai chết!
-            </span>
-          )}
+    <div className="space-y-3">
+      {/* BẢN TIN BÌNH MINH — TRANG GIẤY DA KHẮC GỖ */}
+      <GrimoireFrame variant={deadTonight.length > 0 ? 'crimson' : 'parchment'}>
+        <div className="text-center mb-3">
+          <GrimoireRibbon>Bản Tin Bình Minh</GrimoireRibbon>
         </div>
-      </div>
 
-      {/* NẠN NHÂN TỪ PHÁT SÚNG THỢ SĂN */}
-      {deadFromHunter.length > 0 && (
-        <div className="p-3.5 sm:p-4 rounded-2xl border border-amber-500/80 bg-gradient-to-r from-amber-950/90 via-[#261205] to-[#120802] text-amber-100 flex items-center gap-3 font-cinzel text-sm sm:text-base font-black shadow-[0_0_20px_rgba(245,158,11,0.25)]">
-          <Crosshair className="w-5 h-5 shrink-0 text-amber-400 drop-shadow-[0_0_8px_rgba(245,158,11,0.8)]" />
-          <div className="flex-1">
-            <span>
-              Phát súng Thợ Săn tiêu diệt <span className="text-amber-300 underline font-black">{deadFromHunter.length} người</span>: {deadFromHunter.map(p => `${p.name} (#${p.id})`).join(', ')}.
-            </span>
+        <div className="flex items-center justify-center gap-2.5 font-cinzel text-sm sm:text-base font-black text-center py-1">
+          <Skull className={`w-5 h-5 shrink-0 ${deadTonight.length > 0 ? 'text-[#7c1d23]' : 'text-[#3a2e22]'}`} />
+          <div>
+            {deadTonight.length > 0 ? (
+              <span className="text-[#1a1410]">
+                Đêm qua có <span className="text-[#7c1d23] underline underline-offset-4">{deadTonight.length} người chết</span>: {deadTonight.map(p => `${p.name} (#${p.id})`).join(', ')}.
+              </span>
+            ) : (
+              <span className="text-[#1a1410]">
+                Đêm qua bình yên, không có ai chết.
+              </span>
+            )}
           </div>
         </div>
-      )}
+
+        {/* NẠN NHÂN TỪ PHÁT SÚNG THỢ SĂN */}
+        {deadFromHunter.length > 0 && (
+          <div className="mt-2.5 pt-2.5 border-t border-[#1a1410]/30 flex items-center justify-center gap-2 font-cinzel text-xs sm:text-sm font-bold text-[#5c1218]">
+            <Crosshair className="w-4 h-4 shrink-0 text-[#7c1d23]" />
+            <span>
+              Thợ Săn bắn hạ: {deadFromHunter.map(p => `${p.name} (#${p.id})`).join(', ')}.
+            </span>
+          </div>
+        )}
+
+        {/* CHI TIẾT SỰ KIỆN ĐÊM */}
+        {detailLogs.length > 0 && (
+          <ul className="mt-3 pt-3 border-t border-[#1a1410]/30 space-y-1.5 text-xs sm:text-sm text-[#2c2219]">
+            {detailLogs.map((log, index) => (
+              <li key={index} className="flex items-start gap-2 leading-relaxed">
+                <span className="text-[#7c1d23] mt-0.5 shrink-0 font-bold">✦</span>
+                <span>{log}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </GrimoireFrame>
 
       {/* HIỆP SĨ KIẾM GỈ — CHỌN SÓI NHIỄM ĐỘC THỦ CÔNG */}
       {(deadRustyKnight || poisonedWolf) && onOpenRustySwordModal && (
-        <div className="p-3.5 sm:p-4 rounded-2xl border border-amber-500/80 bg-gradient-to-r from-amber-950/90 via-[#221005] to-[#120802] text-amber-100 flex items-center justify-between gap-3 shadow-[0_0_20px_rgba(245,158,11,0.2)]">
-          <div className="flex items-center gap-3 min-w-0">
-            <Swords className="w-5 h-5 shrink-0 text-amber-400" />
-            <div className="min-w-0">
-              <div className="font-cinzel font-black text-sm text-amber-200 truncate">
-                {poisonedWolf
-                  ? `Kiếm Gỉ: #${poisonedWolf.id} ${poisonedWolf.name} trúng độc`
-                  : `Kiếm Gỉ (${deadRustyKnight?.name}) bị Sói cắn`}
-              </div>
-              <div className="text-xs text-amber-300/80 truncate">
-                {poisonedWolf
-                  ? 'Con Sói này sẽ chết vào đêm kế tiếp'
-                  : 'Chọn con Sói gần nhất bên trái để nhiễm độc'}
+        <GrimoireFrame variant="crimson">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <Swords className="w-5 h-5 shrink-0 text-[#7c1d23]" />
+              <div className="min-w-0">
+                <div className="font-cinzel font-black text-sm text-[#1a1410] truncate">
+                  {poisonedWolf
+                    ? `Kiếm Gỉ: #${poisonedWolf.id} ${poisonedWolf.name} trúng độc`
+                    : `Kiếm Gỉ (${deadRustyKnight?.name}) bị Sói cắn`}
+                </div>
+                <div className="text-xs text-[#4a392a] truncate">
+                  {poisonedWolf
+                    ? 'Con Sói này sẽ chết vào đêm kế tiếp'
+                    : 'Chọn con Sói gần nhất bên trái để nhiễm độc'}
+                </div>
               </div>
             </div>
-          </div>
-          <button
-            type="button"
-            onClick={() => onOpenRustySwordModal(deadRustyKnight)}
-            className="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs shrink-0 cursor-pointer shadow-md active:scale-95 transition-all"
-          >
-            {poisonedWolf ? 'Đổi Sói' : 'Chọn Sói 🗡️'}
-          </button>
-        </div>
-      )}
-
-      {/* CÁC MÔ TẢ CHI TIẾT */}
-      {detailLogs.length > 0 && (
-        <div className="space-y-1.5 pt-1">
-          {detailLogs.map((log, index) => (
-            <div 
-              key={index}
-              className="p-2.5 rounded-xl bg-slate-900/60 backdrop-blur-sm border border-slate-700/60 text-slate-200 text-xs sm:text-sm flex items-start gap-2"
+            <button
+              type="button"
+              onClick={() => onOpenRustySwordModal(deadRustyKnight)}
+              className="px-3 py-1.5 rounded-[4px] bg-[#1a1410] hover:bg-[#33271f] border border-[#1a1410] text-[#efe2c9] font-bold text-xs shrink-0 cursor-pointer active:scale-95 transition-all"
             >
-              {log.includes('🎯') ? (
-                <Crosshair className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
-              ) : (
-                <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
-              )}
-              <span>{log}</span>
-            </div>
-          ))}
-        </div>
+              {poisonedWolf ? 'Đổi Sói' : 'Chọn Sói'}
+            </button>
+          </div>
+        </GrimoireFrame>
       )}
     </div>
   );

@@ -2,26 +2,27 @@
 
 @theme {
   /* Font */
-  --font-display: "Cormorant Garamond", "Playfair Display", serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-grimoire: "UnifrakturMaguntia", "Cinzel", serif;
   --font-sans: "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  /* Surface: gom 8 sắc xanh đêm thành 3 surface chính */
-  --color-bg: #07080d;
-  --color-surface-1: #121422;
-  --color-surface-2: #181a2e;
-  --color-line: #2a2d45;
+  /* Surface: Occult Grimoire (Obsidian & Aged Leather) */
+  --color-bg: #100c09;
+  --color-surface-1: #19130f;
+  --color-surface-2: #261c16;
+  --color-line: #49372b;
 
-  /* Chữ: 2 mức, cả hai đạt WCAG AA */
-  --color-ink: #e2e8f0;
-  --color-ink-muted: #94a3b8;
+  /* Chữ: Warm Ivory Ink & Weathered Stone */
+  --color-ink: #ebe4d8;
+  --color-ink-muted: #9e9389;
 
-  /* Phe (đồng bộ với src/data/roles.js) */
-  --color-wolf: #e11d48;
-  --color-village: #7c3aed;
-  --color-lover: #ec4899;
-  --color-neutral: #f59e0b;
-  --color-danger: #ef4444;
+  /* Phe: Dried Crimson, Antique Brass, Wine Rose, Amber */
+  --color-wolf: #9f1d28;
+  --color-village: #c59b5f;
+  --color-lover: #be185d;
+  --color-neutral: #d97706;
+  --color-danger: #dc2626;
 
   /* Parchment (chỉ cho modal lật bài của ActionModal) */
   --color-parchment-edge: #faebd7;
@@ -42,9 +43,9 @@
   --text-display: 2.25rem;
   --text-display--line-height: 2.5rem;
 
-  /* Radius: 2 mức chính */
-  --radius-control: 0.75rem;
-  --radius-card: 1.25rem;
+  /* Radius: Sharper Grimoire book-plate corners */
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
 }
 
 /* Mở rộng vùng chạm lên 44px mà không đổi kích thước nhìn thấy */
@@ -61,30 +62,36 @@
   }
 }
 
-/* Theme phe: một component, đổi phe bằng data-faction */
+/* Theme phe: Occult Grimoire palette */
 [data-faction="wolf"] {
-  --f-line: #e11d48;
-  --f-bg: #1c0305;
-  --f-ink: #fda4af;
-  --f-glow: rgb(225 29 72 / 0.35);
+  --f-line: #9f1d28;
+  --f-bg: #180709;
+  --f-ink: #f3b5bc;
+  --f-glow: rgb(159 29 40 / 0.25);
 }
 [data-faction="village"] {
-  --f-line: #7c3aed;
-  --f-bg: #121422;
-  --f-ink: #c4b5fd;
-  --f-glow: rgb(124 58 237 / 0.3);
+  --f-line: #8a6d43;
+  --f-bg: #151210;
+  --f-ink: #e8d8be;
+  --f-glow: rgb(197 155 95 / 0.2);
 }
 [data-faction="lover"] {
-  --f-line: #ec4899;
-  --f-bg: #3a0a20;
+  --f-line: #be185d;
+  --f-bg: #260916;
   --f-ink: #f9a8d4;
-  --f-glow: rgb(236 72 153 / 0.35);
+  --f-glow: rgb(190 24 93 / 0.25);
 }
 [data-faction="neutral"] {
-  --f-line: #f59e0b;
-  --f-bg: #1f1405;
-  --f-ink: #fcd34d;
-  --f-glow: rgb(245 158 11 / 0.3);
+  --f-line: #b45309;
+  --f-bg: #1c1308;
+  --f-ink: #fde68a;
+  --f-glow: rgb(180 83 9 / 0.2);
+}
+
+/* Occult hairline divider */
+.grimoire-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(197, 155, 95, 0.35), transparent);
 }
 
 /* Focus và reduced motion toàn cục */
@@ -110,7 +117,7 @@
 html, body {
   margin: 0;
   padding: 0;
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100vw;
   width: 100%;
   overscroll-behavior-x: none;
@@ -119,14 +126,10 @@ html, body {
   font-family: var(--font-sans);
   background-color: var(--color-bg);
   color: var(--color-ink);
-  background-image: 
-    radial-gradient(circle at 50% 0%, rgba(88, 28, 135, 0.15) 0%, transparent 50%),
-    radial-gradient(circle at 85% 100%, rgba(153, 27, 27, 0.08) 0%, transparent 40%);
-  background-attachment: fixed;
 }
 
 #root {
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100vw;
   width: 100%;
   position: relative;
@@ -222,7 +225,7 @@ button, a, input, select, textarea, [role="button"] {
 /* Custom occult dark scrollbars */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #3b185f #090a12;
+  scrollbar-color: #715137 #100c09;
 }
 
 ::-webkit-scrollbar {
@@ -230,12 +233,230 @@ button, a, input, select, textarea, [role="button"] {
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #090a12;
+  background: #100c09;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2b144d;
+  background: #715137;
   border-radius: 9999px;
-  border: 1px solid rgba(168, 85, 247, 0.2);
+  border: 1px solid #96734c;
+}
+
+.grimoire-app {
+  --chapter-art: url('/bg-night-woodcut-mobile-v1.webp');
+  --chapter-line: #9f5945;
+  background: radial-gradient(ellipse at top, #3f291c66, transparent 50%),
+    linear-gradient(#100c09bd, #100c09ed), url('/grimoire-leather.jpg') #100c09;
+  background-size: auto, auto, 380px;
+}
+
+.grimoire-app[data-phase='day'] {
+  --chapter-art: url('/bg-day-woodcut-mobile-v1.webp');
+  --chapter-line: #c19656;
+}
+
+.grimoire-masthead {
+  background: linear-gradient(180deg, #251a14, #130e0b);
+  border-bottom: 1px solid #765638;
+  box-shadow: 0 1px #080604, 0 6px 24px #0806049c;
+}
+
+.grimoire-masthead-row {
+  flex-wrap: wrap;
+}
+
+.grimoire-crest,
+.grimoire-toolbar {
+  background: #120d0a;
+  border: 1px solid #50392a;
+  border-radius: 3px;
+}
+
+.grimoire-crest {
+  background: #321510;
+  border-color: #a16a46;
+  box-shadow: inset 0 0 0 2px #190d09;
+}
+
+.grimoire-wordmark {
+  font-size: clamp(1.12rem, 2.5vw, 1.85rem);
+  color: #f1dfbc;
+}
+
+.grimoire-tab {
+  min-height: 2.25rem;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  color: #d3bda0;
+}
+
+.grimoire-tab:hover,
+.grimoire-tab[aria-pressed='true'] {
+  background: #3d291c;
+  border-color: #9b7346;
+  color: #fff0d1;
+}
+
+.grimoire-tab[aria-pressed='true'] {
+  box-shadow: inset 0 -2px #a27643;
+}
+
+.grimoire-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'chapter' 'controls';
+  align-content: start;
+  align-items: start;
+  gap: clamp(0.75rem, 1.6vw, 1.5rem);
+  padding-top: clamp(0.65rem, 2vw, 1.5rem);
+  padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+}
+
+.grimoire-chapter {
+  grid-area: chapter;
+  position: relative;
+  min-height: clamp(8.25rem, 42vw, 12rem);
+  display: flex;
+  align-items: end;
+  isolation: isolate;
+  border: 1px solid var(--chapter-line);
+  border-radius: 4px;
+  background: linear-gradient(0deg, #100a06 0%, #100a0638 58%, transparent 83%),
+    var(--chapter-art) center 10% / cover no-repeat, #16100c;
+  box-shadow: 0 8px 26px #0805038c;
+}
+
+.grimoire-chapter::before {
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #dfbd845c;
+  border-radius: 1px;
+  content: '';
+  pointer-events: none;
+}
+
+.grimoire-chapter-title {
+  position: relative;
+  padding: 0.75rem 1rem;
+  color: #f7e8cc;
+}
+
+.grimoire-chapter-title h2 {
+  font-size: clamp(1.9rem, 5vw, 3.4rem);
+  line-height: 1;
+  text-wrap: balance;
+  text-shadow: 0 2px 6px #090603;
+}
+
+.grimoire-chapter-round {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: #ebcc9e;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.grimoire-controls {
+  grid-area: controls;
+}
+
+.grimoire-paper {
+  --paper-light: #f0e3c8c9;
+  --paper-dark: #e8d6b7ed;
+  border-color: #20120c;
+  background: linear-gradient(var(--paper-light), var(--paper-dark)),
+    url('/grimoire-parchment.jpg') center / 360px #e8d6b7;
+  box-shadow: 0 1px #a27a4e66, 0 6px 20px #08050380;
+}
+
+.grimoire-paper[data-ink='crimson'] {
+  --paper-light: #eed9c0ca;
+  --paper-dark: #e2bda9eb;
+  border-color: #691d20;
+}
+
+.grimoire-book {
+  border: 1px solid #906b42;
+  border-radius: 4px;
+  background: linear-gradient(#1e1510dc, #140f0bed),
+    url('/grimoire-leather.jpg') center / 340px #1a120d;
+  box-shadow: 0 0 0 3px #140e0a, 0 0 0 4px #65472e, 0 16px 48px #080503d9;
+}
+
+.grimoire-seat {
+  outline: 1px solid #76563865;
+  outline-offset: -4px;
+}
+
+.grimoire-seat-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 6rem), 1fr));
+}
+
+.grimoire-seat:focus-visible {
+  outline: 2px solid #8c4f25;
+  outline-offset: 2px;
+}
+
+button[data-button-variant]:not([data-button-variant='ghost']) {
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px #fff0c319, 0 2px 0 #0c0805;
+}
+
+.grimoire-progress {
+  appearance: none;
+  accent-color: #b47e49;
+  height: 0.375rem;
+}
+
+.grimoire-progress::-webkit-progress-bar {
+  background: #36261c;
+}
+
+.grimoire-progress::-webkit-progress-value {
+  background: #b47e49;
+}
+
+.grimoire-progress::-moz-progress-bar {
+  background: #b47e49;
+}
+
+@media (min-width: 48rem) {
+  .grimoire-app {
+    --chapter-art: url('/bg-night-woodcut-v1.webp');
+  }
+
+  .grimoire-app[data-phase='day'] {
+    --chapter-art: url('/bg-day-woodcut-v1.webp');
+  }
+}
+
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .grimoire-chapter {
+    background-position: center, center 42%;
+  }
+}
+
+@media (min-width: 64rem) {
+  .grimoire-workspace {
+    grid-template-columns: minmax(0, 1fr) minmax(17rem, 32%);
+    grid-template-areas: 'controls chapter';
+  }
+
+  .grimoire-chapter {
+    position: sticky;
+    top: 7.5rem;
+    min-height: clamp(23rem, 58vh, 37rem);
+    background-position: center, 56% center;
+  }
+
+  .grimoire-chapter-title {
+    padding: 1.5rem 1.25rem 1.75rem;
+  }
+
+  .grimoire-chapter-title h2 {
+    font-size: clamp(2.35rem, 3.8vw, 3.4rem);
+  }
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #6b21a8;

@@ -47,31 +47,29 @@ export default function RoleHolderBanner({
   const isOverCapacity = !isWolfStep && holders.length > capacity;
 
   return (
-    <div className={`p-2 sm:p-2.5 rounded-xl sm:rounded-2xl border transition-all mb-2.5 sm:mb-3 ${
+    <div className={`p-2 sm:p-2.5 rounded-[6px] border transition-all mb-2.5 sm:mb-3 ${
       isRoleCursedOut
-        ? 'bg-purple-950/70 border-purple-500/80 text-purple-200 shadow-[0_0_15px_rgba(168,85,247,0.3)]'
+        ? 'bg-[#240a0d] border-[#8b1e24] text-[#f5c2c7]'
         : isOverCapacity
-        ? 'bg-rose-950/80 border-rose-500 text-rose-100 shadow-[0_0_20px_rgba(225,29,72,0.4)]'
+        ? 'bg-[#240a0d] border-[#9f1d28] text-[#f5c2c7]'
         : allDead
-        ? 'bg-rose-950/60 border-rose-800 text-rose-200 shadow-[0_0_15px_rgba(225,29,72,0.3)]'
+        ? 'bg-[#1c0c0e] border-[#7c1d23] text-[#f3b5bc]'
         : !hasHolders && !isWolfStep
-        ? 'bg-amber-950/50 border-amber-600/80 text-amber-200 shadow-[0_0_15px_rgba(245,158,11,0.25)]'
-        : 'bg-[#121526] border-purple-800/60 text-slate-200 shadow-[0_2px_12px_rgba(0,0,0,0.4)]'
+        ? 'bg-[#1a140e] border-[#8a6d43] text-[#e8d8be]'
+        : 'bg-[#161311] border-[#5c4938] text-[#ebe4d8]'
     }`}>
       {/* Compact 1-Row Responsive Bar */}
       <div className="flex items-center justify-between gap-2">
         {/* Left: Role identification info */}
         <div className="flex items-center gap-2 min-w-0">
-          <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 border ${
-            isRoleCursedOut
-              ? 'bg-purple-900 border-purple-400 text-purple-200 shadow-[0_0_8px_rgba(168,85,247,0.5)]'
-              : isOverCapacity || allDead
-              ? 'bg-rose-900 border-rose-600 text-rose-200'
+          <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-[4px] flex items-center justify-center font-bold text-xs shrink-0 border ${
+            isRoleCursedOut || isOverCapacity || allDead
+              ? 'bg-[#4a1016] border-[#8b1e24] text-[#f5c2c7]'
               : !hasHolders && !isWolfStep
-              ? 'bg-amber-900 border-amber-600 text-amber-200'
-              : 'bg-purple-900 border-purple-500 text-purple-100 shadow-[0_0_8px_rgba(168,85,247,0.4)]'
+              ? 'bg-[#2c2218] border-[#8a6d43] text-[#c59b5f]'
+              : 'bg-[#2c2218] border-[#8a6d43] text-[#e8d8be]'
           }`}>
-            {isRoleCursedOut ? <span>🔮</span> : allDead ? <Skull className="w-4 h-4 text-rose-300" /> : isOverCapacity ? <AlertTriangle className="w-4 h-4 text-rose-200" /> : <UserCheck className="w-4 h-4 text-purple-200" />}
+            {isRoleCursedOut ? <span>🔮</span> : allDead ? <Skull className="w-4 h-4 text-[#f3b5bc]" /> : isOverCapacity ? <AlertTriangle className="w-4 h-4 text-[#f5c2c7]" /> : <UserCheck className="w-4 h-4 text-[#c59b5f]" />}
           </div>
 
           <div className="min-w-0 flex items-center flex-wrap gap-1.5">
@@ -80,7 +78,7 @@ export default function RoleHolderBanner({
             </span>
 
             {isRoleCursedOut ? (
-              <span className="inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-lg border bg-purple-900/90 text-purple-200 border-purple-500 shadow-sm">
+              <span className="inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-lg border bg-[#332412] text-[#efe2c9] border-[#c59b5f] shadow-sm">
                 <span>{cursedHolder.name} (#{cursedHolder.id})</span>
                 <span className="text-[10px] text-rose-300 font-semibold shrink-0">
                   ● {cursedHolder.isAlive ? 'Đã hóa Sói 🐺🔮' : 'Hóa Sói & Đã chết ✕'}
@@ -93,9 +91,9 @@ export default function RoleHolderBanner({
                   className={`inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-lg border truncate ${
                     p.isAlive
                       ? isWolfStep || isWolfPlayer(p)
-                        ? 'bg-rose-950 text-rose-200 border-rose-700 shadow-sm'
-                        : 'bg-purple-950 text-purple-200 border-purple-600 shadow-sm'
-                      : 'bg-slate-900 text-slate-500 border-slate-800 line-through'
+                        ? 'bg-[#4a1016] text-[#f5c2c7] border-[#8b1e24]'
+                        : 'bg-[#2c2218] text-[#f3e7d3] border-[#c59b5f]'
+                      : 'bg-[#1a1614] text-[#9e9389] border-[#2d2629] line-through'
                   }`}
                 >
                   <span className="truncate">{p.name} (#{p.id})</span>
@@ -130,7 +128,7 @@ export default function RoleHolderBanner({
         {/* Right: Quick action buttons */}
         <div className="flex items-center gap-1.5 shrink-0">
           {!isWolfStep && isRoleCursedOut && (
-            <span className="text-[10px] font-bold text-purple-300 bg-purple-950 px-2 py-0.5 rounded border border-purple-700 shadow-sm shrink-0">
+            <span className="text-[10px] font-bold text-[#c59b5f] bg-[#2a2016] px-2 py-0.5 rounded border border-[#8a6d43] shadow-sm shrink-0">
               Trúng Lời Nguyền
             </span>
           )}
@@ -148,7 +146,7 @@ export default function RoleHolderBanner({
                   onConfirm: () => onSkipRole(currentRole.id)
                 });
               }}
-              className="text-xs px-2 py-1 rounded-xl border border-slate-700 bg-slate-900/80 hover:bg-slate-800 text-slate-400 hover:text-slate-200 transition-all flex items-center gap-1 cursor-pointer"
+              className="text-xs px-2 py-1 rounded-xl border border-slate-700 bg-[#1a1410] hover:bg-[#2a2016] text-slate-400 hover:text-slate-200 transition-all flex items-center gap-1 cursor-pointer"
               title="Bỏ qua nếu vai này không có trong làng hoặc không ai giơ tay"
             >
               <SkipForward className="w-3 h-3" />
@@ -160,7 +158,7 @@ export default function RoleHolderBanner({
             <button
               type="button"
               onClick={() => setShowAssignDropdown(!showAssignDropdown)}
-              className="text-xs font-bold px-2.5 py-1 rounded-xl border border-purple-700/80 bg-purple-950/80 hover:bg-purple-900 text-purple-200 transition-all flex items-center gap-1 cursor-pointer shadow-sm shrink-0"
+              className="text-xs font-bold px-2.5 py-1 rounded-[4px] border border-[#8a6d43] bg-[#2c2218] hover:bg-[#382b1e] text-[#f3e7d3] transition-all flex items-center gap-1 cursor-pointer shrink-0"
             >
               <RefreshCw className="w-3 h-3" />
               <span>{hasHolders ? 'Đổi vai' : 'Gán vai'}</span>
@@ -234,44 +232,44 @@ export default function RoleHolderBanner({
                       setShowAssignDropdown(false);
                     }
                   }}
-                  className={`p-2 rounded-xl text-xs font-semibold text-left border transition-all flex items-center justify-between gap-1.5 ${
+                  className={`p-2 rounded-[4px] text-xs font-semibold text-left border transition-all flex items-center justify-between gap-1.5 ${
                     isCurrent
-                      ? 'bg-purple-700 text-white border-purple-400 shadow-[0_0_12px_rgba(168,85,247,0.5)] ring-1 ring-purple-300 cursor-pointer'
+                      ? 'bg-[#2c2218] text-[#f3e7d3] border-[#c59b5f] ring-1 ring-[#c59b5f]/60 cursor-pointer'
                       : hasOtherRole
-                      ? 'bg-[#0a0c16] border-slate-900/90 text-slate-500 opacity-40 cursor-not-allowed select-none'
+                      ? 'bg-[#100e0c] border-[#241f1c] text-[#6e635a] opacity-45 cursor-not-allowed select-none'
                       : isCursedUnassigned
-                      ? 'bg-[#220736] hover:bg-[#320a4f] text-purple-200 border-purple-600/90 hover:border-purple-400 cursor-pointer shadow-sm'
+                      ? 'bg-[#240a0d] hover:bg-[#330e12] text-[#f5c2c7] border-[#8b1e24] cursor-pointer'
                       : isWolf
-                      ? 'bg-[#1c0608] hover:bg-[#28090c] text-rose-200 border-rose-800/80 hover:border-rose-500 cursor-pointer'
-                      : 'bg-[#0f111c] hover:bg-[#181a2e] text-slate-300 border-slate-800 hover:border-slate-700 cursor-pointer'
+                      ? 'bg-[#1c090b] hover:bg-[#2a0d10] text-[#f3b5bc] border-[#6b1b22] cursor-pointer'
+                      : 'bg-[#1a1613] hover:bg-[#26201b] text-[#e8d8be] border-[#3a2e22] hover:border-[#8a6d43] cursor-pointer'
                   }`}
                 >
                   <div className="truncate min-w-0 flex-1">
                     <div className="font-bold truncate">{p.name}</div>
-                    <div className="text-[10px] text-slate-400 truncate">
+                    <div className="text-[10px] text-[#9e9389] truncate">
                       {isCurrent ? (
-                        <span className="text-purple-200 font-medium">
+                        <span className="text-[#c59b5f] font-medium">
                           {p.isCursedWolf ? '🔮 Bị nguyền (vai gốc)' : '✓ Đang giữ vai này'}
                         </span>
                       ) : isCursedUnassigned ? (
-                        <span className="text-purple-300 font-medium">🔮 Đã hóa Sói (chưa gán vai gốc)</span>
+                        <span className="text-[#f3b5bc] font-medium">🔮 Đã hóa Sói (chưa gán vai gốc)</span>
                       ) : hasOtherRole ? (
-                        <span className="text-purple-400/80 font-medium">🔒 Đã là {getPlayerRole(p)?.name || pCurrentId}</span>
+                        <span className="text-[#9e9389] font-medium">🔒 Đã là {getPlayerRole(p)?.name || pCurrentId}</span>
                       ) : (
-                        <span className="text-slate-500">Chưa có vai</span>
+                        <span className="text-[#8a7d70]">Chưa có vai</span>
                       )}
                     </div>
                   </div>
                   {isCurrent ? (
-                    <span className="text-[10px] text-purple-200 bg-purple-900 px-1.5 py-0.5 rounded border border-purple-400 font-bold shrink-0">
+                    <span className="text-[10px] text-[#f3e7d3] bg-[#4a3519] px-1.5 py-0.5 rounded-[3px] border border-[#c59b5f] font-bold shrink-0">
                       Bỏ gán
                     </span>
                   ) : hasOtherRole ? (
-                    <span className="text-[9px] text-slate-600 bg-slate-950 px-1 py-0.5 rounded border border-slate-900 shrink-0">
+                    <span className="text-[9px] text-[#6e635a] bg-[#14110f] px-1 py-0.5 rounded-[3px] border border-[#2d2629] shrink-0">
                       Đã có vai
                     </span>
                   ) : (
-                    <span className="text-[10px] text-purple-300 bg-purple-950/80 px-1.5 py-0.5 rounded border border-purple-800 shrink-0 font-bold">
+                    <span className="text-[10px] text-[#f3e7d3] bg-[#2c2218] px-1.5 py-0.5 rounded-[3px] border border-[#8a6d43] shrink-0 font-bold">
                       Gán +
                     </span>
                   )}

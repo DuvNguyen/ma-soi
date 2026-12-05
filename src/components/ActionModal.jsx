@@ -77,7 +77,7 @@ export default function ActionModal({
         const lastProtectedId = nightState?.lastNightProtectedId;
         return (
           <div className="space-y-4">
-            <div className="flex items-center gap-3 p-3.5 bg-gradient-to-r from-teal-950/60 to-purple-950/40 border border-teal-800/70 rounded-2xl">
+            <div className="flex items-center gap-3 p-3.5 bg-[#1e1813] border border-teal-800/70 rounded-2xl">
               <div className="w-10 h-10 rounded-xl bg-teal-950 border border-teal-600 flex items-center justify-center text-teal-400 shrink-0 shadow-[0_0_15px_rgba(20,184,166,0.3)]">
                 <Shield className="w-5 h-5 fill-teal-400" />
               </div>
@@ -107,12 +107,12 @@ export default function ActionModal({
                         ? 'bg-teal-950/90 border-teal-400 text-teal-100 shadow-[0_0_20px_rgba(20,184,166,0.4)]'
                         : isWolf
                         ? 'bg-[#18080a] border-rose-800/80 hover:border-rose-500 shadow-[0_0_12px_rgba(225,29,72,0.35)] text-slate-200'
-                        : 'bg-[#111320] hover:bg-[#181a2e] border-slate-800 hover:border-purple-600/70 text-slate-300'
+                        : 'bg-[#161311] hover:bg-[#181a2e] border-slate-800 hover:border-[#8a6d43] text-slate-300'
                     }`}
                   >
                     <div className="flex items-center gap-3">
                       <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs border ${
-                        isWolf ? 'bg-rose-950/80 text-rose-300 border-rose-700' : 'bg-slate-900 text-slate-300 border-slate-800'
+                        isWolf ? 'bg-rose-950/80 text-rose-300 border-rose-700' : 'bg-[#1a1410] text-slate-300 border-slate-800'
                       }`}>
                         {p.id}
                       </div>
@@ -159,12 +159,12 @@ export default function ActionModal({
       case 'seer': {
         return (
           <div className="space-y-4">
-            <div className="flex items-center gap-3 p-3.5 bg-gradient-to-r from-purple-950/80 via-[#1c0836] to-slate-950 border border-purple-800/80 rounded-2xl shadow-[0_0_20px_rgba(147,51,234,0.3)]">
-              <div className="w-10 h-10 rounded-xl bg-purple-950 border border-purple-500 flex items-center justify-center text-purple-300 shrink-0 shadow-[0_0_15px_rgba(168,85,247,0.4)]">
+            <div className="flex items-center gap-3 p-3.5 bg-[#1e1813] border border-[#6b5335] rounded-2xl shadow-md">
+              <div className="w-10 h-10 rounded-xl bg-[#2a2016] border border-[#c59b5f] flex items-center justify-center text-[#c59b5f] shrink-0 shadow-md">
                 <Eye className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="font-bold text-purple-200 text-sm font-cinzel">TIÊN TRI</h4>
+                <h4 className="font-bold text-[#efe2c9] text-sm font-cinzel">TIÊN TRI</h4>
               </div>
             </div>
 
@@ -172,7 +172,7 @@ export default function ActionModal({
               <div className={`p-5 rounded-2xl border text-center animate-fade-in shadow-2xl ${
                 seerResult.isWolf
                   ? 'bg-gradient-to-b from-[#3b080c] to-[#1c0205] border-rose-600 shadow-[0_0_30px_rgba(225,29,72,0.6)] text-rose-100'
-                  : 'bg-gradient-to-b from-[#091b36] to-[#040d1c] border-blue-500 shadow-[0_0_30px_rgba(59,130,246,0.5)] text-blue-100'
+                  : 'bg-gradient-to-b from-[#091b36] to-[#040d1c] border-blue-500 shadow-md text-blue-100'
               }`}>
                 <div className="text-xs uppercase tracking-widest font-black opacity-80 mb-1">
                   KẾT QUẢ SOI
@@ -204,12 +204,12 @@ export default function ActionModal({
                     className={`w-full flex items-center justify-between p-3 rounded-2xl border text-left transition-all ${
                       isWolf
                         ? 'bg-[#18080a] border-rose-700/80 hover:border-rose-500 shadow-[0_0_12px_rgba(225,29,72,0.35)] text-slate-200'
-                        : 'bg-[#111320] hover:bg-[#181a2e] border-slate-800 hover:border-purple-600/70 text-slate-300'
+                        : 'bg-[#161311] hover:bg-[#181a2e] border-slate-800 hover:border-[#8a6d43] text-slate-300'
                     }`}
                   >
                     <div className="flex items-center gap-3">
                       <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs border ${
-                        isWolf ? 'bg-rose-950/80 text-rose-300 border-rose-700' : 'bg-slate-900 text-slate-300 border-slate-800'
+                        isWolf ? 'bg-rose-950/80 text-rose-300 border-rose-700' : 'bg-[#1a1410] text-slate-300 border-slate-800'
                       }`}>
                         {p.id}
                       </div>
@@ -227,7 +227,7 @@ export default function ActionModal({
                         </div>
                       </div>
                     </div>
-                    <span className="text-xs text-purple-300 font-bold px-3 py-1.5 rounded-xl bg-purple-950/70 border border-purple-800/80 hover:bg-purple-700 hover:text-white transition-colors">
+                    <span className="text-xs text-[#c59b5f] font-bold px-3 py-1.5 rounded-xl bg-[#2a2016] border border-[#6b5335] hover:bg-[#332412] hover:text-white transition-colors">
                       Soi người này
                     </span>
                   </button>
@@ -268,12 +268,12 @@ export default function ActionModal({
                         ? 'bg-gradient-to-r from-rose-950 to-black border-rose-500 shadow-[0_0_25px_rgba(225,29,72,0.7)] text-white'
                         : isWolf
                         ? 'bg-[#18080a] border-rose-800/80 hover:border-rose-500 shadow-[0_0_12px_rgba(225,29,72,0.35)] text-slate-200'
-                        : 'bg-[#111320] hover:bg-slate-900 border-slate-800 text-slate-200'
+                        : 'bg-[#161311] hover:bg-[#1a1410] border-slate-800 text-slate-200'
                     }`}
                   >
                     <div className="flex items-center gap-3">
                       <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs border ${
-                        isWolf ? 'bg-rose-950 text-rose-300 border-rose-700' : 'bg-slate-900 text-slate-300 border-slate-800'
+                        isWolf ? 'bg-rose-950 text-rose-300 border-rose-700' : 'bg-[#1a1410] text-slate-300 border-slate-800'
                       }`}>
                         {p.id}
                       </div>
@@ -310,17 +310,17 @@ export default function ActionModal({
 
         return (
           <div className="space-y-4">
-            <div className="flex items-center gap-3 p-3.5 bg-gradient-to-r from-purple-950/80 via-[#250938] to-slate-950 border border-purple-800/80 rounded-2xl shadow-[0_0_20px_rgba(168,85,247,0.3)]">
-              <div className="w-10 h-10 rounded-xl bg-purple-950 border border-purple-500 flex items-center justify-center text-purple-300 shrink-0 shadow-[0_0_15px_rgba(168,85,247,0.4)]">
+            <div className="flex items-center gap-3 p-3.5 bg-[#1e1813] border border-[#6b5335] rounded-2xl shadow-md">
+              <div className="w-10 h-10 rounded-xl bg-[#2a2016] border border-[#c59b5f] flex items-center justify-center text-[#c59b5f] shrink-0 shadow-md">
                 <Sparkles className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="font-bold text-purple-200 text-sm font-cinzel">PHÙ THỦY</h4>
+                <h4 className="font-bold text-[#efe2c9] text-sm font-cinzel">PHÙ THỦY</h4>
               </div>
             </div>
 
             {/* Victim Status */}
-            <div className="p-4 rounded-2xl bg-[#0d0f1a] border border-slate-800 space-y-2">
+            <div className="p-4 rounded-2xl bg-[#161311] border border-slate-800 space-y-2">
               <div className="text-xs uppercase font-bold text-slate-400 tracking-wider">
                 Tình hình nạn nhân bị Sói cắn đêm nay:
               </div>
@@ -340,7 +340,7 @@ export default function ActionModal({
                       {witchSaved ? '✓ Đang dùng bình cứu' : 'Dùng bình cứu'}
                     </GothicButton>
                   ) : (
-                    <span className="text-xs text-slate-600 bg-slate-900 px-2 py-1 rounded border border-slate-800">
+                    <span className="text-xs text-slate-600 bg-[#1a1410] px-2 py-1 rounded border border-slate-800">
                       Hết bình cứu
                     </span>
                   )}
@@ -355,10 +355,10 @@ export default function ActionModal({
             {/* Poison Picker */}
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-purple-300">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#c59b5f]">
                   Bình Thuốc Độc (Giết 1 người):
                 </span>
-                <span className="text-[11px] text-purple-400 font-semibold">
+                <span className="text-[11px] text-[#c59b5f] font-semibold">
                   {hasPoison ? 'Còn 1 lần dùng' : 'Đã dùng hết'}
                 </span>
               </div>
@@ -369,8 +369,8 @@ export default function ActionModal({
                     onClick={() => setWitchPoisonId(null)}
                     className={`w-full p-2.5 text-xs rounded-xl border text-left font-bold transition-colors ${
                       witchPoisonId === null
-                        ? 'bg-purple-950/80 border-purple-500 text-purple-200'
-                        : 'bg-[#10121d] border-slate-800 text-slate-400'
+                        ? 'bg-[#2a2016] border-[#c59b5f] text-[#efe2c9]'
+                        : 'bg-[#161311] border-slate-800 text-slate-400'
                     }`}
                   >
                     🚫 Không dùng bình độc đêm nay
@@ -388,7 +388,7 @@ export default function ActionModal({
                             ? 'bg-rose-950 border-rose-500 text-rose-100 shadow-[0_0_15px_rgba(225,29,72,0.6)]'
                             : isWolf
                             ? 'bg-[#18080a] border-rose-800/80 text-slate-200'
-                            : 'bg-[#10121d] hover:bg-slate-900 border-slate-800 text-slate-300'
+                            : 'bg-[#161311] hover:bg-[#1a1410] border-slate-800 text-slate-300'
                         }`}
                       >
                         <span className="font-bold flex items-center gap-1.5">
@@ -401,7 +401,7 @@ export default function ActionModal({
                   })}
                 </div>
               ) : (
-                <div className="p-3 text-xs text-slate-500 text-center rounded-xl bg-[#10121d] border border-slate-800">
+                <div className="p-3 text-xs text-slate-500 text-center rounded-xl bg-[#161311] border border-slate-800">
                   Đã hết thuốc độc
                 </div>
               )}
@@ -448,8 +448,8 @@ export default function ActionModal({
         return (
           <div className="space-y-4">
             {/* Header with Dark Witch / Occult Heart theme */}
-            <div className="flex items-center gap-3 p-3.5 bg-gradient-to-r from-purple-950/80 via-[#26092d] to-slate-950 border border-purple-800/80 rounded-2xl shadow-[0_0_20px_rgba(168,85,247,0.3)]">
-              <div className="w-10 h-10 rounded-xl bg-purple-950 border border-purple-500 flex items-center justify-center text-pink-400 shrink-0 shadow-[0_0_15px_rgba(244,63,94,0.4)]">
+            <div className="flex items-center gap-3 p-3.5 bg-[#1e1813] border border-[#6b5335] rounded-2xl shadow-md">
+              <div className="w-10 h-10 rounded-xl bg-[#2a2016] border border-[#c59b5f] flex items-center justify-center text-pink-400 shrink-0 shadow-[0_0_15px_rgba(244,63,94,0.4)]">
                 <Heart className="w-5 h-5 fill-pink-500 text-pink-400 animate-pulse" />
               </div>
               <div>
@@ -469,10 +469,10 @@ export default function ActionModal({
                     onClick={() => togglePair(p.id)}
                     className={`p-3 rounded-2xl border text-left transition-all duration-200 flex items-center justify-between ${
                       isSelected
-                        ? 'bg-gradient-to-r from-purple-950 via-[#3b124d] to-pink-950/80 border-pink-500 text-white shadow-[0_0_20px_rgba(236,72,153,0.5)] ring-1 ring-pink-400'
+                        ? 'bg-[#1e1813] border-pink-500 text-white shadow-md ring-1 ring-pink-400'
                         : isWolf
                         ? 'bg-gradient-to-r from-[#22070a] to-[#120305] border-rose-600/90 hover:border-rose-400 shadow-[0_0_16px_rgba(225,29,72,0.45)] ring-1 ring-rose-500/50 text-slate-200'
-                        : 'bg-[#101322] hover:bg-[#161a30] border-slate-800 hover:border-purple-600/80 text-slate-300 shadow-[0_2px_8px_rgba(0,0,0,0.4)]'
+                        : 'bg-[#161311] hover:bg-[#161a30] border-slate-800 hover:border-[#8a6d43] text-slate-300 shadow-[0_2px_8px_rgba(0,0,0,0.4)]'
                     }`}
                   >
                     <div className="flex items-center gap-3 truncate pr-2">
@@ -481,7 +481,7 @@ export default function ActionModal({
                           ? 'bg-pink-600 text-white border-pink-400'
                           : isWolf
                           ? 'bg-rose-950 text-rose-300 border-rose-600'
-                          : 'bg-slate-900 text-slate-300 border-slate-800'
+                          : 'bg-[#1a1410] text-slate-300 border-slate-800'
                       }`}>
                         {p.id}
                       </div>
@@ -602,12 +602,12 @@ export default function ActionModal({
                     className={`w-full flex items-center justify-between p-3 rounded-2xl border text-left transition-all cursor-pointer active:scale-[0.99] ${
                       isWolf
                         ? 'bg-[#18080a] border-rose-700/90 hover:border-rose-500 shadow-[0_0_14px_rgba(225,29,72,0.4)] text-slate-200'
-                        : 'bg-[#111320] hover:bg-[#181a2e] border-slate-800 hover:border-amber-600 text-slate-300'
+                        : 'bg-[#161311] hover:bg-[#181a2e] border-slate-800 hover:border-amber-600 text-slate-300'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
                       <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-mono font-bold text-xs border ${
-                        isWolf ? 'bg-rose-950/80 text-rose-300 border-rose-700' : 'bg-slate-900 text-slate-300 border-slate-800'
+                        isWolf ? 'bg-rose-950/80 text-rose-300 border-rose-700' : 'bg-[#1a1410] text-slate-300 border-slate-800'
                       }`}>
                         #{p.id}
                       </div>
@@ -685,7 +685,7 @@ export default function ActionModal({
                 value={hunterSearchQuery}
                 onChange={(e) => setHunterSearchQuery(e.target.value)}
                 placeholder="Tìm tên hoặc số ghế Sói..."
-                className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-amber-500"
+                className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#1a1410] border border-slate-700 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-amber-500"
               />
             </div>
 
@@ -799,7 +799,7 @@ export default function ActionModal({
                   value={hunterSearchQuery}
                   onChange={(e) => setHunterSearchQuery(e.target.value)}
                   placeholder="Tìm người..."
-                  className="w-full text-xs py-1 pl-8 pr-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-rose-500"
+                  className="w-full text-xs py-1 pl-8 pr-2 rounded-xl bg-[#1a1410] border border-slate-700 text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-rose-500"
                 />
               </div>
             </div>
@@ -816,11 +816,11 @@ export default function ActionModal({
                       onSaveAction('avenger_retaliate', p.id);
                       onClose();
                     }}
-                    className="w-full flex items-center justify-between p-3 rounded-2xl border text-left transition-all duration-200 bg-[#111320] hover:bg-[#1f0b12] border-slate-800 hover:border-rose-600/70 text-slate-300 cursor-pointer"
+                    className="w-full flex items-center justify-between p-3 rounded-2xl border text-left transition-all duration-200 bg-[#161311] hover:bg-[#1f0b12] border-slate-800 hover:border-rose-600/70 text-slate-300 cursor-pointer"
                   >
                     <div className="flex items-center gap-3">
                       <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs border ${
-                        isWolf ? 'bg-rose-950/80 text-rose-300 border-rose-700' : 'bg-slate-900 text-slate-300 border-slate-800'
+                        isWolf ? 'bg-rose-950/80 text-rose-300 border-rose-700' : 'bg-[#1a1410] text-slate-300 border-slate-800'
                       }`}>
                         {p.id}
                       </div>
@@ -908,7 +908,7 @@ export default function ActionModal({
               </div>
 
               {/* VARIANT TOGGLE */}
-              <div className="flex items-center rounded-xl bg-slate-900/90 p-0.5 border border-slate-700 shrink-0">
+              <div className="flex items-center rounded-xl bg-[#1a1410] p-0.5 border border-slate-700 shrink-0">
                 <button
                   type="button"
                   onClick={() => setDecreeVariant('nomination')}
@@ -943,7 +943,7 @@ export default function ActionModal({
                   <button
                     type="button"
                     onClick={handleSetNoneBanned}
-                    className="hit-44 text-[10px] px-2 py-0.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:text-white cursor-pointer"
+                    className="hit-44 text-[10px] px-2 py-0.5 rounded-lg bg-[#1a1410] border border-slate-700 text-slate-300 hover:text-white cursor-pointer"
                   >
                     Cho phép hết
                   </button>
@@ -979,12 +979,12 @@ export default function ActionModal({
                       className={`w-full flex items-center justify-between p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                         isNominated
                           ? 'bg-gradient-to-r from-rose-950 via-[#3a080c] to-rose-950 border-rose-500 text-white shadow-[0_0_15px_rgba(225,29,72,0.6)] ring-1 ring-rose-400'
-                          : 'bg-[#121422] border-slate-800 hover:border-amber-600/60 text-slate-300'
+                          : 'bg-[#161311] border-slate-800 hover:border-amber-600/60 text-slate-300'
                       }`}
                     >
                       <div className="flex items-center gap-2.5">
                         <div className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold font-cinzel border ${
-                          isNominated ? 'bg-rose-900 border-rose-500 text-white' : 'bg-slate-900 border-slate-700 text-slate-300'
+                          isNominated ? 'bg-rose-900 border-rose-500 text-white' : 'bg-[#1a1410] border-slate-700 text-slate-300'
                         }`}>
                           #{p.id}
                         </div>
@@ -1004,7 +1004,7 @@ export default function ActionModal({
                       <span className={`text-[11px] font-bold px-2.5 py-1 rounded-lg border ${
                         isNominated
                           ? 'bg-rose-950 text-rose-300 border-rose-600'
-                          : 'bg-slate-900 text-slate-400 border-slate-800'
+                          : 'bg-[#1a1410] text-slate-400 border-slate-800'
                       }`}>
                         {isNominated ? '⚖️ Lên Giàn Nghi Vấn' : 'Chỉ Định'}
                       </span>
@@ -1020,12 +1020,12 @@ export default function ActionModal({
                     className={`w-full flex items-center justify-between p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                       isBanned
                         ? 'bg-rose-950/60 border-rose-600 text-rose-100 shadow-[0_0_12px_rgba(225,29,72,0.3)]'
-                        : 'bg-[#121422] border-slate-800 hover:border-amber-600/60 text-slate-300'
+                        : 'bg-[#161311] border-slate-800 hover:border-amber-600/60 text-slate-300'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
                       <div className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold font-cinzel border ${
-                        isBanned ? 'bg-rose-900 border-rose-500 text-white' : 'bg-slate-900 border-slate-700 text-slate-300'
+                        isBanned ? 'bg-rose-900 border-rose-500 text-white' : 'bg-[#1a1410] border-slate-700 text-slate-300'
                       }`}>
                         #{p.id}
                       </div>
@@ -1045,7 +1045,7 @@ export default function ActionModal({
                     <span className={`text-[11px] font-bold px-2.5 py-1 rounded-lg border ${
                       isBanned
                         ? 'bg-rose-950 text-rose-300 border-rose-600'
-                        : 'bg-slate-900 text-amber-300 border-amber-800/60'
+                        : 'bg-[#1a1410] text-amber-300 border-amber-800/60'
                     }`}>
                       {isBanned ? '🚫 Cấm Biểu Quyết' : '⚖️ Được Biểu Quyết'}
                     </span>
@@ -1106,10 +1106,10 @@ export default function ActionModal({
         if (!targetPlayer && role) {
           return (
             <div className="space-y-4">
-              <div className="flex items-center gap-3 p-3.5 bg-gradient-to-r from-purple-950/80 to-slate-950 border border-purple-800/80 rounded-2xl shadow-[0_0_20px_rgba(168,85,247,0.3)]">
-                <User className="w-5 h-5 text-purple-300" />
+              <div className="flex items-center gap-3 p-3.5 bg-[#1e1813] border border-[#6b5335] rounded-2xl shadow-md">
+                <User className="w-5 h-5 text-[#c59b5f]" />
                 <div>
-                  <h4 className="font-bold text-purple-200 text-sm font-cinzel">GÁN VAI TRÒ CHO NGƯỜI CHƠI</h4>
+                  <h4 className="font-bold text-[#efe2c9] text-sm font-cinzel">GÁN VAI TRÒ CHO NGƯỜI CHƠI</h4>
                   
                 </div>
               </div>
@@ -1134,16 +1134,16 @@ export default function ActionModal({
                       }}
                       className={`w-full flex items-center justify-between p-3 rounded-2xl border text-left transition-all ${
                         isAssigned
-                          ? 'bg-purple-950 border-purple-500 text-white shadow-[0_0_15px_rgba(168,85,247,0.4)] cursor-pointer'
+                          ? 'bg-[#2a2016] border-[#c59b5f] text-white shadow-md cursor-pointer'
                           : hasOtherRole
-                          ? 'bg-[#0a0c16] border-slate-900/90 text-slate-500 opacity-40 cursor-not-allowed select-none'
+                          ? 'bg-[#161311] border-slate-900/90 text-slate-500 opacity-40 cursor-not-allowed select-none'
                           : isWolf
                           ? 'bg-[#18080a] border-rose-800/80 hover:border-rose-500 shadow-[0_0_12px_rgba(225,29,72,0.35)] text-slate-200 cursor-pointer'
-                          : 'bg-[#111320] hover:bg-slate-900 border-slate-800 text-slate-200 cursor-pointer'
+                          : 'bg-[#161311] hover:bg-[#1a1410] border-slate-800 text-slate-200 cursor-pointer'
                       }`}
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 flex items-center justify-center font-bold text-xs">
+                        <div className="w-8 h-8 rounded-lg bg-[#1a1410] border border-slate-800 text-slate-300 flex items-center justify-center font-bold text-xs">
                           {p.id}
                         </div>
                         <div>
@@ -1153,7 +1153,7 @@ export default function ActionModal({
                           </div>
                         </div>
                       </div>
-                      <span className="text-xs font-bold px-3 py-1 rounded-lg border text-purple-300 bg-purple-950/60 border-purple-800/60">
+                      <span className="text-xs font-bold px-3 py-1 rounded-lg border text-[#c59b5f] bg-[#2a2016] border-[#6b5335]">
                         Chọn người này
                       </span>
                     </button>
@@ -1246,10 +1246,10 @@ export default function ActionModal({
         return (
           <div className="space-y-4">
             {/* Header: Thông tin người chơi được gán */}
-            <div className="p-3.5 bg-gradient-to-r from-purple-950/90 via-[#1d0d2a] to-slate-950 border border-purple-700/80 rounded-2xl shadow-[0_0_20px_rgba(168,85,247,0.25)] space-y-2">
+            <div className="p-3.5 bg-[#1e1813] border border-[#8a6d43]/80 rounded-2xl shadow-md space-y-2">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-purple-900/80 border border-purple-500 text-purple-200 flex items-center justify-center font-bold text-sm shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-[#332412] border border-[#c59b5f] text-[#efe2c9] flex items-center justify-center font-bold text-sm shrink-0">
                     #{targetPlayer?.id}
                   </div>
                   <div>
@@ -1266,7 +1266,7 @@ export default function ActionModal({
                         </span>
                       )}
                       {targetPlayer?.isHypnotized && (
-                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-950/90 border border-indigo-600 text-indigo-300 font-sans font-bold">
+                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#2a2016] border border-[#c59b5f] text-[#c59b5f] font-sans font-bold">
                           🎵 Thôi miên
                         </span>
                       )}
@@ -1331,7 +1331,7 @@ export default function ActionModal({
                       className={`px-2.5 py-1 rounded-lg border text-xs font-bold transition-all flex items-center gap-1 cursor-pointer shrink-0 active:scale-95 ${
                         targetPlayer.isSheriff
                           ? 'bg-amber-950 border-amber-500 text-amber-200 shadow-[0_0_10px_rgba(245,158,11,0.4)]'
-                          : 'bg-slate-900/90 hover:bg-slate-800 border-slate-700 text-slate-300'
+                          : 'bg-[#1a1410] hover:bg-[#2a2016] border-slate-700 text-slate-300'
                       }`}
                     >
                       <Star className={`w-3.5 h-3.5 ${targetPlayer.isSheriff ? 'text-amber-400 fill-amber-400' : 'text-slate-400'}`} />
@@ -1345,7 +1345,7 @@ export default function ActionModal({
                       type="button"
                       onClick={() => onToggleHypnotized(targetPlayer.id)}
                       title="Hủy trạng thái bị thôi miên"
-                      className="px-2.5 py-1 rounded-lg bg-indigo-950/80 hover:bg-indigo-900 border border-indigo-600 text-indigo-200 text-xs font-bold transition-all flex items-center gap-1 cursor-pointer shrink-0 active:scale-95"
+                      className="px-2.5 py-1 rounded-lg bg-[#2a2016] hover:bg-[#332412] border border-[#c59b5f] text-[#efe2c9] text-xs font-bold transition-all flex items-center gap-1 cursor-pointer shrink-0 active:scale-95"
                     >
                       <span>🎵 Bỏ thôi miên</span>
                     </button>
@@ -1356,9 +1356,9 @@ export default function ActionModal({
                       type="button"
                       onClick={() => setJourneyPlayer(targetPlayer)}
                       title="Xem nhật ký biến đổi vai trò của người chơi này"
-                      className="px-2.5 py-1 rounded-lg bg-purple-950/90 hover:bg-purple-900 border border-purple-600 text-purple-200 text-xs font-bold transition-all flex items-center gap-1 cursor-pointer shrink-0 active:scale-95 shadow-[0_0_10px_rgba(168,85,247,0.4)]"
+                      className="px-2.5 py-1 rounded-lg bg-[#2a2016] hover:bg-[#332412] border border-[#c59b5f] text-[#efe2c9] text-xs font-bold transition-all flex items-center gap-1 cursor-pointer shrink-0 active:scale-95 shadow-md"
                     >
-                      <History className="w-3.5 h-3.5 text-purple-300" />
+                      <History className="w-3.5 h-3.5 text-[#c59b5f]" />
                       <span>Nhật ký ({targetPlayer.roleHistory.length})</span>
                     </button>
                   )}
@@ -1372,7 +1372,7 @@ export default function ActionModal({
                         if (el) el.scrollIntoView({ behavior: 'smooth' });
                       }}
                       title="Lật bài quyết đấu"
-                      className="px-2.5 py-1 rounded-lg bg-blue-950/80 hover:bg-blue-900 border border-blue-600 text-blue-200 text-xs font-bold transition-all flex items-center gap-1 cursor-pointer shrink-0 active:scale-95 shadow-[0_0_10px_rgba(59,130,246,0.4)]"
+                      className="px-2.5 py-1 rounded-lg bg-blue-950/80 hover:bg-blue-900 border border-blue-600 text-blue-200 text-xs font-bold transition-all flex items-center gap-1 cursor-pointer shrink-0 active:scale-95 shadow-md"
                     >
                       <Swords className="w-3.5 h-3.5" />
                       <span>Quyết Đấu ⚔️</span>
@@ -1399,7 +1399,7 @@ export default function ActionModal({
               </div>
 
               {/* Status Hint */}
-              <div className="pt-1.5 border-t border-purple-900/50 flex flex-wrap items-center justify-between gap-1 text-[11px] text-slate-300">
+              <div className="pt-1.5 border-t border-[#6b5335] flex flex-wrap items-center justify-between gap-1 text-[11px] text-slate-300">
                 <span>Kho bài: <strong>{totalCardsInDeck} lá</strong></span>
                 {remainingFunctionalCount > 0 ? (
                   <span className="text-amber-300 font-medium">
@@ -1479,7 +1479,7 @@ export default function ActionModal({
                         value={cupidSearch}
                         onChange={(e) => setCupidSearch(e.target.value)}
                         placeholder="Tìm tên..."
-                        className="w-24 sm:w-28 text-xs py-0.5 pl-6 pr-2 rounded-lg bg-slate-900/90 border border-slate-700 text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-pink-500"
+                        className="w-24 sm:w-28 text-xs py-0.5 pl-6 pr-2 rounded-lg bg-[#1a1410] border border-slate-700 text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-pink-500"
                       />
                     </div>
 
@@ -1531,7 +1531,7 @@ export default function ActionModal({
                               ? 'bg-pink-950/90 border-pink-400 text-pink-100 shadow-[0_0_15px_rgba(244,114,182,0.4)] ring-1 ring-pink-400'
                               : isWolf
                               ? 'bg-[#1a080c] border-rose-900/70 hover:border-rose-500 text-slate-200'
-                              : 'bg-[#0f111d] hover:bg-[#181a2e] border-slate-800 hover:border-pink-600/70 text-slate-300'
+                              : 'bg-[#161311] hover:bg-[#181a2e] border-slate-800 hover:border-pink-600/70 text-slate-300'
                           }`}
                         >
                           <div className="flex items-center gap-2 truncate">
@@ -1540,7 +1540,7 @@ export default function ActionModal({
                                 ? 'bg-pink-900 text-pink-200 border-pink-500'
                                 : isWolf
                                 ? 'bg-rose-950 text-rose-300 border-rose-700'
-                                : 'bg-slate-900 text-slate-300 border-slate-800'
+                                : 'bg-[#1a1410] text-slate-300 border-slate-800'
                             }`}>
                               {p.id}
                             </div>
@@ -1568,18 +1568,18 @@ export default function ActionModal({
 
             {/* BẢN THỂ LIÊN KẾT CHO ẢNH TỬ (DOPPELGANGER) */}
             {isShadow && targetPlayer?.isAlive && (
-              <div className="p-3.5 rounded-2xl bg-[#141026] border border-purple-800/80 shadow-[0_0_20px_rgba(147,51,234,0.25)] space-y-3">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-purple-900/60">
+              <div className="p-3.5 rounded-2xl bg-[#161311] border border-[#6b5335] shadow-md space-y-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-[#6b5335]">
                   <div className="flex items-center gap-2">
-                    <Ghost className="w-5 h-5 text-purple-400 shrink-0" />
+                    <Ghost className="w-5 h-5 text-[#c59b5f] shrink-0" />
                     <div>
-                      <h5 className="font-bold text-sm text-purple-200 font-cinzel">
+                      <h5 className="font-bold text-sm text-[#efe2c9] font-cinzel">
                         BẢN THỂ LIÊN KẾT (ẢNH TỬ)
                       </h5>
                       <div className="text-[11px] text-slate-400">
                         {currentShadowHost ? (
                           <span>
-                            Đang liên kết: <strong className="text-purple-300">#{currentShadowHost.id} {currentShadowHost.name}</strong> ({getPlayerRole(currentShadowHost)?.name || 'Chưa lộ vai'})
+                            Đang liên kết: <strong className="text-[#c59b5f]">#{currentShadowHost.id} {currentShadowHost.name}</strong> ({getPlayerRole(currentShadowHost)?.name || 'Chưa lộ vai'})
                           </span>
                         ) : (
                           <span className="text-amber-400 font-semibold">
@@ -1598,7 +1598,7 @@ export default function ActionModal({
                         value={shadowHostSearch}
                         onChange={(e) => setShadowHostSearch(e.target.value)}
                         placeholder="Tìm tên..."
-                        className="w-24 sm:w-28 text-xs py-0.5 pl-6 pr-2 rounded-lg bg-slate-900/90 border border-slate-700 text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-purple-500"
+                        className="w-24 sm:w-28 text-xs py-0.5 pl-6 pr-2 rounded-lg bg-[#1a1410] border border-slate-700 text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-[#c59b5f]"
                       />
                     </div>
 
@@ -1639,19 +1639,19 @@ export default function ActionModal({
                           }}
                           className={`p-2 rounded-xl border text-left transition-all duration-150 flex items-center justify-between cursor-pointer ${
                             isSelected
-                              ? 'bg-purple-950/90 border-purple-400 text-purple-100 shadow-[0_0_15px_rgba(168,85,247,0.4)] ring-1 ring-purple-400'
+                              ? 'bg-[#2a2016] border-[#c59b5f] text-[#efe2c9] shadow-md ring-1 ring-[#c59b5f]'
                               : isWolf
                               ? 'bg-[#1a080c] border-rose-900/70 hover:border-rose-500 text-slate-200'
-                              : 'bg-[#0f111d] hover:bg-[#181a2e] border-slate-800 hover:border-purple-600/70 text-slate-300'
+                              : 'bg-[#161311] hover:bg-[#181a2e] border-slate-800 hover:border-[#8a6d43] text-slate-300'
                           }`}
                         >
                           <div className="flex items-center gap-2 truncate">
                             <div className={`w-6 h-6 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 border ${
                               isSelected
-                                ? 'bg-purple-900 text-purple-200 border-purple-500'
+                                ? 'bg-[#332412] text-[#efe2c9] border-[#c59b5f]'
                                 : isWolf
                                 ? 'bg-rose-950 text-rose-300 border-rose-700'
-                                : 'bg-slate-900 text-slate-300 border-slate-800'
+                                : 'bg-[#1a1410] text-slate-300 border-slate-800'
                             }`}>
                               {p.id}
                             </div>
@@ -1666,7 +1666,7 @@ export default function ActionModal({
                           </div>
 
                           {isSelected && (
-                            <span className="text-[10px] font-bold text-purple-300 shrink-0">
+                            <span className="text-[10px] font-bold text-[#c59b5f] shrink-0">
                               👻 Bản thể
                             </span>
                           )}
@@ -1709,7 +1709,7 @@ export default function ActionModal({
                         value={wildChildSearch}
                         onChange={(e) => setWildChildSearch(e.target.value)}
                         placeholder="Tìm tên..."
-                        className="w-24 sm:w-28 text-xs py-0.5 pl-6 pr-2 rounded-lg bg-slate-900/90 border border-slate-700 text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-amber-500"
+                        className="w-24 sm:w-28 text-xs py-0.5 pl-6 pr-2 rounded-lg bg-[#1a1410] border border-slate-700 text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-amber-500"
                       />
                     </div>
 
@@ -1753,7 +1753,7 @@ export default function ActionModal({
                               ? 'bg-amber-950/90 border-amber-400 text-amber-100 shadow-[0_0_15px_rgba(245,158,11,0.4)] ring-1 ring-amber-400'
                               : isWolf
                               ? 'bg-[#1a080c] border-rose-900/70 hover:border-rose-500 text-slate-200'
-                              : 'bg-[#0f111d] hover:bg-[#181a2e] border-slate-800 hover:border-amber-600/70 text-slate-300'
+                              : 'bg-[#161311] hover:bg-[#181a2e] border-slate-800 hover:border-amber-600/70 text-slate-300'
                           }`}
                         >
                           <div className="flex items-center gap-2 truncate">
@@ -1762,7 +1762,7 @@ export default function ActionModal({
                                 ? 'bg-amber-900 text-amber-200 border-amber-500'
                                 : isWolf
                                 ? 'bg-rose-950 text-rose-300 border-rose-700'
-                                : 'bg-slate-900 text-slate-300 border-slate-800'
+                                : 'bg-[#1a1410] text-slate-300 border-slate-800'
                             }`}>
                               {p.id}
                             </div>
@@ -1824,8 +1824,8 @@ export default function ActionModal({
                           : isWolf
                           ? 'bg-[#18080a] hover:bg-[#250c10] border-rose-900/80 hover:border-rose-500 text-slate-200'
                           : isFunctional
-                          ? 'bg-[#111320] hover:bg-[#1a1e35] border-purple-900/80 hover:border-purple-500 text-slate-200'
-                          : 'bg-[#0f111a] hover:bg-[#151928] border-slate-800 hover:border-slate-600 text-slate-300'
+                          ? 'bg-[#161311] hover:bg-[#1a1e35] border-[#6b5335] hover:border-[#c59b5f] text-slate-200'
+                          : 'bg-[#161311] hover:bg-[#151928] border-slate-800 hover:border-slate-600 text-slate-300'
                       }`}
                     >
                       <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 mr-2 flex-1">
@@ -1834,8 +1834,8 @@ export default function ActionModal({
                           isWolf
                             ? 'bg-rose-950 border-rose-700/80'
                             : isFunctional
-                            ? 'bg-purple-950 border-purple-700/80'
-                            : 'bg-slate-900 border-slate-700/80'
+                            ? 'bg-[#2a2016] border-[#8a6d43]/80'
+                            : 'bg-[#1a1410] border-slate-700/80'
                         }`}>
                           {r.image ? (
                             <img
@@ -1851,10 +1851,10 @@ export default function ActionModal({
                               }}
                             />
                           ) : (
-                            isWolf ? <WolfIcon className="w-5 h-5 text-rose-400" /> : isFunctional ? <Sparkles className="w-5 h-5 text-purple-400" /> : <span className="text-xl">👨‍🌾</span>
+                            isWolf ? <WolfIcon className="w-5 h-5 text-rose-400" /> : isFunctional ? <Sparkles className="w-5 h-5 text-[#c59b5f]" /> : <span className="text-xl">👨‍🌾</span>
                           )}
                           <div className={`absolute bottom-0 inset-x-0 text-[9px] font-black font-mono text-center py-0.5 uppercase ${
-                            isWolf ? 'bg-rose-950/90 text-rose-300' : 'bg-purple-950/90 text-purple-300'
+                            isWolf ? 'bg-rose-950/90 text-rose-300' : 'bg-[#2a2016] text-[#c59b5f]'
                           }`}>
                             {r.teamCode}
                           </div>
@@ -1869,7 +1869,7 @@ export default function ActionModal({
                             <span className={`text-[9px] sm:text-[10px] px-1.5 py-0.2 rounded font-bold uppercase shrink-0 border ${
                               isWolf
                                 ? 'bg-rose-950/80 text-rose-300 border-rose-800'
-                                : 'bg-purple-950/80 text-purple-300 border-purple-800'
+                                : 'bg-[#2a2016] text-[#c59b5f] border-[#8a6d43]'
                             }`}>
                               [{r.teamCode}] {isWolf ? 'Phe Sói' : r.teamCode === '3' ? 'Phe 3' : 'Dân Làng'}
                             </span>
@@ -1887,8 +1887,8 @@ export default function ActionModal({
                           isCurrent
                             ? 'bg-amber-950 border-amber-700 text-amber-300 font-bold'
                             : remainingCount > 0
-                            ? 'bg-slate-900 border-slate-800 text-slate-300'
-                            : 'bg-slate-950 border-slate-900 text-slate-600'
+                            ? 'bg-[#1a1410] border-slate-800 text-slate-300'
+                            : 'bg-[#161311] border-slate-900 text-slate-600'
                         }`}>
                           {isCurrent ? 'Đang giữ' : `Còn ${remainingCount} lá`}
                         </span>
@@ -1896,7 +1896,7 @@ export default function ActionModal({
                         <span className={`text-xs font-bold px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl border transition-all shrink-0 ${
                           isCurrent
                             ? 'bg-amber-500 text-black border-amber-400 font-black'
-                            : 'bg-purple-950/80 hover:bg-purple-600 text-purple-200 hover:text-white border-purple-800'
+                            : 'bg-[#2a2016] hover:bg-[#332412] text-[#efe2c9] hover:text-white border-[#8a6d43]'
                         }`}>
                           {isCurrent ? '✓ Đang chọn' : 'Gán vai ➔'}
                         </span>
@@ -1917,11 +1917,11 @@ export default function ActionModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 md:p-4 bg-black/65 backdrop-blur-sm animate-fade-in">
-      <div className="bg-[#0b0c14]/90 border border-purple-900/60 rounded-3xl w-full max-w-lg overflow-hidden shadow-[0_0_60px_rgba(46,16,101,0.5)] backdrop-blur-md flex flex-col max-h-[92vh]">
+      <div className="bg-[#161311] border border-[#6b5335] rounded-3xl w-full max-w-lg overflow-hidden shadow-[0_0_60px_rgba(46,16,101,0.5)] backdrop-blur-md flex flex-col max-h-[92vh]">
         {/* Header */}
-        <div className="flex items-center justify-between p-4 border-b border-purple-900/40 bg-[#0d0e1a]">
+        <div className="flex items-center justify-between p-4 border-b border-[#6b5335] bg-[#161311]">
           <div className="flex items-center gap-2">
-            <div className="w-2.5 h-2.5 rounded-full bg-purple-500 shadow-[0_0_8px_rgba(168,85,247,0.8)] animate-pulse"></div>
+            <div className="w-2.5 h-2.5 rounded-full bg-[#332412] shadow-md animate-pulse"></div>
             <h3 className="font-cinzel font-black text-sm md:text-base text-slate-100 uppercase tracking-wider">
               QUẢN TRÒ THAO TÁC BÍ MẬT
             </h3>

@@ -56,23 +56,23 @@ export default function GameSettingsModal({
       }}
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/75 backdrop-blur-sm animate-fade-in"
     >
-      <div className="relative bg-gradient-to-b from-[#180407]/95 via-[#0d0204]/90 to-[#070102]/95 backdrop-blur-md border-2 border-purple-600/90 rounded-3xl w-full max-w-xl max-h-[88dvh] flex flex-col shadow-[0_0_60px_rgba(168,85,247,0.4)] ring-1 ring-purple-500/50 overflow-hidden my-auto">
+      <div className="relative bg-gradient-to-b from-[#180407]/95 via-[#0d0204]/90 to-[#070102]/95 backdrop-blur-md border-2 border-[#8a6d43] rounded-3xl w-full max-w-xl max-h-[88dvh] flex flex-col shadow-md ring-1 ring-[#c59b5f] overflow-hidden my-auto">
         {/* Werewolf Claw Marks */}
         <div className="absolute -top-6 -right-6 rotate-12 opacity-80 pointer-events-none">
           <ClawMarks size={120} color="#a855f7" />
         </div>
 
         {/* Modal Header */}
-        <div className="p-4 sm:p-5 border-b border-purple-950/80 flex items-center justify-between bg-gradient-to-r from-purple-950/40 via-transparent to-transparent shrink-0">
+        <div className="p-4 sm:p-5 border-b border-[#4a392a] flex items-center justify-between bg-[#1e1813] shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-purple-900/60 border border-purple-500 flex items-center justify-center text-purple-200 shadow-md">
-              <Settings className="w-5 h-5 text-purple-300" />
+            <div className="w-10 h-10 rounded-2xl bg-[#332412] border border-[#c59b5f] flex items-center justify-center text-[#efe2c9] shadow-md">
+              <Settings className="w-5 h-5 text-[#c59b5f]" />
             </div>
             <div>
               <h3 className="font-cinzel font-black text-base sm:text-xl text-slate-100">
                 CÀI ĐẶT LUẬT CHƠI & HỆ THỐNG
               </h3>
-              <p className="text-xs text-purple-300/80">
+              <p className="text-xs text-[#c59b5f]">
                 Tùy chỉnh quy tắc ván đấu và lưu giữ trạng thái
               </p>
             </div>
@@ -88,7 +88,7 @@ export default function GameSettingsModal({
         {/* Modal Content - Scrollable */}
         <div className="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1 overscroll-contain pr-2 sm:pr-4">
           {/* RULE TOGGLE: WEREWOLVES CAN BITE TEAMMATES */}
-          <div className="p-4 rounded-2xl bg-[#141624] border border-purple-900/70 shadow-lg space-y-3">
+          <div className="p-4 rounded-2xl bg-[#161311] border border-[#6b5335] shadow-lg space-y-3">
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-start gap-3">
                 <div className="w-9 h-9 rounded-xl bg-rose-950 border border-rose-500 flex items-center justify-center text-rose-300 shrink-0 mt-0.5">
@@ -102,7 +102,7 @@ export default function GameSettingsModal({
                         Đang Bật
                       </span>
                     ) : (
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-900 border border-slate-700 text-slate-400">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#1a1410] border border-slate-700 text-slate-400">
                         Đang Tắt
                       </span>
                     )}
@@ -138,7 +138,7 @@ export default function GameSettingsModal({
 
           {/* RULE TOGGLE: WOLVES WIN BY ELIMINATING ALL VILLAGERS */}
           {onToggleWolvesWinMode && (
-            <div className="p-4 rounded-2xl bg-[#141624] border border-purple-900/70 shadow-lg flex items-start justify-between gap-3">
+            <div className="p-4 rounded-2xl bg-[#161311] border border-[#6b5335] shadow-lg flex items-start justify-between gap-3">
               <div className="flex items-start gap-3">
                 <div className="w-9 h-9 rounded-xl bg-rose-950 border border-rose-500/80 flex items-center justify-center text-rose-300 shrink-0 mt-0.5">
                   <Skull className="w-4 h-4 text-rose-400" />
@@ -149,7 +149,7 @@ export default function GameSettingsModal({
                     <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
                       wolvesWinByEliminatingAllVillagers
                         ? 'bg-emerald-950 border-emerald-500 text-emerald-300'
-                        : 'bg-slate-900 border-slate-700 text-slate-400'
+                        : 'bg-[#1a1410] border-slate-700 text-slate-400'
                     }`}>
                       {wolvesWinByEliminatingAllVillagers ? 'Loại hết Dân' : 'Sói >= Dân'}
                     </span>
@@ -177,7 +177,7 @@ export default function GameSettingsModal({
 
           {/* RULE TOGGLE: HUNTER SHOOTS ON LOVER HEARTBREAK */}
           {onToggleHunterShootOnLoverDeath && (
-            <div className="p-4 rounded-2xl bg-[#141624] border border-purple-900/70 shadow-lg flex items-start justify-between gap-3">
+            <div className="p-4 rounded-2xl bg-[#161311] border border-[#6b5335] shadow-lg flex items-start justify-between gap-3">
               <div className="flex items-start gap-3">
                 <div className="w-9 h-9 rounded-xl bg-amber-950 border border-amber-500/80 flex items-center justify-center text-amber-300 shrink-0 mt-0.5">
                   <Shield className="w-4 h-4 text-amber-400" />
@@ -188,7 +188,7 @@ export default function GameSettingsModal({
                     <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
                       hunterShootOnLoverDeath
                         ? 'bg-emerald-950 border-emerald-500 text-emerald-300'
-                        : 'bg-slate-900 border-slate-700 text-slate-400'
+                        : 'bg-[#1a1410] border-slate-700 text-slate-400'
                     }`}>
                       {hunterShootOnLoverDeath ? 'Được Bắn' : 'Không Bắn'}
                     </span>
@@ -215,7 +215,7 @@ export default function GameSettingsModal({
           )}
 
           {/* TOGGLE TEST MODE (KHÔNG LƯU LỊCH SỬ ĐẤU) */}
-          <div className="p-4 rounded-2xl bg-[#141624] border border-amber-900/60 shadow-lg space-y-3">
+          <div className="p-4 rounded-2xl bg-[#161311] border border-amber-900/60 shadow-lg space-y-3">
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-start gap-3">
                 <div className="w-9 h-9 rounded-xl bg-amber-950 border border-amber-500/80 flex items-center justify-center text-amber-300 shrink-0 mt-0.5">
@@ -229,7 +229,7 @@ export default function GameSettingsModal({
                         Đang Bật
                       </span>
                     ) : (
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-900 border border-slate-700 text-slate-400">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#1a1410] border border-slate-700 text-slate-400">
                         Đang Tắt
                       </span>
                     )}
@@ -266,11 +266,11 @@ export default function GameSettingsModal({
           </div>
 
           {/* SYSTEM AUTO SAVE STATE STATUS CARD */}
-          <div className="p-4 rounded-2xl bg-[#141624] border border-purple-900/70 shadow-lg space-y-2">
+          <div className="p-4 rounded-2xl bg-[#161311] border border-[#6b5335] shadow-lg space-y-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-purple-950 border border-purple-500 flex items-center justify-center text-purple-300 shrink-0">
-                  <Database className="w-4 h-4 text-purple-300" />
+                <div className="w-9 h-9 rounded-xl bg-[#2a2016] border border-[#c59b5f] flex items-center justify-center text-[#c59b5f] shrink-0">
+                  <Database className="w-4 h-4 text-[#c59b5f]" />
                 </div>
                 <div>
                   <h4 className="font-bold text-sm text-slate-100">
@@ -312,7 +312,7 @@ export default function GameSettingsModal({
                     setIsRefreshingCache(false);
                   }
                 }}
-                className="text-xs font-bold px-2.5 py-1 rounded-xl border border-purple-700/80 bg-purple-950/70 hover:bg-purple-900 text-purple-200 flex items-center gap-1.5 cursor-pointer disabled:opacity-50 shrink-0"
+                className="text-xs font-bold px-2.5 py-1 rounded-xl border border-[#8a6d43]/80 bg-[#2a2016] hover:bg-[#332412] text-[#efe2c9] flex items-center gap-1.5 cursor-pointer disabled:opacity-50 shrink-0"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${isRefreshingCache ? 'animate-spin' : ''}`} />
                 <span>{isRefreshingCache ? 'Đang tải...' : 'Làm mới cache'}</span>
@@ -321,11 +321,11 @@ export default function GameSettingsModal({
           </div>
 
           {/* IPHONE PWA APP INSTALLATION CARD */}
-          <div className="p-4 rounded-2xl bg-[#141624] border border-purple-900/70 shadow-lg space-y-3">
+          <div className="p-4 rounded-2xl bg-[#161311] border border-[#6b5335] shadow-lg space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-purple-950 border border-purple-500 flex items-center justify-center text-purple-300 shrink-0">
-                  <Smartphone className="w-4 h-4 text-purple-300" />
+                <div className="w-9 h-9 rounded-xl bg-[#2a2016] border border-[#c59b5f] flex items-center justify-center text-[#c59b5f] shrink-0">
+                  <Smartphone className="w-4 h-4 text-[#c59b5f]" />
                 </div>
                 <div>
                   <h4 className="font-bold text-sm text-slate-100 flex items-center gap-2">
@@ -355,9 +355,9 @@ export default function GameSettingsModal({
             </div>
 
             {showIosGuide && (
-              <div className="pt-2 border-t border-purple-950/60 space-y-2 text-xs text-slate-300 animate-fade-in">
-                <div className="p-3 rounded-xl bg-purple-950/30 border border-purple-900/50 space-y-2">
-                  <div className="font-bold text-purple-200 flex items-center gap-1.5">
+              <div className="pt-2 border-t border-[#4a392a] space-y-2 text-xs text-slate-300 animate-fade-in">
+                <div className="p-3 rounded-xl bg-[#2a2016] border border-[#6b5335] space-y-2">
+                  <div className="font-bold text-[#efe2c9] flex items-center gap-1.5">
                     <span>Cách thêm vào màn hình chính iPhone (3 bước):</span>
                   </div>
                   <ol className="list-decimal list-inside space-y-1.5 text-slate-300 pl-1">
@@ -371,7 +371,7 @@ export default function GameSettingsModal({
                     </li>
                     <li className="flex items-center gap-1.5 flex-wrap">
                       <span>Cuộn xuống và chọn</span>
-                      <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-purple-300 text-[11px] font-bold"><PlusSquare className="w-3 h-3 inline mr-1 text-purple-400" /> Thêm vào MH chính</span>
+                      <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-[#c59b5f] text-[11px] font-bold"><PlusSquare className="w-3 h-3 inline mr-1 text-[#c59b5f]" /> Thêm vào MH chính</span>
                       <span>(Add to Home Screen).</span>
                     </li>
                   </ol>
@@ -385,7 +385,7 @@ export default function GameSettingsModal({
         </div>
 
         {/* Modal Footer - Fixed & Visible on Mobile */}
-        <div className="p-3 sm:p-4 border-t border-purple-950 bg-[#0d0e19] flex items-center justify-end shrink-0">
+        <div className="p-3 sm:p-4 border-t border-[#4a392a] bg-[#161311] flex items-center justify-end shrink-0">
           <GothicButton variant="witch" size="sm" onClick={onClose} className="w-full sm:w-auto h-9">
             Đóng Cài Đặt
           </GothicButton>

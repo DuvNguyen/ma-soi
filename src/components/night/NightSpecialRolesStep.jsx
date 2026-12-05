@@ -31,7 +31,7 @@ export default function NightSpecialRolesStep({
     return (
       <div className="space-y-4">
         {/* SUMMARY CARD */}
-        <div className="p-3.5 rounded-2xl bg-[#14121e] border border-amber-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="p-3.5 rounded-2xl bg-[#161311] border border-amber-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-amber-950/60 border border-amber-600/40 text-amber-300 shrink-0">
               <Flame className="w-5 h-5" />
@@ -52,7 +52,7 @@ export default function NightSpecialRolesStep({
                 Con Hoang: #{wildChildPlayer.id} {wildChildPlayer.name}
               </span>
             ) : (
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-slate-900 border border-slate-700 text-slate-400">
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-[#1a1410] border border-[#4a392a] text-slate-400">
                 Chưa gán Con Hoang
               </span>
             )}
@@ -62,7 +62,7 @@ export default function NightSpecialRolesStep({
                 Mẹ: #{selectedIdolPlayer.id} {selectedIdolPlayer.name}
               </span>
             ) : (
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-slate-900 border border-slate-700 text-slate-400">
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-[#1a1410] border border-[#4a392a] text-slate-400">
                 Chưa chọn Mẹ
               </span>
             )}
@@ -124,12 +124,12 @@ export default function NightSpecialRolesStep({
                       ? 'bg-amber-950/90 border-amber-400 text-amber-100 shadow-[0_0_20px_rgba(245,158,11,0.4)] ring-1 ring-amber-400'
                       : isWolf
                       ? 'bg-gradient-to-r from-[#22070a] to-[#120305] border-rose-600/90 hover:border-rose-400 text-slate-200'
-                      : 'bg-[#121422] hover:bg-[#1a1c30] border-slate-800 text-slate-300'
+                      : 'bg-[#121422] hover:bg-[#1a1c30] border-[#4a392a] text-slate-300'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 truncate">
                     <div className={`w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs border ${
-                      isWolf ? 'bg-rose-950 text-rose-300 border-rose-600' : 'bg-slate-900 text-slate-300 border-slate-800'
+                      isWolf ? 'bg-rose-950 text-rose-300 border-rose-600' : 'bg-[#1a1410] text-slate-300 border-[#4a392a]'
                     }`}>
                       {p.id}
                     </div>
@@ -168,13 +168,13 @@ export default function NightSpecialRolesStep({
     return (
       <div className="space-y-4">
         {/* SUMMARY CARD */}
-        <div className="p-3.5 rounded-2xl bg-[#14121e] border border-purple-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="p-3.5 rounded-2xl bg-[#161311] border border-[#6b5335] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-purple-950/60 border border-purple-600/40 text-purple-300 shrink-0">
+            <div className="p-2.5 rounded-xl bg-[#2a2016] border border-[#8a6d43] text-[#c59b5f] shrink-0">
               <Ghost className="w-5 h-5" />
             </div>
             <div>
-              <div className="font-bold text-purple-200 text-sm font-cinzel">
+              <div className="font-bold text-[#efe2c9] text-sm font-cinzel">
                 Liên Kết Ảnh Tử & Bản Thể
               </div>
               <div className="text-xs text-slate-400 mt-0.5">
@@ -185,21 +185,21 @@ export default function NightSpecialRolesStep({
 
           <div className="flex items-center gap-2 shrink-0">
             {shadowPlayer ? (
-              <span className="text-xs font-bold px-2.5 py-1 rounded-xl bg-purple-950/80 border border-purple-600 text-purple-200">
+              <span className="text-xs font-bold px-2.5 py-1 rounded-xl bg-[#2a2016] border border-[#c59b5f] text-[#efe2c9]">
                 Ảnh Tử: #{shadowPlayer.id} {shadowPlayer.name}
               </span>
             ) : (
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-slate-900 border border-slate-700 text-slate-400">
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-[#1a1410] border border-[#4a392a] text-slate-400">
                 Chưa gán Ảnh Tử
               </span>
             )}
             <span className="text-slate-500 font-bold">➔</span>
             {selectedHostPlayer ? (
-              <span className="text-xs font-bold px-2.5 py-1 rounded-xl bg-purple-900/80 border border-purple-500 text-purple-100">
+              <span className="text-xs font-bold px-2.5 py-1 rounded-xl bg-[#332412] border border-[#c59b5f] text-[#efe2c9]">
                 Bản Thể: #{selectedHostPlayer.id} {selectedHostPlayer.name}
               </span>
             ) : (
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-slate-900 border border-slate-700 text-slate-400">
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-[#1a1410] border border-[#4a392a] text-slate-400">
                 Chưa chọn Bản Thể
               </span>
             )}
@@ -211,7 +211,7 @@ export default function NightSpecialRolesStep({
         {/* CHỌN BẢN THỂ LIÊN KẾT */}
         <div className="space-y-2">
           <div className="flex items-center justify-between gap-2 flex-wrap">
-            <span className="text-xs font-bold text-purple-300 uppercase tracking-wider">
+            <span className="text-xs font-bold text-[#c59b5f] uppercase tracking-wider">
               {shadowPlayer ? `Chọn Bản Thể Cho #${shadowPlayer.id}:` : 'Chọn Bản Thể Liên Kết:'}
             </span>
 
@@ -228,7 +228,7 @@ export default function NightSpecialRolesStep({
                 <button
                   type="button"
                   onClick={() => onAssignRole(shadowPlayer.id, currentRole.id)}
-                  className="hit-44 text-[11px] underline text-slate-400 hover:text-purple-300 cursor-pointer"
+                  className="hit-44 text-[11px] underline text-slate-400 hover:text-[#c59b5f] cursor-pointer"
                 >
                   Đổi vai
                 </button>
@@ -258,15 +258,15 @@ export default function NightSpecialRolesStep({
                     isSelf
                       ? 'opacity-30 cursor-not-allowed bg-black/40 border-slate-900 text-slate-600'
                       : isSelected
-                      ? 'bg-purple-950/90 border-purple-400 text-purple-100 shadow-[0_0_20px_rgba(168,85,247,0.4)] ring-1 ring-purple-400'
+                      ? 'bg-[#2a2016] border-[#c59b5f] text-[#efe2c9] shadow-md ring-1 ring-[#c59b5f]'
                       : isWolf
                       ? 'bg-gradient-to-r from-[#22070a] to-[#120305] border-rose-600/90 hover:border-rose-400 text-slate-200'
-                      : 'bg-[#121422] hover:bg-[#1a1c30] border-slate-800 text-slate-300'
+                      : 'bg-[#121422] hover:bg-[#1a1c30] border-[#4a392a] text-slate-300'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 truncate">
                     <div className={`w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs border ${
-                      isWolf ? 'bg-rose-950 text-rose-300 border-rose-600' : 'bg-slate-900 text-slate-300 border-slate-800'
+                      isWolf ? 'bg-rose-950 text-rose-300 border-rose-600' : 'bg-[#1a1410] text-slate-300 border-[#4a392a]'
                     }`}>
                       {p.id}
                     </div>
@@ -282,9 +282,9 @@ export default function NightSpecialRolesStep({
                   </div>
 
                   {isSelf ? (
-                    <span className="text-[10px] text-purple-400/80 font-bold">Ảnh Tử</span>
+                    <span className="text-[10px] text-[#c59b5f] font-bold">Ảnh Tử</span>
                   ) : isSelected ? (
-                    <span className="text-xs font-bold text-purple-300">👻 Bản Thể</span>
+                    <span className="text-xs font-bold text-[#c59b5f]">👻 Bản Thể</span>
                   ) : null}
                 </button>
               );
@@ -306,8 +306,8 @@ export default function NightSpecialRolesStep({
       <div className="space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Wand2 className="w-5 h-5 text-indigo-400" />
-            <h4 className="font-bold text-sm text-indigo-200 font-cinzel">
+            <Wand2 className="w-5 h-5 text-[#c59b5f]" />
+            <h4 className="font-bold text-sm text-[#efe2c9] font-cinzel">
               Mê hoặc Người Thổi Sáo ({piperChosen.length}/2)
             </h4>
           </div>
@@ -319,7 +319,7 @@ export default function NightSpecialRolesStep({
               placeholder="Tìm tên..."
               className="w-28 sm:w-36"
             />
-            <span className="text-xs px-2.5 py-1 rounded-lg bg-indigo-950/80 border border-indigo-700/80 text-indigo-300 font-bold shrink-0">
+            <span className="text-xs px-2.5 py-1 rounded-lg bg-[#2a2016] border border-[#8a6d43] text-[#c59b5f] font-bold shrink-0">
               Tiến độ: {hypnotizedCount}/{targetVictimsCount}
             </span>
           </div>
@@ -356,14 +356,14 @@ export default function NightSpecialRolesStep({
                   isSelf
                     ? 'opacity-30 cursor-not-allowed bg-black/40 border-slate-900 text-slate-600'
                     : isSelected
-                    ? 'bg-indigo-950 border-indigo-400 text-indigo-100 shadow-[0_0_15px_rgba(99,102,241,0.5)] ring-1 ring-indigo-400'
+                    ? 'bg-[#2a2016] border-[#c59b5f] text-[#efe2c9] shadow-md ring-1 ring-[#c59b5f]'
                     : isAlreadyHypnotized
-                    ? 'bg-[#18102a] border-purple-800/80 text-purple-200'
-                    : 'bg-[#121422] hover:bg-[#1a1730] border-slate-800 text-slate-300'
+                    ? 'bg-[#241a12] border-[#6b5335] text-[#efe2c9]'
+                    : 'bg-[#121422] hover:bg-[#1a1730] border-[#4a392a] text-slate-300'
                 }`}
               >
                 <div className="flex items-center gap-2.5 truncate">
-                  <div className="w-7 h-7 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center font-bold text-xs">
+                  <div className="w-7 h-7 rounded-lg bg-[#1a1410] border border-[#4a392a] flex items-center justify-center font-bold text-xs">
                     {p.id}
                   </div>
                   <div className="truncate">
@@ -376,9 +376,9 @@ export default function NightSpecialRolesStep({
                   {isSelf ? (
                     <span className="text-[10px] text-slate-500">Bản thân</span>
                   ) : isSelected ? (
-                    <span className="text-xs font-bold text-indigo-300">🎶 Đêm nay</span>
+                    <span className="text-xs font-bold text-[#c59b5f]">🎶 Đêm nay</span>
                   ) : isAlreadyHypnotized ? (
-                    <span className="text-[10px] font-bold text-purple-300">🎵 Đã mê</span>
+                    <span className="text-[10px] font-bold text-[#c59b5f]">🎵 Đã mê</span>
                   ) : null}
                 </div>
               </button>
@@ -437,11 +437,11 @@ export default function NightSpecialRolesStep({
                 className={`p-3 rounded-2xl border text-left transition-all duration-200 flex items-center justify-between cursor-pointer ${
                   isSelected
                     ? 'bg-slate-800 border-slate-400 text-white shadow-lg'
-                    : 'bg-[#121422] hover:bg-[#1a1730] border-slate-800 text-slate-300'
+                    : 'bg-[#121422] hover:bg-[#1a1730] border-[#4a392a] text-slate-300'
                 }`}
               >
                 <div className="flex items-center gap-2.5 truncate">
-                  <div className="w-7 h-7 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center font-bold text-xs">
+                  <div className="w-7 h-7 rounded-lg bg-[#1a1410] border border-[#4a392a] flex items-center justify-center font-bold text-xs">
                     {p.id}
                   </div>
                   <div className="truncate">
@@ -544,7 +544,7 @@ export default function NightSpecialRolesStep({
             className={`p-4 rounded-2xl border text-left transition-all duration-200 flex flex-col justify-between gap-2 cursor-pointer ${
               isFoundWolf && !isSkipped
                 ? 'bg-gradient-to-r from-emerald-950/90 via-[#07271b] to-emerald-950/90 border-emerald-500 text-emerald-100 shadow-[0_0_25px_rgba(16,185,129,0.4)] ring-1 ring-emerald-400'
-                : 'bg-[#0e161a] hover:bg-[#132225] border-emerald-900/60 hover:border-emerald-600/80 text-slate-200'
+                : 'bg-[#161311] hover:bg-[#241c15] border-emerald-900/60 hover:border-emerald-600/80 text-slate-200'
             }`}
           >
             <div className="flex items-center justify-between">
@@ -667,7 +667,7 @@ export default function NightSpecialRolesStep({
             className={`text-xs px-3 py-1 rounded-xl border transition-all font-bold cursor-pointer ${
               nightState.bigBadWolfSkipped
                 ? 'bg-rose-950 border-rose-500 text-rose-200 shadow-md'
-                : 'bg-black/60 border-slate-700 text-slate-400 hover:text-white'
+                : 'bg-black/60 border-[#4a392a] text-slate-400 hover:text-white'
             }`}
           >
             Bỏ Qua (Không Cắn)
@@ -730,7 +730,7 @@ export default function NightSpecialRolesStep({
         </div>
 
         {otherWolves.length === 0 ? (
-          <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 text-slate-400 text-xs text-center">
+          <div className="p-4 rounded-2xl bg-[#1a1410] border border-[#4a392a] text-slate-400 text-xs text-center">
             Không còn con Ma Sói đồng bọn nào khác còn sống trong bầy!
           </div>
         ) : (
@@ -773,8 +773,8 @@ export default function NightSpecialRolesStep({
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <MoonStar className="w-5 h-5 text-indigo-400" />
-            <h4 className="font-bold text-sm text-indigo-200 font-cinzel">
+            <MoonStar className="w-5 h-5 text-[#c59b5f]" />
+            <h4 className="font-bold text-sm text-[#efe2c9] font-cinzel">
               Khóa phép Nguyệt Nữ
             </h4>
           </div>
@@ -783,8 +783,8 @@ export default function NightSpecialRolesStep({
             onClick={() => onSaveAction('moonPriestess', null, { moonPriestessSkipped: true })}
             className={`text-xs px-3 py-1 rounded-xl border transition-all font-bold cursor-pointer ${
               nightState.moonPriestessSkipped
-                ? 'bg-indigo-950 border-indigo-500 text-indigo-200 shadow-md'
-                : 'bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-300'
+                ? 'bg-[#2a2016] border-[#c59b5f] text-[#efe2c9] shadow-md'
+                : 'bg-[#1a1410] hover:bg-[#2a2016] border-[#4a392a] text-slate-300'
             }`}
           >
             🚫 Đêm Nay Bỏ Qua
@@ -821,7 +821,7 @@ export default function NightSpecialRolesStep({
             className={`text-xs px-3 py-1 rounded-xl border transition-all font-bold cursor-pointer ${
               nightState.hypnotistSkipped
                 ? 'bg-blue-950 border-blue-500 text-blue-200 shadow-md'
-                : 'bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-300'
+                : 'bg-[#1a1410] hover:bg-[#2a2016] border-[#4a392a] text-slate-300'
             }`}
           >
             🚫 Không Mê Hoặc
@@ -850,7 +850,7 @@ export default function NightSpecialRolesStep({
     const hunterPlayer = players.find(p => (p.currentRoleId || p.roleId) === 'tho-san' || getPlayerRole(p)?.id === 'tho-san');
     return (
       <div className="space-y-4">
-        <div className="p-4 rounded-2xl bg-[#14121e] border border-amber-500/30 text-amber-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-[0_0_20px_rgba(245,158,11,0.15)]">
+        <div className="p-4 rounded-2xl bg-[#161311] border border-amber-500/30 text-amber-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-[0_0_20px_rgba(245,158,11,0.15)]">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-amber-950/80 border border-amber-600/50 text-amber-300 shrink-0 shadow-[0_0_12px_rgba(245,158,11,0.4)]">
               <Crosshair className="w-5 h-5" />
@@ -868,7 +868,7 @@ export default function NightSpecialRolesStep({
                 #{hunterPlayer.id} {hunterPlayer.name}
               </span>
             ) : (
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-slate-900 border border-slate-700 text-slate-400">
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-[#1a1410] border border-[#4a392a] text-slate-400">
                 Chưa gán vai
               </span>
             )}
@@ -884,9 +884,9 @@ export default function NightSpecialRolesStep({
     const knightPlayer = knightHolders[0] || null;
     return (
       <div className="space-y-4">
-        <div className="p-4 rounded-2xl bg-[#0c1424] border border-blue-500/40 text-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-[0_0_20px_rgba(59,130,246,0.15)]">
+        <div className="p-4 rounded-2xl bg-[#161311] border border-blue-500/40 text-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-blue-950/80 border border-blue-600/50 text-blue-300 shrink-0 shadow-[0_0_12px_rgba(59,130,246,0.4)]">
+            <div className="p-2.5 rounded-xl bg-blue-950/80 border border-blue-600/50 text-blue-300 shrink-0 shadow-md">
               <Swords className="w-5 h-5" />
             </div>
             <div>
@@ -902,7 +902,7 @@ export default function NightSpecialRolesStep({
                 #{knightPlayer.id} {knightPlayer.name}
               </span>
             ) : (
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-slate-900 border border-slate-700 text-slate-400">
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-[#1a1410] border border-[#4a392a] text-slate-400">
                 Chưa gán vai
               </span>
             )}
@@ -936,7 +936,7 @@ export default function NightSpecialRolesStep({
     const holder = players.find(p => (p.currentRoleId || p.roleId) === currentRole.id || getPlayerRole(p)?.id === currentRole.id);
     return (
       <div className="space-y-4">
-        <div className="p-4 rounded-2xl bg-[#14121e] border border-amber-500/30 text-amber-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="p-4 rounded-2xl bg-[#161311] border border-amber-500/30 text-amber-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-amber-950/70 border border-amber-600/40 text-amber-300 shrink-0">
               <Shield className="w-5 h-5" />
@@ -952,7 +952,7 @@ export default function NightSpecialRolesStep({
                 #{holder.id} {holder.name}
               </span>
             ) : (
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-slate-900 border border-slate-700 text-slate-400">
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-[#1a1410] border border-[#4a392a] text-slate-400">
                 Chưa gán vai
               </span>
             )}
@@ -968,7 +968,7 @@ export default function NightSpecialRolesStep({
 
     return (
       <div className="space-y-4">
-        <div className="p-4 rounded-2xl bg-[#14121e] border border-pink-500/30 text-pink-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="p-4 rounded-2xl bg-[#161311] border border-pink-500/30 text-pink-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-pink-950/60 border border-pink-600/40 text-pink-300 shrink-0">
               <Users className="w-5 h-5" />
@@ -988,7 +988,7 @@ export default function NightSpecialRolesStep({
                 </span>
               ))
             ) : (
-              <span className="text-xs px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-400">
+              <span className="text-xs px-2.5 py-1 rounded-lg bg-[#1a1410] border border-[#4a392a] text-slate-400">
                 Chưa gán vai
               </span>
             )}
@@ -1004,7 +1004,7 @@ export default function NightSpecialRolesStep({
 
     return (
       <div className="space-y-4">
-        <div className="p-4 rounded-2xl bg-[#14121e] border border-blue-500/30 text-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="p-4 rounded-2xl bg-[#161311] border border-blue-500/30 text-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-blue-950/60 border border-blue-600/40 text-blue-300 shrink-0">
               <Users className="w-5 h-5" />
@@ -1024,7 +1024,7 @@ export default function NightSpecialRolesStep({
                 </span>
               ))
             ) : (
-              <span className="text-xs px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-400">
+              <span className="text-xs px-2.5 py-1 rounded-lg bg-[#1a1410] border border-[#4a392a] text-slate-400">
                 Chưa gán vai
               </span>
             )}
@@ -1038,7 +1038,7 @@ export default function NightSpecialRolesStep({
   if (currentRole.id === 'cho-soi-soi-lai') {
     const dogHolders = players.filter(p => (p.currentRoleId || p.roleId) === 'cho-soi-soi-lai' || p.originalRoleId === 'cho-soi-soi-lai');
     return (
-      <div className="p-4 rounded-2xl bg-[#14121e] border border-amber-500/30 text-amber-100 space-y-3">
+      <div className="p-4 rounded-2xl bg-[#161311] border border-amber-500/30 text-amber-100 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-amber-950/60 border border-amber-600/40 text-amber-300 shrink-0">
@@ -1056,7 +1056,7 @@ export default function NightSpecialRolesStep({
               dogHolders.map(d => {
                 const isWolf = isWolfPlayer(d);
                 return (
-                  <div key={d.id} className="flex items-center gap-2 bg-[#0c0d14] p-1.5 px-2.5 rounded-xl border border-slate-800">
+                  <div key={d.id} className="flex items-center gap-2 bg-[#14110f] p-1.5 px-2.5 rounded-xl border border-[#4a392a]">
                     <span className="text-xs font-bold text-white">#{d.id} {d.name}:</span>
                     <button
                       type="button"
@@ -1066,7 +1066,7 @@ export default function NightSpecialRolesStep({
                       className={`text-xs px-2.5 py-1 rounded-lg border font-bold cursor-pointer transition-all ${
                         !isWolf
                           ? 'bg-emerald-950 border-emerald-500 text-emerald-200 shadow-sm'
-                          : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-white'
+                          : 'bg-[#1a1410] border-[#4a392a] text-slate-400 hover:text-white'
                       }`}
                     >
                       Phe Dân 👨‍🌾
@@ -1079,7 +1079,7 @@ export default function NightSpecialRolesStep({
                       className={`text-xs px-2.5 py-1 rounded-lg border font-bold cursor-pointer transition-all ${
                         isWolf
                           ? 'bg-rose-950 border-rose-500 text-rose-200 shadow-sm'
-                          : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-white'
+                          : 'bg-[#1a1410] border-[#4a392a] text-slate-400 hover:text-white'
                       }`}
                     >
                       Phe Sói 🐺
@@ -1088,7 +1088,7 @@ export default function NightSpecialRolesStep({
                 );
               })
             ) : (
-              <span className="text-xs px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-400">
+              <span className="text-xs px-2.5 py-1 rounded-lg bg-[#1a1410] border border-[#4a392a] text-slate-400">
                 Chưa gán vai
               </span>
             )}
@@ -1104,7 +1104,7 @@ export default function NightSpecialRolesStep({
     const currentSignal = nightState.stutteringJudgeSignal || 'Gãi tai';
     const SIGNALS = ['Gãi tai', 'Chớp mắt hai lần', 'Vỗ tay nhẹ', 'Xoa cằm'];
     return (
-      <div className="p-4 rounded-2xl bg-[#14121e] border border-blue-500/30 text-blue-100 space-y-3">
+      <div className="p-4 rounded-2xl bg-[#161311] border border-blue-500/30 text-blue-100 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-blue-950/60 border border-blue-600/40 text-blue-300 shrink-0">
@@ -1125,7 +1125,7 @@ export default function NightSpecialRolesStep({
                 </span>
               ))
             ) : (
-              <span className="text-xs px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-400">
+              <span className="text-xs px-2.5 py-1 rounded-lg bg-[#1a1410] border border-[#4a392a] text-slate-400">
                 Chưa gán vai
               </span>
             )}
@@ -1140,7 +1140,7 @@ export default function NightSpecialRolesStep({
               className={`p-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer text-center ${
                 currentSignal === sig
                   ? 'bg-blue-950 border-blue-500 text-blue-200 shadow-md'
-                  : 'bg-[#101424] border-slate-800 text-slate-400 hover:text-slate-200'
+                  : 'bg-[#101424] border-[#4a392a] text-slate-400 hover:text-slate-200'
               }`}
             >
               {sig}
@@ -1157,7 +1157,7 @@ export default function NightSpecialRolesStep({
     const bigBroId = nightState.wolfBigBrotherId || brothers.find(b => !b.isLittleBrother)?.id;
     const littleBroId = nightState.wolfLittleBrotherId || brothers.find(b => b.isLittleBrother)?.id;
     return (
-      <div className="p-4 rounded-2xl bg-[#14121e] border border-rose-500/30 text-rose-100 space-y-4">
+      <div className="p-4 rounded-2xl bg-[#161311] border border-rose-500/30 text-rose-100 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-rose-950/60 border border-rose-600/40 text-rose-300 shrink-0">
@@ -1176,7 +1176,7 @@ export default function NightSpecialRolesStep({
             const isBig = bigBroId === b.id;
             const isLittle = littleBroId === b.id;
             return (
-              <div key={b.id} className="p-3 rounded-2xl bg-[#0e101c] border border-slate-800 flex items-center justify-between gap-2">
+              <div key={b.id} className="p-3 rounded-2xl bg-[#161311] border border-[#4a392a] flex items-center justify-between gap-2">
                 <div>
                   <div className="text-xs font-bold text-slate-200">#{b.id} {b.name}</div>
                   <div className="text-[10px] text-slate-400">
@@ -1191,7 +1191,7 @@ export default function NightSpecialRolesStep({
                       onSaveAction('wolf_brothers_designate', { bigBrotherId: b.id, littleBrotherId: otherBro?.id || null });
                     }}
                     className={`px-2 py-1 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
-                      isBig ? 'bg-rose-950 border-rose-500 text-rose-200' : 'bg-slate-900 border-slate-700 text-slate-400'
+                      isBig ? 'bg-rose-950 border-rose-500 text-rose-200' : 'bg-[#1a1410] border-[#4a392a] text-slate-400'
                     }`}
                   >
                     Sói Anh
@@ -1203,7 +1203,7 @@ export default function NightSpecialRolesStep({
                       onSaveAction('wolf_brothers_designate', { bigBrotherId: otherBro?.id || null, littleBrotherId: b.id });
                     }}
                     className={`px-2 py-1 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
-                      isLittle ? 'bg-indigo-950 border-indigo-500 text-indigo-200' : 'bg-slate-900 border-slate-700 text-slate-400'
+                      isLittle ? 'bg-[#2a2016] border-[#c59b5f] text-[#efe2c9]' : 'bg-[#1a1410] border-[#4a392a] text-slate-400'
                     }`}
                   >
                     Sói Em
@@ -1224,7 +1224,7 @@ export default function NightSpecialRolesStep({
     const isSkipped = nightState.fireWolfSkipped;
     return (
       <div className="space-y-4">
-        <div className="p-3.5 rounded-2xl bg-[#14121e] border border-rose-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="p-3.5 rounded-2xl bg-[#161311] border border-rose-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-rose-950/60 border border-rose-600/40 text-rose-300 shrink-0">
               <Flame className="w-5 h-5 text-rose-400" />
@@ -1242,11 +1242,11 @@ export default function NightSpecialRolesStep({
                 Thiêu rụi: #{fireTarget.id} {fireTarget.name}
               </span>
             ) : isSkipped ? (
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-slate-900 border border-slate-700 text-slate-400">
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-[#1a1410] border border-[#4a392a] text-slate-400">
                 Bỏ qua đêm nay
               </span>
             ) : (
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-slate-900 border border-slate-700 text-slate-400">
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-[#1a1410] border border-[#4a392a] text-slate-400">
                 Chưa chọn
               </span>
             )}
@@ -1286,27 +1286,27 @@ export default function NightSpecialRolesStep({
 
     return (
       <div className="space-y-4">
-        <div className="p-3.5 rounded-2xl bg-[#14121e] border border-purple-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="p-3.5 rounded-2xl bg-[#161311] border border-[#6b5335] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-purple-950/60 border border-purple-600/40 text-purple-300 shrink-0">
+            <div className="p-2.5 rounded-xl bg-[#2a2016] border border-[#8a6d43] text-[#c59b5f] shrink-0">
               <Crosshair className="w-5 h-5" />
             </div>
             <div>
-              <div className="font-bold text-purple-200 text-sm font-cinzel">Sát Thủ (Thích Khách)</div>
+              <div className="font-bold text-[#efe2c9] text-sm font-cinzel">Sát Thủ (Thích Khách)</div>
               <div className="text-xs text-slate-400 mt-0.5">Mục tiêu ám sát bí mật trong đêm</div>
             </div>
           </div>
           <div className="flex items-center gap-2 shrink-0">
             {targetPlayer ? (
-              <span className="text-xs font-bold px-2.5 py-1 rounded-xl bg-purple-950/80 border border-purple-500 text-purple-200">
+              <span className="text-xs font-bold px-2.5 py-1 rounded-xl bg-[#2a2016] border border-[#c59b5f] text-[#efe2c9]">
                 Ám sát: #{targetPlayer.id} {targetPlayer.name}
               </span>
             ) : isSkipped ? (
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-slate-900 border border-slate-700 text-slate-400">
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-[#1a1410] border border-[#4a392a] text-slate-400">
                 Bỏ qua đêm nay
               </span>
             ) : (
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-slate-900 border border-slate-700 text-slate-400">
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-[#1a1410] border border-[#4a392a] text-slate-400">
                 Chưa chọn
               </span>
             )}
@@ -1352,7 +1352,7 @@ export default function NightSpecialRolesStep({
 
     return (
       <div className="space-y-4">
-        <div className="p-3.5 rounded-2xl bg-[#14121e] border border-amber-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="p-3.5 rounded-2xl bg-[#161311] border border-amber-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-amber-950/60 border border-amber-600/40 text-amber-300 shrink-0">
               <Flame className="w-5 h-5" />
@@ -1368,11 +1368,11 @@ export default function NightSpecialRolesStep({
                 Phóng hỏa: #{targetPlayer.id} {targetPlayer.name}
               </span>
             ) : isSkipped ? (
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-slate-900 border border-slate-700 text-slate-400">
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-[#1a1410] border border-[#4a392a] text-slate-400">
                 Bỏ qua đêm nay
               </span>
             ) : (
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-slate-900 border border-slate-700 text-slate-400">
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-[#1a1410] border border-[#4a392a] text-slate-400">
                 Chưa chọn nhà
               </span>
             )}
@@ -1440,9 +1440,9 @@ export default function NightSpecialRolesStep({
 
     return (
       <div className="space-y-4">
-        <div className="p-3.5 rounded-2xl bg-[#14121e] border border-slate-700/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="p-3.5 rounded-2xl bg-[#161311] border border-[#4a392a]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-600 text-slate-300 shrink-0">
+            <div className="p-2.5 rounded-xl bg-[#1a1410] border border-slate-600 text-slate-300 shrink-0">
               <RefreshCw className="w-5 h-5" />
             </div>
             <div>
@@ -1454,11 +1454,11 @@ export default function NightSpecialRolesStep({
           </div>
           <div className="flex items-center gap-2 shrink-0">
             {chosenRole ? (
-              <span className="text-xs font-bold px-2.5 py-1 rounded-xl bg-indigo-950/80 border border-indigo-500 text-indigo-200">
+              <span className="text-xs font-bold px-2.5 py-1 rounded-xl bg-[#2a2016] border border-[#c59b5f] text-[#efe2c9]">
                 Đã nhận: {chosenRole.name}
               </span>
             ) : (
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-slate-900 border border-slate-700 text-slate-400">
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-[#1a1410] border border-[#4a392a] text-slate-400">
                 Chưa đổi
               </span>
             )}
@@ -1481,12 +1481,12 @@ export default function NightSpecialRolesStep({
                 }}
                 className={`p-3.5 rounded-2xl border text-left flex items-center justify-between transition-all cursor-pointer ${
                   isSelected
-                    ? 'bg-indigo-950/60 border-indigo-500 ring-1 ring-indigo-400 shadow-[0_0_15px_rgba(99,102,241,0.3)]'
-                    : 'bg-[#121422] border-slate-800 hover:border-slate-600'
+                    ? 'bg-[#2a2016] border-[#c59b5f] ring-1 ring-[#c59b5f] shadow-md'
+                    : 'bg-[#121422] border-[#4a392a] hover:border-slate-600'
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <div className={`p-2 rounded-xl border ${isWolf ? 'bg-rose-950/50 border-rose-600 text-rose-300' : 'bg-slate-900 border-slate-700 text-slate-300'}`}>
+                  <div className={`p-2 rounded-xl border ${isWolf ? 'bg-rose-950/50 border-rose-600 text-rose-300' : 'bg-[#1a1410] border-[#4a392a] text-slate-300'}`}>
                     {isWolf ? <WolfIcon className="w-5 h-5 text-rose-400" /> : <Users className="w-5 h-5" />}
                   </div>
                   <div>
@@ -1494,7 +1494,7 @@ export default function NightSpecialRolesStep({
                     <div className="text-xs text-slate-400">{role.team || (isWolf ? 'Phe Ma Sói' : 'Phe Dân Làng')}</div>
                   </div>
                 </div>
-                <span className={`text-xs font-bold px-2 py-1 rounded-lg ${isSelected ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-300'}`}>
+                <span className={`text-xs font-bold px-2 py-1 rounded-[3px] ${isSelected ? 'bg-[#332412] text-[#f0d6ab] border border-[#c59b5f]' : 'bg-[#1a1410] text-[#a89070] border border-[#4a392a]'}`}>
                   {isSelected ? 'Đang giữ vai' : 'Chọn vai'}
                 </span>
               </button>
@@ -1512,7 +1512,7 @@ export default function NightSpecialRolesStep({
                   onAssignRole(thiefPlayer.id, 'dan-lang');
                 }
               }}
-              className="px-3 py-1.5 rounded-xl border border-slate-800 bg-[#121422] text-xs font-bold text-slate-400 hover:text-slate-200 cursor-pointer"
+              className="px-3 py-1.5 rounded-xl border border-[#4a392a] bg-[#121422] text-xs font-bold text-slate-400 hover:text-slate-200 cursor-pointer"
             >
               Giữ Nguyên Dân Thường
             </button>
@@ -1552,7 +1552,7 @@ export default function NightSpecialRolesStep({
 
     return (
       <div className="space-y-4">
-        <div className="p-3.5 rounded-2xl bg-[#14121e] border border-amber-700/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="p-3.5 rounded-2xl bg-[#161311] border border-amber-700/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-amber-950/60 border border-amber-600/40 text-amber-300 shrink-0">
               <Theater className="w-5 h-5" />
@@ -1568,7 +1568,7 @@ export default function NightSpecialRolesStep({
                 Đang diễn: {chosenRole.name}
               </span>
             ) : (
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-slate-900 border border-slate-700 text-slate-400">
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-[#1a1410] border border-[#4a392a] text-slate-400">
                 {roundNumber <= 3 ? 'Chưa chọn vai' : 'Thành Dân Thường'}
               </span>
             )}
@@ -1592,7 +1592,7 @@ export default function NightSpecialRolesStep({
                   className={`p-3 rounded-2xl border text-left flex flex-col justify-between gap-2 transition-all cursor-pointer ${
                     isSelected
                       ? 'bg-amber-950/50 border-amber-500 ring-1 ring-amber-400'
-                      : 'bg-[#121422] border-slate-800 hover:border-slate-600'
+                      : 'bg-[#121422] border-[#4a392a] hover:border-slate-600'
                   }`}
                 >
                   <div>
@@ -1607,7 +1607,7 @@ export default function NightSpecialRolesStep({
             })}
           </div>
         ) : (
-          <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-xs text-slate-400 text-center">
+          <div className="p-3 rounded-xl bg-[#1a1410] border border-[#4a392a] text-xs text-slate-400 text-center">
             Đã qua 3 đêm đầu. Diễn Viên tiếp tục chơi như một Dân Làng bình thường.
           </div>
         )}
@@ -1627,7 +1627,7 @@ export default function NightSpecialRolesStep({
 
     return (
       <div className="space-y-4">
-        <div className="p-3.5 rounded-2xl bg-[#14121e] border border-teal-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="p-3.5 rounded-2xl bg-[#161311] border border-teal-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-teal-950/60 border border-teal-600/40 text-teal-300 shrink-0">
               <Sparkles className="w-5 h-5" />
@@ -1649,7 +1649,7 @@ export default function NightSpecialRolesStep({
               </span>
             )}
             {!hasSleep && !hasAntidote && (
-              <span className="text-xs font-bold px-2.5 py-1 rounded-xl bg-slate-900 border border-slate-700 text-slate-400">
+              <span className="text-xs font-bold px-2.5 py-1 rounded-xl bg-[#1a1410] border border-[#4a392a] text-slate-400">
                 Đã hết 2 bình
               </span>
             )}
@@ -1667,7 +1667,7 @@ export default function NightSpecialRolesStep({
         ) : (
           <>
             {/* Bình Hồi Phục */}
-            <div className="p-3 rounded-2xl bg-[#121422] border border-slate-800 flex items-center justify-between">
+            <div className="p-3 rounded-2xl bg-[#121422] border border-[#4a392a] flex items-center justify-between">
               <div>
                 <div className="font-bold text-sm text-slate-200">Bình Hồi Phục (Cứu Độc Phù Thủy)</div>
                 <div className="text-xs text-slate-400">
@@ -1687,13 +1687,13 @@ export default function NightSpecialRolesStep({
                   className={`px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                     curePoison
                       ? 'bg-emerald-600 border-emerald-400 text-white shadow-[0_0_12px_rgba(16,185,129,0.4)]'
-                      : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-slate-200'
+                      : 'bg-[#1a1410] border-[#4a392a] text-slate-400 hover:text-slate-200'
                   }`}
                 >
                   {curePoison ? '✓ Đang Dùng Cứu' : 'Dùng Bình'}
                 </button>
               ) : (
-                <span className="text-xs px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-500 font-bold">
+                <span className="text-xs px-2.5 py-1 rounded-lg bg-[#1a1410] border border-[#4a392a] text-slate-500 font-bold">
                   Đã sử dụng
                 </span>
               )}
@@ -1721,7 +1721,7 @@ export default function NightSpecialRolesStep({
                 />
               </div>
             ) : (
-              <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-xs text-slate-400">
+              <div className="p-3 rounded-xl bg-[#1a1410] border border-[#4a392a] text-xs text-slate-400">
                 💤 Bình Thuốc Mê: Đã sử dụng trong các đêm trước.
               </div>
             )}
@@ -1733,7 +1733,7 @@ export default function NightSpecialRolesStep({
                 className={`px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                   isSkipped
                     ? 'bg-teal-950 border-teal-500 text-teal-200'
-                    : 'bg-[#121422] border-slate-800 text-slate-400 hover:text-slate-200'
+                    : 'bg-[#121422] border-[#4a392a] text-slate-400 hover:text-slate-200'
                 }`}
               >
                 🚫 Không Dùng Thuốc Đêm Nay
@@ -1755,31 +1755,31 @@ export default function NightSpecialRolesStep({
 
     return (
       <div className="space-y-4">
-        <div className="p-3.5 rounded-2xl bg-[#14121e] border border-indigo-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="p-3.5 rounded-2xl bg-[#161311] border border-[#8a6d43]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-indigo-950/60 border border-indigo-600/40 text-indigo-300 shrink-0">
+            <div className="p-2.5 rounded-xl bg-[#2a2016] border border-[#c59b5f]/40 text-[#c59b5f] shrink-0">
               <Zap className="w-5 h-5" />
             </div>
             <div>
-              <div className="font-bold text-indigo-200 text-sm font-cinzel">Người Múa Rối (Thao Túng Đàn Sói)</div>
+              <div className="font-bold text-[#efe2c9] text-sm font-cinzel">Người Múa Rối (Thao Túng Đàn Sói)</div>
               <div className="text-xs text-slate-400 mt-0.5">Ép bầy Sói đổi mục tiêu cắn (1 lần / ván)</div>
             </div>
           </div>
           <div className="flex items-center gap-2 shrink-0">
             {targetPlayer ? (
-              <span className="text-xs font-bold px-2.5 py-1 rounded-xl bg-indigo-950/80 border border-indigo-500 text-indigo-200">
+              <span className="text-xs font-bold px-2.5 py-1 rounded-xl bg-[#2a2016] border border-[#c59b5f] text-[#efe2c9]">
                 Rối điều khiển: #{targetPlayer.id} {targetPlayer.name}
               </span>
             ) : isAlreadyUsed ? (
-              <span className="text-xs font-bold px-2.5 py-1 rounded-xl bg-slate-900 border border-slate-700 text-slate-400">
+              <span className="text-xs font-bold px-2.5 py-1 rounded-xl bg-[#1a1410] border border-[#4a392a] text-slate-400">
                 Đã dùng 1 lần/ván
               </span>
             ) : isSkipped ? (
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-slate-900 border border-slate-700 text-slate-400">
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-[#1a1410] border border-[#4a392a] text-slate-400">
                 Bỏ qua đêm nay
               </span>
             ) : (
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-slate-900 border border-slate-700 text-slate-400">
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-[#1a1410] border border-[#4a392a] text-slate-400">
                 Chưa kích hoạt
               </span>
             )}
@@ -1787,7 +1787,7 @@ export default function NightSpecialRolesStep({
         </div>
 
         {isAlreadyUsed ? (
-          <div className="p-4 rounded-2xl bg-indigo-950/40 border border-indigo-700/60 text-indigo-200 text-center space-y-2">
+          <div className="p-4 rounded-2xl bg-[#2a2016] border border-[#8a6d43] text-[#efe2c9] text-center space-y-2">
             <div className="text-xl">🎭✨</div>
             <div className="font-bold text-sm">Đã Sử Dụng Quyền Năng Múa Rối</div>
             <div className="text-xs text-slate-400">
@@ -1844,7 +1844,7 @@ export default function NightSpecialRolesStep({
 
     return (
       <div className="space-y-4">
-        <div className="p-3.5 rounded-2xl bg-[#14121e] border border-blue-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="p-3.5 rounded-2xl bg-[#161311] border border-blue-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-blue-950/60 border border-blue-600/40 text-blue-300 shrink-0">
               <Eye className="w-5 h-5" />
@@ -1860,15 +1860,15 @@ export default function NightSpecialRolesStep({
                 Chỉ định: #{targetPlayer.id} {targetPlayer.name}
               </span>
             ) : isExhausted ? (
-              <span className="text-xs font-bold px-2.5 py-1 rounded-xl bg-slate-900 border border-slate-700 text-slate-400">
+              <span className="text-xs font-bold px-2.5 py-1 rounded-xl bg-[#1a1410] border border-[#4a392a] text-slate-400">
                 Đã hết 5 lượt
               </span>
             ) : isSkipped ? (
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-slate-900 border border-slate-700 text-slate-400">
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-[#1a1410] border border-[#4a392a] text-slate-400">
                 Bỏ qua đêm nay
               </span>
             ) : (
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-slate-900 border border-slate-700 text-slate-400">
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-[#1a1410] border border-[#4a392a] text-slate-400">
                 Chưa chọn
               </span>
             )}
@@ -1896,7 +1896,7 @@ export default function NightSpecialRolesStep({
                     className={`p-2.5 rounded-xl border text-xs text-left transition-all cursor-pointer ${
                       selectedQuestion === q
                         ? 'bg-blue-950/70 border-blue-500 text-blue-200 font-bold'
-                        : 'bg-[#121422] border-slate-800 text-slate-400 hover:text-slate-200'
+                        : 'bg-[#121422] border-[#4a392a] text-slate-400 hover:text-slate-200'
                     }`}
                   >
                     {q}
@@ -1942,7 +1942,7 @@ export default function NightSpecialRolesStep({
 
     return (
       <div className="space-y-4">
-        <div className="p-3.5 rounded-2xl bg-[#14121e] border border-cyan-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="p-3.5 rounded-2xl bg-[#161311] border border-cyan-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-cyan-950/60 border border-cyan-600/40 text-cyan-300 shrink-0">
               <Ghost className="w-5 h-5" />
@@ -1960,11 +1960,11 @@ export default function NightSpecialRolesStep({
                 Hồn ma nghi ngờ: #{suspectPlayer.id} {suspectPlayer.name}
               </span>
             ) : isSkipped ? (
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-slate-900 border border-slate-700 text-slate-400">
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-[#1a1410] border border-[#4a392a] text-slate-400">
                 Bỏ qua đêm nay
               </span>
             ) : (
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-slate-900 border border-slate-700 text-slate-400">
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-[#1a1410] border border-[#4a392a] text-slate-400">
                 Chưa ghi nhận
               </span>
             )}
@@ -2002,7 +2002,7 @@ export default function NightSpecialRolesStep({
 
     return (
       <div className="space-y-4">
-        <div className="p-3.5 rounded-2xl bg-[#14121e] border border-rose-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="p-3.5 rounded-2xl bg-[#161311] border border-rose-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-rose-950/60 border border-rose-600/40 text-rose-300 shrink-0">
               <Swords className="w-5 h-5" />
@@ -2022,7 +2022,7 @@ export default function NightSpecialRolesStep({
                 🐺 Phe Ma Sói
               </span>
             ) : (
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-slate-900 border border-slate-700 text-slate-400">
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-[#1a1410] border border-[#4a392a] text-slate-400">
                 Chưa chọn phe
               </span>
             )}
@@ -2036,7 +2036,7 @@ export default function NightSpecialRolesStep({
             className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
               chosenFaction === 'V'
                 ? 'bg-sky-950/60 border-sky-500 ring-1 ring-sky-400 shadow-[0_0_15px_rgba(56,189,248,0.3)]'
-                : 'bg-[#121422] border-slate-800 hover:border-slate-700'
+                : 'bg-[#121422] border-[#4a392a] hover:border-[#4a392a]'
             }`}
           >
             <div className="flex items-center gap-3">
@@ -2056,7 +2056,7 @@ export default function NightSpecialRolesStep({
             className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
               chosenFaction === 'W'
                 ? 'bg-rose-950/60 border-rose-500 ring-1 ring-rose-400 shadow-[0_0_15px_rgba(244,63,94,0.3)]'
-                : 'bg-[#121422] border-slate-800 hover:border-slate-700'
+                : 'bg-[#121422] border-[#4a392a] hover:border-[#4a392a]'
             }`}
           >
             <div className="flex items-center gap-3">
@@ -2082,18 +2082,18 @@ export default function NightSpecialRolesStep({
 
     return (
       <div className="space-y-4">
-        <div className="p-3.5 rounded-2xl bg-[#14121e] border border-purple-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="p-3.5 rounded-2xl bg-[#161311] border border-[#6b5335] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-purple-950/60 border border-purple-600/40 text-purple-300 shrink-0">
+            <div className="p-2.5 rounded-xl bg-[#2a2016] border border-[#8a6d43] text-[#c59b5f] shrink-0">
               <Users className="w-5 h-5" />
             </div>
             <div>
-              <div className="font-bold text-purple-200 text-sm font-cinzel">Thành Viên Giáo Phái — Phân Chia Nhóm</div>
+              <div className="font-bold text-[#efe2c9] text-sm font-cinzel">Thành Viên Giáo Phái — Phân Chia Nhóm</div>
               <div className="text-xs text-slate-400 mt-0.5">Thắng khi toàn bộ phe đối địch bị tiêu diệt</div>
             </div>
           </div>
           <div className="flex items-center gap-2 shrink-0">
-            <span className="text-xs font-bold px-2.5 py-1 rounded-xl bg-purple-950/80 border border-purple-500 text-purple-200">
+            <span className="text-xs font-bold px-2.5 py-1 rounded-xl bg-[#2a2016] border border-[#c59b5f] text-[#efe2c9]">
               Phái A: {groupACount} sống
             </span>
             <span className="text-xs font-bold px-2.5 py-1 rounded-xl bg-amber-950/80 border border-amber-500 text-amber-200">
@@ -2106,7 +2106,7 @@ export default function NightSpecialRolesStep({
           {alivePlayers.map(p => {
             const currentGroup = cultMap[p.id] || p.cultGroup || null;
             return (
-              <div key={p.id} className="p-2.5 rounded-xl border border-slate-800 bg-[#121422] flex flex-col justify-between gap-2">
+              <div key={p.id} className="p-2.5 rounded-xl border border-[#4a392a] bg-[#121422] flex flex-col justify-between gap-2">
                 <div className="truncate">
                   <span className="font-bold text-xs text-slate-200">#{p.id} {p.name}</span>
                   <span className="text-[10px] text-slate-400 block truncate">{getPlayerRole(p)?.name || 'Chưa gán'}</span>
@@ -2120,8 +2120,8 @@ export default function NightSpecialRolesStep({
                     }}
                     className={`py-1 rounded-lg text-[10px] font-bold transition-all cursor-pointer ${
                       currentGroup === 'A'
-                        ? 'bg-purple-600 text-white'
-                        : 'bg-slate-900 text-slate-400 hover:text-slate-200'
+                        ? 'bg-[#332412] text-[#f0d6ab] border border-[#c59b5f]'
+                        : 'bg-[#1a1410] text-slate-400 hover:text-slate-200'
                     }`}
                   >
                     Phái A
@@ -2135,7 +2135,7 @@ export default function NightSpecialRolesStep({
                     className={`py-1 rounded-lg text-[10px] font-bold transition-all cursor-pointer ${
                       currentGroup === 'B'
                         ? 'bg-amber-600 text-white'
-                        : 'bg-slate-900 text-slate-400 hover:text-slate-200'
+                        : 'bg-[#1a1410] text-slate-400 hover:text-slate-200'
                     }`}
                   >
                     Phái B
@@ -2152,13 +2152,13 @@ export default function NightSpecialRolesStep({
   // Giao diện dự phòng tiêu chuẩn cho các vai trò đêm khác
   const assignedHolders = players.filter(p => (p.currentRoleId || p.roleId) === currentRole.id || getPlayerRole(p)?.id === currentRole.id);
   return (
-    <div className="p-4 rounded-2xl bg-[#14121e] border border-purple-500/30 text-purple-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div className="p-4 rounded-2xl bg-[#161311] border border-[#c59b5f]/30 text-[#efe2c9] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div className="flex items-center gap-3">
-        <div className="p-2.5 rounded-xl bg-purple-950/60 border border-purple-600/40 text-purple-300 shrink-0">
+        <div className="p-2.5 rounded-xl bg-[#2a2016] border border-[#8a6d43] text-[#c59b5f] shrink-0">
           <MoonStar className="w-5 h-5" />
         </div>
         <div>
-          <div className="font-bold text-purple-200 text-sm">{currentRole.name}</div>
+          <div className="font-bold text-[#efe2c9] text-sm">{currentRole.name}</div>
           <div className="text-xs text-slate-400 mt-0.5">
             {currentRole.shortDesc || currentRole.gmCall || 'Gọi thức dậy trong đêm theo diễn biến ván đấu.'}
           </div>
@@ -2167,12 +2167,12 @@ export default function NightSpecialRolesStep({
       <div className="flex flex-wrap items-center gap-2">
         {assignedHolders.length > 0 ? (
           assignedHolders.map(h => (
-            <span key={h.id} className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-purple-950/80 border border-purple-600 text-purple-200">
+            <span key={h.id} className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#2a2016] border border-[#c59b5f] text-[#efe2c9]">
               #{h.id} {h.name}
             </span>
           ))
         ) : (
-          <span className="text-xs px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-400">
+          <span className="text-xs px-2.5 py-1 rounded-lg bg-[#1a1410] border border-[#4a392a] text-slate-400">
             Chưa gán vai
           </span>
         )}

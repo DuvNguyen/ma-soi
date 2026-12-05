@@ -33,40 +33,38 @@ export default function PlayerSeatCard({
   // Faction identifier for CSS token mapping
   const faction = isWolf ? 'werewolf' : resolvedRole?.teamCode === '3' ? 'neutral' : 'village';
 
-  // Base card surface and border styles
+  // Base card surface and border styles (Vintage Woodcut Parchment)
   let cardStyles = '';
   if (!isAlive) {
-    cardStyles = 'bg-[var(--color-surface-2)] border-[var(--color-line)] grayscale opacity-50 cursor-not-allowed';
+    cardStyles = 'bg-[#cfc1a5] border-[#3a2e22]/50 text-[#57493a] grayscale opacity-60 cursor-not-allowed';
   } else if (selected) {
     if (variant === 'wolf' || isWolf) {
-      cardStyles = 'bg-rose-950/90 border-rose-500 text-white shadow-[0_0_20px_rgba(225,29,72,0.6)] ring-1 ring-rose-400';
+      cardStyles = 'bg-[#6b141a] border-[#1a1410] text-[#f5e6d3] shadow-[0_3px_0_#1a1410] ring-2 ring-[#1a1410]';
     } else if (variant === 'cupid') {
-      cardStyles = 'bg-pink-950/90 border-pink-500 text-white shadow-[0_0_20px_rgba(236,72,153,0.6)] ring-1 ring-pink-400';
+      cardStyles = 'bg-[#7c1d45] border-[#1a1410] text-[#f5e6d3] shadow-[0_3px_0_#1a1410] ring-2 ring-[#1a1410]';
     } else if (variant === 'protect') {
-      cardStyles = 'bg-teal-950/90 border-teal-500 text-white shadow-[0_0_20px_rgba(20,184,166,0.6)] ring-1 ring-teal-400';
-    } else if (variant === 'seer') {
-      cardStyles = 'bg-purple-950/90 border-purple-500 text-white shadow-[0_0_20px_rgba(168,85,247,0.6)] ring-1 ring-purple-400';
+      cardStyles = 'bg-[#1d4d47] border-[#1a1410] text-[#f5e6d3] shadow-[0_3px_0_#1a1410] ring-2 ring-[#1a1410]';
     } else {
-      cardStyles = 'bg-purple-950/90 border-purple-500 text-white shadow-[0_0_15px_rgba(168,85,247,0.5)] ring-1 ring-purple-400';
+      cardStyles = 'bg-[#1a1410] border-[#1a1410] text-[#efe2c9] shadow-[0_3px_0_#7c5a2b] ring-2 ring-[#c59b5f]';
     }
   } else if (disabled) {
-    cardStyles = 'bg-[var(--color-surface-1)] border-[var(--color-line)] opacity-40 cursor-not-allowed text-slate-500';
+    cardStyles = 'bg-[#d6c7aa] border-[#3a2e22]/40 opacity-45 cursor-not-allowed text-[#5c4e3e]';
   } else if (isWolf && (mode === 'view' || mode === 'vote')) {
-    cardStyles = 'bg-[var(--color-surface-1)] hover:bg-[#1a0a0d] border-rose-900/60 hover:border-rose-500 text-slate-200';
+    cardStyles = 'bg-[#ead2cb] hover:bg-[#e5c2b8] border-[#7c1d23] text-[#2b0b0e] shadow-[0_2px_0_#7c1d23]';
   } else {
-    cardStyles = 'bg-[var(--color-surface-1)] hover:bg-[var(--color-surface-2)] border-[var(--color-line)] hover:border-purple-600/70 text-slate-200';
+    cardStyles = 'bg-[#e7d7b9] hover:bg-[#efe2c9] border-[#1a1410]/85 text-[#1a1410] shadow-[0_2px_0_rgba(26,20,16,0.65)]';
   }
 
   // Headrest indicator bar color
-  let barColor = 'bg-[var(--color-line)]';
+  let barColor = 'bg-[#3a2e22]/40';
   if (!isAlive) {
-    barColor = 'bg-slate-700';
+    barColor = 'bg-[#57493a]/50';
   } else if (selected) {
-    barColor = 'bg-white shadow-sm';
+    barColor = 'bg-[#efe2c9]';
   } else if (isWolf) {
-    barColor = 'bg-[var(--color-wolf)]';
+    barColor = 'bg-[#7c1d23]';
   } else {
-    barColor = 'bg-[var(--color-village)]';
+    barColor = 'bg-[#1a1410]';
   }
 
   // Status icons
@@ -78,7 +76,7 @@ export default function PlayerSeatCard({
       if (variant === 'cupid') return <Heart className="w-3.5 h-3.5 text-pink-400 fill-pink-500 animate-bounce" />;
       if (variant === 'protect') return <Shield className="w-3.5 h-3.5 text-teal-300 fill-teal-400" />;
       if (variant === 'wolf') return <Skull className="w-3.5 h-3.5 text-rose-400 fill-rose-500 animate-pulse" />;
-      if (variant === 'seer') return <Eye className="w-3.5 h-3.5 text-purple-300" />;
+      if (variant === 'seer') return <Eye className="w-3.5 h-3.5 text-[#c59b5f]" />;
       return <Check className="w-3.5 h-3.5 text-emerald-400" />;
     }
     if (isWolf && (mode === 'view' || mode === 'vote')) {
@@ -103,7 +101,7 @@ export default function PlayerSeatCard({
       data-faction={faction}
       aria-pressed={selected}
       aria-label={`Ghế ${p.id}, ${p.name}, ${statusLabel}`}
-      className={`relative p-2 sm:p-2.5 rounded-card border text-left transition-all duration-100 select-none touch-manipulation active:scale-[0.98] cursor-pointer flex flex-col justify-between min-h-[72px] sm:min-h-[84px] overflow-hidden ${cardStyles} ${className}`}
+      className={`grimoire-seat relative p-2 sm:p-2.5 rounded-[4px] border-2 text-left transition-all duration-100 select-none touch-manipulation active:scale-[0.98] cursor-pointer flex flex-col justify-between min-h-[72px] sm:min-h-[84px] overflow-hidden ${cardStyles} ${className}`}
     >
       {/* Top Headrest Indicator Bar */}
       <div className={`w-6 sm:w-8 h-0.5 sm:h-1 rounded-full mb-1 shrink-0 ${barColor}`} />
@@ -112,12 +110,12 @@ export default function PlayerSeatCard({
       <div className="flex items-center justify-between w-full shrink-0 gap-1">
         <div className="flex items-center gap-1 min-w-0">
           <span className={`font-mono font-bold text-caption ${
-            !isAlive ? 'line-through text-slate-400' : selected ? 'text-white font-black' : isWolf ? 'text-rose-300' : 'text-purple-300'
+            !isAlive ? 'line-through text-[#57493a]' : selected ? 'text-[#efe2c9] font-black' : isWolf ? 'text-[#7c1d23]' : 'text-[#3a2e22]'
           }`}>
             #{p.id < 10 ? `0${p.id}` : p.id}
           </span>
-          {p.isSheriff && <Star className="w-3 h-3 text-amber-400 fill-amber-400 shrink-0" title="Cảnh Sát Trưởng (x2 phiếu)" />}
-          {partner && <Heart className="w-3 h-3 text-pink-400 fill-pink-500 shrink-0" title="Người yêu" />}
+          {p.isSheriff && <Star className="w-3 h-3 text-[#9a6b21] fill-[#c59b5f] shrink-0" title="Cảnh Sát Trưởng (x2 phiếu)" />}
+          {partner && <Heart className="w-3 h-3 text-[#9d174d] fill-[#be185d] shrink-0" title="Người yêu" />}
           {p.isHypnotized && <span className="text-[10px] select-none" title="Bị thôi miên">🎵</span>}
           {p.poisonedByRustySword && <span className="text-[10px] select-none" title="Nhiễm gỉ sét">🗡️</span>}
         </div>
@@ -128,13 +126,24 @@ export default function PlayerSeatCard({
         </div>
       </div>
 
-      {/* Center: Player Name + Optional Tiny Avatar */}
+      {/* Center: Player Name + Role Avatar or Face-down Card Back */}
       <div className="flex items-center gap-1.5 w-full my-1 min-w-0">
-        {showAvatar && resolvedRole && (
-          <RoleAvatar role={resolvedRole} size="sm" dead={!isAlive} className="w-5 h-5 rounded-md shrink-0" />
+        {showAvatar && (
+          resolvedRole ? (
+            <RoleAvatar role={resolvedRole} size="sm" dead={!isAlive} className="w-5 h-5 rounded-[3px] border border-[#1a1410]/40 shrink-0" />
+          ) : (
+            <img
+              src="/card-back.jpg"
+              alt="Chưa lộ vai"
+              width="16"
+              height="20"
+              loading="lazy"
+              className={`w-4 h-5 rounded-[2px] object-cover border border-[#1a1410]/60 shrink-0 ${!isAlive ? 'grayscale opacity-60' : ''}`}
+            />
+          )
         )}
-        <div className={`text-body font-semibold truncate flex-1 ${
-          !isAlive ? 'line-through text-slate-400' : selected ? 'text-white font-bold' : isWolf ? 'text-rose-100 font-bold' : 'text-slate-100'
+        <div className={`text-body font-bold flex-1 min-w-0 ${mode === 'view' ? 'wrap-anywhere' : 'truncate'} ${
+          !isAlive ? 'line-through text-[#57493a]' : selected ? 'text-[#efe2c9]' : isWolf ? 'text-[#4a0e13]' : 'text-[#1a1410]'
         }`}>
           {p.name}
         </div>
@@ -145,11 +154,11 @@ export default function PlayerSeatCard({
         {subtext !== null ? (
           <div className="truncate">{subtext}</div>
         ) : showRole ? (
-          <span className={`truncate block ${!isAlive ? 'text-slate-400' : 'text-slate-400'}`}>
+          <span className={`truncate block font-medium ${!isAlive ? 'text-[#57493a]' : selected ? 'text-[#d9c5a0]' : 'text-[#4a392a]'}`}>
             {resolvedRole?.name || (!isAlive ? 'Tử trận' : disabled ? 'Bị cấm' : 'Chưa lộ vai')}
           </span>
         ) : !isAlive ? (
-          <span className="text-rose-400/90 font-medium">Tử trận</span>
+          <span className="text-[#7c1d23] font-bold">Tử trận</span>
         ) : null}
       </div>
     </button>

@@ -10,7 +10,7 @@ export default function NightStickyFooter({
   onNextStep
 }) {
   return (
-    <div className="sticky bottom-0 z-30 -mx-4 -mb-4 sm:-mx-6 sm:-mb-6 p-2.5 sm:p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] bg-[#0a0c16]/95 backdrop-blur-md border-t border-purple-900/80 shadow-[0_-8px_25px_rgba(0,0,0,0.8)] flex items-center justify-between gap-2">
+    <div className="sticky bottom-0 z-30 -mx-4 -mb-4 sm:-mx-6 sm:-mb-6 p-2.5 sm:p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] bg-[#12100e]/95 backdrop-blur-md border-t-2 border-[#8a6d43]/70 shadow-[0_-6px_20px_rgba(0,0,0,0.85)] flex items-center justify-between gap-2">
       <GothicButton
         variant="secondary"
         size="md"

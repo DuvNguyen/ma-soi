@@ -52,14 +52,14 @@ export default function GothicDialog({
       case 'info':
         return {
           icon: ShieldAlert,
-          iconColor: 'text-purple-400',
-          titleColor: 'text-purple-200'
+          iconColor: 'text-[#c59b5f]',
+          titleColor: 'text-[#e8cfa8]'
         };
       case 'cyan':
         return {
           icon: ShieldAlert,
-          iconColor: 'text-cyan-400',
-          titleColor: 'text-cyan-200'
+          iconColor: 'text-[#c59b5f]',
+          titleColor: 'text-[#e8cfa8]'
         };
       case 'blood':
       default:
@@ -87,7 +87,7 @@ export default function GothicDialog({
     >
       <div className="space-y-5 relative">
         {/* Message Content with Internal Wolf Glow */}
-        <div className="relative p-4 rounded-2xl bg-black/70 border border-rose-950/90 text-sm leading-relaxed text-slate-200 whitespace-pre-line shadow-inner overflow-hidden">
+        <div className="relative p-4 rounded-[3px] bg-[#14110f] border border-[#6b5335]/60 text-sm leading-relaxed text-[#e6d5b8] whitespace-pre-line shadow-inner overflow-hidden">
           {/* Subtle Wolf Head Watermark behind text */}
           <div className="absolute -bottom-6 -right-6 opacity-[0.12] pointer-events-none select-none">
             <WolfHead size={140} eyeGlow={true} />

@@ -310,7 +310,7 @@ export default function DeckTemplateModal({
                 <h3 className="font-bold text-base text-slate-200 flex items-center gap-2">
                   {editingTemplateId ? (
                     <>
-                      <Edit3 className="w-4 h-4 text-purple-400" />
+                      <Edit3 className="w-4 h-4 text-[#c59b5f]" />
                       Chỉnh Sửa Bộ Bài Template
                     </>
                   ) : (
@@ -343,7 +343,7 @@ export default function DeckTemplateModal({
                     placeholder="VD: Bàn 14 người (4 Dân, 2 Sói, 1 Sói nguyền...)"
                     value={newTemplateName}
                     onChange={(e) => setNewTemplateName(e.target.value)}
-                    className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-rose-500"
+                    className="w-full bg-[#1a1410] border border-slate-800 rounded-xl px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-rose-500"
                   />
                 </div>
                 <div>
@@ -355,13 +355,13 @@ export default function DeckTemplateModal({
                     placeholder="VD: Nhóm thứ 7, nhiều vai trò kịch tính"
                     value={newTemplateDesc}
                     onChange={(e) => setNewTemplateDesc(e.target.value)}
-                    className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-rose-500"
+                    className="w-full bg-[#1a1410] border border-slate-800 rounded-xl px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-rose-500"
                   />
                 </div>
               </div>
 
               {/* Total counter banner */}
-              <div className="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-center justify-between">
+              <div className="p-3.5 rounded-2xl bg-[#1a1410] border border-slate-800 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
                     Tổng số lá bài đã chọn:
@@ -390,7 +390,7 @@ export default function DeckTemplateModal({
                       value={roleSearchQuery}
                       onChange={(e) => setRoleSearchQuery(e.target.value)}
                       placeholder="Tìm vai..."
-                      className="w-28 sm:w-36 text-xs py-0.5 pl-6 pr-2 rounded-lg bg-slate-900/90 border border-slate-700 text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-purple-500"
+                      className="w-28 sm:w-36 text-xs py-0.5 pl-6 pr-2 rounded-lg bg-[#1a1410] border border-slate-700 text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-[#c59b5f]"
                     />
                   </div>
                 </div>
@@ -408,7 +408,7 @@ export default function DeckTemplateModal({
                             ? isWolf
                               ? 'bg-rose-950/40 border-rose-800/80 text-rose-100'
                               : 'bg-blue-950/40 border-blue-800/80 text-blue-100'
-                            : 'bg-slate-900/40 border-slate-800/60 text-slate-400'
+                            : 'bg-[#1a1410] border-slate-800/60 text-slate-400'
                         }`}
                       >
                         <div className="flex items-center gap-2 truncate pr-2">
@@ -430,7 +430,7 @@ export default function DeckTemplateModal({
                         </div>
 
                         {/* +/- counter */}
-                        <div className="flex items-center gap-1 shrink-0 bg-slate-950/80 p-0.5 rounded-lg border border-slate-800">
+                        <div className="flex items-center gap-1 shrink-0 bg-[#161311] p-0.5 rounded-lg border border-slate-800">
                           <IconButton
                             icon={Minus}
                             label={`Giảm số lượng ${role.name}`}
@@ -455,7 +455,7 @@ export default function DeckTemplateModal({
               </div>
 
               {/* Player Names Input Section */}
-              <div className="p-3.5 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-2">
+              <div className="p-3.5 rounded-2xl bg-[#1a1410] border border-slate-800 space-y-2">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
                     <label className="text-xs font-bold uppercase tracking-wider text-slate-300 block">
@@ -485,7 +485,7 @@ export default function DeckTemplateModal({
                   value={customNamesText}
                   onChange={(e) => setCustomNamesText(e.target.value)}
                   placeholder="Nhập tên người chơi (mỗi người 1 dòng hoặc cách nhau dấu phẩy)... Nếu để trống sẽ tự động dùng danh sách tên chuẩn tiếng Việt."
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-slate-200 focus:outline-none focus:border-purple-500 font-mono"
+                  className="w-full bg-[#161311] border border-slate-800 rounded-xl p-2.5 text-xs text-slate-200 focus:outline-none focus:border-[#c59b5f] font-mono"
                 />
               </div>
 
@@ -528,7 +528,7 @@ export default function DeckTemplateModal({
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Tìm bộ bài..."
-                      className="w-32 sm:w-44 text-xs py-1 pl-7 pr-2 rounded-lg bg-slate-900/90 border border-slate-700 text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-rose-500"
+                      className="w-32 sm:w-44 text-xs py-1 pl-7 pr-2 rounded-lg bg-[#1a1410] border border-slate-700 text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-rose-500"
                     />
                   </div>
                   <span className="text-xs text-amber-400 font-semibold whitespace-nowrap">
@@ -557,7 +557,7 @@ export default function DeckTemplateModal({
                     return (
                       <div
                         key={tpl.id}
-                        className="p-4 rounded-2xl bg-[#141624] border border-slate-800 hover:border-slate-700 transition-all flex flex-col justify-between shadow-lg group"
+                        className="p-4 rounded-2xl bg-[#161311] border border-slate-800 hover:border-slate-700 transition-all flex flex-col justify-between shadow-lg group"
                       >
                         <div>
                           <div className="flex items-start justify-between gap-2 mb-2">
@@ -588,7 +588,7 @@ export default function DeckTemplateModal({
                             <span className="text-slate-600">•</span>
                             <span className="text-blue-400">👨‍🌾 {villagers} Dân</span>
                             <span className="text-slate-600">•</span>
-                            <span className="text-purple-400">✨ {tpl.playerCount - wolfs - villagers} Đặc biệt</span>
+                            <span className="text-[#c59b5f]">✨ {tpl.playerCount - wolfs - villagers} Đặc biệt</span>
                           </div>
 
                           {/* Group duplicate roles: hiển thị Dân Làng x4 thay vì lặp lại 4 lần */}
@@ -622,7 +622,7 @@ export default function DeckTemplateModal({
                                         ? 'bg-rose-950/80 border-rose-800 text-rose-300'
                                         : item.teamCode === '3'
                                         ? 'bg-amber-950/70 border-amber-800 text-amber-200'
-                                        : 'bg-slate-900 border-slate-800 text-slate-300'
+                                        : 'bg-[#1a1410] border-slate-800 text-slate-300'
                                     }`}
                                   >
                                     <span>{item.name}</span>
@@ -639,7 +639,7 @@ export default function DeckTemplateModal({
                         </div>
 
                         {/* Actions */}
-                        <div className="mt-4 pt-3 border-t border-purple-950/60 flex items-center justify-between">
+                        <div className="mt-4 pt-3 border-t border-[#4a392a] flex items-center justify-between">
                           <div className="flex items-center gap-3">
                             <button
                               type="button"
@@ -667,7 +667,7 @@ export default function DeckTemplateModal({
                             <button
                               type="button"
                               onClick={(e) => handleStartEditTemplate(tpl, e)}
-                              className="hit-44 text-xs text-purple-400 hover:text-purple-300 flex items-center gap-1 transition-colors cursor-pointer"
+                              className="hit-44 text-xs text-[#c59b5f] hover:text-[#c59b5f] flex items-center gap-1 transition-colors cursor-pointer"
                               title="Chỉnh sửa cấu hình bộ bài này"
                             >
                               <Edit3 className="w-3.5 h-3.5" />

@@ -134,7 +134,7 @@ export default function MatchHistoryModal({ isOpen, onClose }) {
       return <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-950 text-rose-300 border border-rose-600">🔴 Phe Ma Sói Thắng</span>;
     }
     if (raw === '3' || raw.includes('THIRD') || raw.includes('PIPER') || raw.includes('LOVER') || raw.includes('THỨ BA')) {
-      return <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-purple-950 text-purple-300 border border-purple-500">🟣 Phe Thứ Ba Thắng</span>;
+      return <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-[#2a2016] text-[#c59b5f] border border-[#c59b5f]">🟣 Phe Thứ Ba Thắng</span>;
     }
     if (desc) {
       const d = String(desc).toLowerCase();
@@ -145,7 +145,7 @@ export default function MatchHistoryModal({ isOpen, onClose }) {
         return <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-950 text-blue-300 border border-blue-600">🔵 Phe Dân Làng Thắng</span>;
       }
       if (d.includes('thổi sáo') || d.includes('cặp đôi') || d.includes('thằng ngốc')) {
-        return <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-purple-950 text-purple-300 border border-purple-500">🟣 Phe Thứ Ba Thắng</span>;
+        return <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-[#2a2016] text-[#c59b5f] border border-[#c59b5f]">🟣 Phe Thứ Ba Thắng</span>;
       }
     }
     return <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-slate-800 text-slate-300">Chưa Hoàn Thành</span>;
@@ -165,7 +165,7 @@ export default function MatchHistoryModal({ isOpen, onClose }) {
     if (t.includes('SHERIFF') || t.includes('TRƯỞNG') || t.includes('LYNCH') || t.includes('XỬ TỬ') || t.includes('THỢ SĂN') || t.includes('KHIÊU CHIẾN') || t.includes('THẦN TƯỢNG')) {
       return 'bg-amber-950/80 text-amber-300 border-amber-700/60';
     }
-    return 'bg-purple-950/80 text-purple-300 border-purple-700/60';
+    return 'bg-[#2a2016] text-[#c59b5f] border-[#8a6d43]/60';
   };
 
   return (
@@ -182,7 +182,7 @@ export default function MatchHistoryModal({ isOpen, onClose }) {
         {/* Modal Header */}
         <div className="p-4 sm:p-5 border-b border-rose-950/80 flex items-center justify-between bg-gradient-to-r from-rose-950/40 via-transparent to-transparent">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-purple-900/50 border border-purple-500/60 flex items-center justify-center text-purple-200 shadow-md shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-[#332412] border border-[#c59b5f] flex items-center justify-center text-[#efe2c9] shadow-md shrink-0">
               <Trophy className="w-5 h-5 text-amber-400" />
             </div>
             <div>
@@ -219,7 +219,7 @@ export default function MatchHistoryModal({ isOpen, onClose }) {
 
           {isLoading ? (
             <div className="p-12 text-center text-slate-400 text-sm">
-              <RefreshCw className="w-6 h-6 animate-spin mx-auto mb-2 text-purple-400" />
+              <RefreshCw className="w-6 h-6 animate-spin mx-auto mb-2 text-[#c59b5f]" />
               Đang tải lịch sử đấu...
             </div>
           ) : errorMessage && matches.length === 0 ? (
@@ -243,7 +243,7 @@ export default function MatchHistoryModal({ isOpen, onClose }) {
                   <div
                     key={m.id}
                     onClick={() => handleOpenDetail(m)}
-                    className="p-4 rounded-2xl bg-[#141624] border border-slate-800 hover:border-rose-600/80 transition-all cursor-pointer flex flex-col justify-between shadow-lg group hover:scale-[1.01]"
+                    className="p-4 rounded-2xl bg-[#161311] border border-slate-800 hover:border-rose-600/80 transition-all cursor-pointer flex flex-col justify-between shadow-lg group hover:scale-[1.01]"
                   >
                     <div>
                       <div className="flex items-start justify-between gap-2 mb-2">
@@ -261,16 +261,16 @@ export default function MatchHistoryModal({ isOpen, onClose }) {
 
                       <div className="flex items-center justify-between text-xs text-slate-400 mb-2">
                         <span className="flex items-center gap-1">
-                          <Users className="w-3.5 h-3.5 text-purple-400" /> {m.playerCount} người
+                          <Users className="w-3.5 h-3.5 text-[#c59b5f]" /> {m.playerCount} người
                         </span>
                         <span className="flex items-center gap-1">
-                          <Moon className="w-3.5 h-3.5 text-indigo-400" /> {m.totalRounds || m.roundNumber || 1} vòng
+                          <Moon className="w-3.5 h-3.5 text-[#c59b5f]" /> {m.totalRounds || m.roundNumber || 1} vòng
                         </span>
                         <span className="text-[11px] text-slate-500">{formattedDate}</span>
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between pt-2.5 border-t border-purple-950/60 text-xs">
+                    <div className="flex items-center justify-between pt-2.5 border-t border-[#4a392a] text-xs">
                       <div className="text-[11px]">
                         {m.cupidPair && m.cupidPair.length === 2 ? (
                           <span className="text-pink-300 flex items-center gap-1">
@@ -304,7 +304,7 @@ export default function MatchHistoryModal({ isOpen, onClose }) {
         </div>
 
         {/* Modal Footer */}
-        <div className="p-3 sm:p-4 border-t border-purple-950 bg-[#0d0e19] flex justify-end">
+        <div className="p-3 sm:p-4 border-t border-[#4a392a] bg-[#161311] flex justify-end">
           <GothicButton variant="dark" size="sm" onClick={onClose}>
             Đóng Cửa Sổ
           </GothicButton>
@@ -351,11 +351,11 @@ export default function MatchHistoryModal({ isOpen, onClose }) {
             {/* Modal Body */}
             <div className="flex-1 overflow-y-auto p-4 sm:p-5 custom-scrollbar space-y-4">
               {/* Winner Banner */}
-              <div className="p-3.5 rounded-2xl bg-gradient-to-r from-purple-950/70 to-[#121422] border border-purple-800/80 shadow-md">
+              <div className="p-3.5 rounded-2xl bg-[#1e1813] border border-[#6b5335] shadow-md">
                 <p className="text-xs sm:text-sm text-emerald-300 font-bold mb-2">
                   {selectedMatch.winnerDescription || selectedMatch.winnerDesc || 'Ván đấu đã kết thúc.'}
                 </p>
-                <div className="grid grid-cols-3 gap-2 text-xs text-slate-300 pt-2 border-t border-purple-900/60">
+                <div className="grid grid-cols-3 gap-2 text-xs text-slate-300 pt-2 border-t border-[#6b5335]">
                   <div>Sĩ số: <strong>{selectedMatch.playerCount} người</strong></div>
                   <div>
                     Số vòng: <strong>{selectedMatch.totalRounds || selectedMatch.roundNumber || 1} vòng</strong>
@@ -372,7 +372,7 @@ export default function MatchHistoryModal({ isOpen, onClose }) {
               {/* Players Snapshot Grid */}
               <div>
                 <h5 className="font-bold text-xs uppercase tracking-wider text-slate-300 mb-2 flex items-center gap-1.5 font-cinzel">
-                  <Users className="w-3.5 h-3.5 text-purple-400" />
+                  <Users className="w-3.5 h-3.5 text-[#c59b5f]" />
                   Danh Sách Người Chơi Lúc Kết Thúc Ván:
                 </h5>
 
@@ -385,7 +385,7 @@ export default function MatchHistoryModal({ isOpen, onClose }) {
                           key={p.id}
                           className={`p-2.5 rounded-xl border text-xs flex flex-col justify-between ${
                             p.isAlive
-                              ? 'bg-[#101322] border-slate-800 text-slate-200'
+                              ? 'bg-[#161311] border-slate-800 text-slate-200'
                               : 'bg-black/50 border-rose-950 text-slate-500 line-through'
                           }`}
                         >
@@ -406,7 +406,7 @@ export default function MatchHistoryModal({ isOpen, onClose }) {
                     })}
                   </div>
                 ) : (
-                  <div className="p-3.5 rounded-xl bg-slate-900/50 border border-slate-800 text-xs text-slate-400 text-center">
+                  <div className="p-3.5 rounded-xl bg-[#1a1410] border border-slate-800 text-xs text-slate-400 text-center">
                     Bản ghi lịch sử này chưa lưu danh sách chi tiết người chơi.
                   </div>
                 )}
@@ -464,7 +464,7 @@ export default function MatchHistoryModal({ isOpen, onClose }) {
 
                 return (
                   <div className="space-y-3 pt-2">
-                    <div className="flex items-center justify-between border-b border-purple-900/60 pb-1.5">
+                    <div className="flex items-center justify-between border-b border-[#6b5335] pb-1.5">
                       <h5 className="font-bold text-xs uppercase tracking-wider text-amber-200 font-cinzel flex items-center gap-2">
                         <span>📖</span>
                         QUYỂN NHẬT KÝ VÁN ĐẤU (DIARY CHRONICLES):
@@ -485,7 +485,7 @@ export default function MatchHistoryModal({ isOpen, onClose }) {
                             className={`p-3 rounded-2xl border transition-all ${
                               isDay
                                 ? 'bg-gradient-to-r from-[#201507]/70 to-[#120c04]/70 border-amber-700/60 shadow-sm'
-                                : 'bg-gradient-to-r from-[#170a2a]/70 to-[#0e061a]/70 border-purple-800/60 shadow-sm'
+                                : 'bg-gradient-to-r from-[#170a2a]/70 to-[#0e061a]/70 border-[#6b5335] shadow-sm'
                             }`}
                           >
                             <div className="flex items-center gap-2 mb-2 pb-1.5 border-b border-white/10">
@@ -494,12 +494,12 @@ export default function MatchHistoryModal({ isOpen, onClose }) {
                                   <Sun className="w-3.5 h-3.5" />
                                 </div>
                               ) : (
-                                <div className="w-6 h-6 rounded-lg bg-purple-950 border border-purple-500/80 flex items-center justify-center text-purple-300 shadow-sm">
+                                <div className="w-6 h-6 rounded-lg bg-[#2a2016] border border-[#c59b5f] flex items-center justify-center text-[#c59b5f] shadow-sm">
                                   <Moon className="w-3.5 h-3.5 fill-current" />
                                 </div>
                               )}
                               <span className={`font-cinzel font-black text-xs tracking-wide ${
-                                isDay ? 'text-amber-200' : 'text-purple-200'
+                                isDay ? 'text-amber-200' : 'text-[#efe2c9]'
                               }`}>
                                 {chapter.phase || (isDay ? `Ban Ngày ${chapter.round || cIdx + 1}` : `Ban Đêm ${chapter.round || cIdx + 1}`)}
                               </span>
@@ -530,7 +530,7 @@ export default function MatchHistoryModal({ isOpen, onClose }) {
                               <div className="space-y-1.5 pl-2 text-xs">
                                 {logsList.map((log, lIdx) => (
                                   <div key={lIdx} className="flex items-start gap-2 text-slate-300">
-                                    <span className={`text-[10px] mt-0.5 shrink-0 ${isDay ? 'text-amber-400 font-bold' : 'text-purple-400 font-bold'}`}>
+                                    <span className={`text-[10px] mt-0.5 shrink-0 ${isDay ? 'text-amber-400 font-bold' : 'text-[#c59b5f] font-bold'}`}>
                                       ✦
                                     </span>
                                     <span className="leading-relaxed">
@@ -550,7 +550,7 @@ export default function MatchHistoryModal({ isOpen, onClose }) {
             </div>
 
             {/* Modal Footer */}
-            <div className="p-3 sm:p-4 border-t border-rose-950/80 bg-[#0d0205] flex justify-between items-center">
+            <div className="p-3 sm:p-4 border-t border-rose-950/80 bg-[#161311] flex justify-between items-center">
               <button
                 type="button"
                 onClick={() => setIsDetailOpen(false)}

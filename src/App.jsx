@@ -2941,78 +2941,42 @@ export default function App() {
   const isDayTime = activeTab === 'day' || (!isNight && activeTab === 'table');
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#07080d] text-slate-100 flex flex-col font-sans selection:bg-purple-900 selection:text-white relative">
-      {/* Dynamic Day/Night Gothic Background Artwork */}
-      <div
-        aria-hidden="true"
-        className="fixed inset-0 pointer-events-none z-0 overflow-hidden flex items-center justify-center select-none"
-      >
-        {/* Day Background - Hình 2 (Mặt trời vàng xoắn ốc) */}
-        <div
-          className={`absolute inset-0 bg-center bg-no-repeat bg-contain sm:bg-cover transition-opacity duration-1000 ease-in-out ${
-            isDayTime ? 'opacity-45 sm:opacity-55' : 'opacity-0'
-          }`}
-          style={{
-            backgroundImage: "url('/bg-day-sun.jpg')"
-          }}
-        />
-
-        {/* Night Background - Hình 3 (Mặt trăng bạc xoắn ốc) */}
-        <div
-          className={`absolute inset-0 bg-center bg-no-repeat bg-contain sm:bg-cover transition-opacity duration-1000 ease-in-out ${
-            !isDayTime ? 'opacity-40 sm:opacity-50' : 'opacity-0'
-          }`}
-          style={{
-            backgroundImage: "url('/bg-night-moon.jpg')"
-          }}
-        />
-
-        {/* Subtle Dark Vignette Gradients for High Readability & Artwork Visibility */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#07080d]/50 via-transparent to-[#07080d]/65 pointer-events-none" />
-      </div>
-
-      {/* Top Navigation Bar - Consistent Gothic Dark & Mobile One-Screen */}
-      <header className="sticky top-0 z-40 bg-[#0c0d16]/90 backdrop-blur-md border-b border-purple-950/80 px-2 sm:px-4 py-1.5 sm:py-2 ios-safe-top shadow-[0_4px_25px_rgba(0,0,0,0.8)]">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-1 sm:gap-2">
+    <div className="grimoire-app min-h-screen w-full max-w-full text-ink flex flex-col font-sans selection:bg-[#4a1016] selection:text-ink relative" data-phase={isDayTime ? 'day' : 'night'}>
+      {/* Top Navigation Bar - Occult Grimoire */}
+      <header className="grimoire-masthead sticky top-0 z-40 px-2 sm:px-4 py-1.5 sm:py-2 ios-safe-top">
+        <div className="grimoire-masthead-row max-w-7xl mx-auto flex items-center justify-between gap-x-2 gap-y-1">
           {/* Brand & Mini Status */}
-          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-gradient-to-br from-purple-800 to-rose-900 border border-purple-600/60 flex items-center justify-center font-cinzel font-black text-white text-base shadow-[0_0_12px_rgba(147,51,234,0.4)] shrink-0">
-              <WolfIcon className="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5 text-rose-200" />
+          <div className="flex items-center gap-2 min-w-0">
+            <div className="grimoire-crest w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center shrink-0">
+              <WolfIcon className="w-5 h-5 sm:w-6 sm:h-6" alt="" />
             </div>
             <div className="min-w-0">
-              <div className="flex items-center gap-1 sm:gap-1.5">
-                <h1 className="font-display font-bold text-title tracking-wider text-slate-100 leading-tight truncate">
-                  QUẢN TRÒ MA SÓI
-                </h1>
-                {neonStatus.ok && (
-                  <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" title="Đã kết nối máy chủ" aria-label="Đã kết nối máy chủ"></span>
-                )}
-              </div>
-              <div className="text-caption text-purple-300/70 font-medium hidden sm:block">
-                {players.length} người chơi • Kịch bản đêm lần lượt
-              </div>
+              <h1 className="grimoire-wordmark font-display font-bold whitespace-nowrap leading-tight">
+                <span className="hidden sm:inline">Quản Trò </span>Ma Sói
+              </h1>
             </div>
           </div>
 
           {/* Quick Actions & Modals Triggers */}
           <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
-            {/* RESET GAME BUTTON (Visually separated from Setup group to prevent accidental taps) */}
-            <div className="mr-0.5 sm:mr-1 pr-1 sm:pr-1.5 border-r border-purple-950/60">
+            {/* RESET GAME BUTTON */}
+            <div className="mr-0.5 sm:mr-1 pr-1 sm:pr-1.5 border-r border-[#2d2629]">
               <GothicButton
                 type="button"
                 variant="danger"
                 size="sm"
                 onClick={handleResetGame}
                 icon={RefreshCw}
-                title="Khởi động ván chơi mới"
+                aria-label="Ván mới"
+                title="Ván mới"
                 className="px-2 sm:px-2.5"
               >
                 <span className="hidden sm:inline">Ván Mới</span>
               </GothicButton>
             </div>
 
-            {/* Unified Setup Group: Thiết Lập Ván Chơi (Tích hợp Người Chơi + Bộ Bài) */}
-            <div className="flex items-center gap-0.5 bg-[var(--color-surface-1)] p-0.5 rounded-control border border-purple-950/80 shrink-0">
+            {/* Unified Setup Group */}
+            <div className="grimoire-toolbar flex items-center gap-0.5 p-0.5 shrink-0">
               <GothicButton
                 type="button"
                 variant="primary"
@@ -3022,7 +2986,7 @@ export default function App() {
                   setIsSetupOpen(true);
                 }}
                 icon={SlidersHorizontal}
-                title="Thiết lập phòng chơi: Tùy chỉnh danh sách người chơi & bộ bài đồng bộ"
+                title="Thiết lập ván"
                 className="px-2 sm:px-2.5"
               >
                 <span className="hidden sm:inline">Thiết Lập Ván</span>
@@ -3057,7 +3021,7 @@ export default function App() {
             </div>
 
             {/* Tools Group: Cài Đặt, Lịch Sử, Thư Viện */}
-            <div className="flex items-center gap-0.5 bg-[var(--color-surface-1)] p-0.5 rounded-control border border-[var(--color-line)] shrink-0">
+            <div className="grimoire-toolbar flex items-center gap-0.5 p-0.5 shrink-0">
               {/* Test Mode Badge Alert */}
               {isTestMode && (
                 <button
@@ -3099,20 +3063,17 @@ export default function App() {
           </div>
         </div>
 
-        {/* Row 2: Unified Segmented Tabs & Live Game Stats (STRICTLY ONE ROW, NO WRAP) */}
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-1 sm:gap-2 mt-1 sm:mt-1.5 pt-1 sm:pt-1.5 border-t border-purple-950/50">
-          {/* Left: Tab Switcher (Unified 28px/32px height) */}
-          <div className="flex items-center gap-0.5 sm:gap-1 bg-[#0a0c16] p-0.5 rounded-lg sm:rounded-xl border border-purple-950/80 shrink-0">
+        {/* Row 2: Unified Segmented Tabs & Live Game Stats */}
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-1 sm:gap-2 mt-1.5 pt-1.5 border-t border-[#675039]/45">
+          {/* Left: Tab Switcher */}
+          <nav aria-label="Màn chơi" className="grimoire-toolbar flex items-center gap-0.5 sm:gap-1 p-0.5 shrink-0">
             <button
               type="button"
               onClick={() => handleTabSwitch(isNight ? 'night' : 'day')}
-              className={`h-7 sm:h-8 px-2 sm:px-3 rounded-md sm:rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 border cursor-pointer ${
-                activeTab === 'night' || activeTab === 'day'
-                  ? 'bg-gradient-to-r from-purple-900 to-[#2c084d] border-purple-500 text-white shadow-md'
-                  : 'border-transparent text-slate-400 hover:text-slate-200'
-              }`}
+              aria-pressed={activeTab === 'night' || activeTab === 'day'}
+              className="grimoire-tab flex items-center gap-1.5 px-2 sm:px-3 text-xs font-bold cursor-pointer"
             >
-              {isNight ? <Moon className="w-3.5 h-3.5 fill-purple-400 text-purple-400 shrink-0" /> : <Sun className="w-3.5 h-3.5 fill-amber-400 text-amber-400 shrink-0" />}
+              {isNight ? <Moon className="w-3.5 h-3.5 text-[#c59b5f] shrink-0" /> : <Sun className="w-3.5 h-3.5 text-[#c59b5f] shrink-0" />}
               <span>
                 <span className="sm:hidden">{isNight ? `Đêm ${roundNumber}` : `Ngày ${roundNumber}`}</span>
                 <span className="hidden sm:inline">{isNight ? `Kịch Bản Đêm ${roundNumber}` : `Ban Ngày ${roundNumber}`}</span>
@@ -3122,60 +3083,64 @@ export default function App() {
             <button
               type="button"
               onClick={() => handleTabSwitch('table')}
-              className={`h-7 sm:h-8 px-2 sm:px-3 rounded-md sm:rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 border cursor-pointer ${
-                activeTab === 'table'
-                  ? 'bg-gradient-to-r from-purple-900 to-[#2c084d] border-purple-500 text-white shadow-md'
-                  : 'border-transparent text-slate-400 hover:text-slate-200'
-              }`}
+              aria-pressed={activeTab === 'table'}
+              className="grimoire-tab flex items-center gap-1.5 px-2 sm:px-3 text-xs font-bold cursor-pointer"
             >
-              <Users className="w-3.5 h-3.5 text-slate-300 shrink-0" />
+              <Users className="w-3.5 h-3.5 text-[#c59b5f] shrink-0" />
               <span>
                 <span className="sm:hidden">Sơ Đồ</span>
                 <span className="hidden sm:inline">Sơ Đồ Bàn</span>
               </span>
             </button>
-          </div>
+          </nav>
 
-          {/* Right: Unified Live Game Stats (Matching height, strictly one line) */}
+          {/* Right: Unified Live Game Stats (Occult Grimoire) */}
           <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
-            {/* Werewolf count out of total alive */}
+            {/* Werewolf count */}
             <div 
-              className="h-7 sm:h-8 px-2 sm:px-2.5 rounded-lg sm:rounded-xl bg-gradient-to-r from-[#240609] to-[#160204] border border-rose-600/80 text-rose-200 text-xs font-black flex items-center gap-1 shadow-[0_0_10px_rgba(225,29,72,0.3)] shrink-0"
+              className="h-7 sm:h-8 px-2 sm:px-2.5 rounded-[4px] bg-[#24070a] border border-[#8b1e24] text-[#f5c2c7] text-xs font-black flex items-center gap-1 shrink-0"
               title={`Số Ma Sói còn sống: ${aliveWolves} / ${totalWolvesInGame} Sói`}
             >
-              <WolfIcon className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+              <WolfIcon className="w-3.5 h-3.5 text-[#d94854] shrink-0" />
               <span>{aliveWolves}/{totalWolvesInGame}</span>
-              <span className="hidden sm:inline text-rose-300 font-semibold ml-0.5">Sói</span>
+              <span className="hidden sm:inline text-[#f3b5bc] font-semibold ml-0.5">Sói</span>
             </div>
 
             {/* Villagers alive */}
             <div 
-              className="h-7 sm:h-8 px-2 sm:px-2.5 rounded-lg sm:rounded-xl bg-[#09152a] border border-blue-700/80 text-blue-200 text-xs font-bold flex items-center gap-1 shrink-0"
+              className="h-7 sm:h-8 px-2 sm:px-2.5 rounded-[4px] bg-[#1a1510] border border-[#8a6d43]/70 text-[#e8d8be] text-xs font-bold flex items-center gap-1 shrink-0"
               title="Số Dân Làng còn sống"
             >
-              <span>👨‍🌾 {aliveVillagers}</span>
-              <span className="hidden sm:inline text-blue-300 ml-0.5">Dân</span>
+              <span>{aliveVillagers}</span>
+              <span className="text-[#c59b5f] ml-0.5">Dân</span>
             </div>
 
-            {/* Dead Players (Clickable to view who are they and when) */}
+            {/* Dead Players */}
             <button
               type="button"
               onClick={() => setIsCemeteryOpen(true)}
-              className="h-7 sm:h-8 px-2 sm:px-2.5 rounded-lg sm:rounded-xl bg-[#1b0826] hover:bg-[#280c38] border border-purple-700/80 hover:border-purple-400 text-purple-200 text-xs font-bold flex items-center gap-1 cursor-pointer transition-all shadow-sm shrink-0"
+              className="min-h-9 px-2 sm:px-2.5 rounded-[4px] bg-[#161314] hover:bg-[#221c1e] border border-[#4a3f44] hover:border-[#8a6d43] text-[#cfc6ba] text-xs font-bold flex items-center gap-1 cursor-pointer transition-all shrink-0"
+              aria-label={`Nghĩa trang (${players.length - alivePlayers.length})`}
               title={`Nghĩa trang (${players.length - alivePlayers.length} người đã chết)`}
             >
-              <Skull className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+              <Skull className="w-3.5 h-3.5 text-[#9e9389] shrink-0" />
               <span>{players.length - alivePlayers.length}</span>
               <span className="hidden sm:inline ml-0.5">Chết</span>
-              <span className="text-[10px] text-purple-400">➔</span>
+              <span className="text-[10px] text-[#c59b5f]" aria-hidden="true">➔</span>
             </button>
           </div>
         </div>
       </header>
 
       {/* Main View Area */}
-      <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto p-2 sm:p-4 md:p-6 pb-24 sm:pb-28 ios-safe-bottom">
-        <div style={{ display: activeTab === 'night' ? 'block' : 'none' }}>
+      <main className="grimoire-workspace relative z-10 flex-1 max-w-7xl w-full mx-auto px-2 sm:px-4 md:px-6">
+        <div className="grimoire-chapter">
+          <div className="grimoire-chapter-title">
+            <span className="grimoire-chapter-round">{isDayTime ? 'Ngày' : 'Đêm'} {roundNumber}</span>
+            <h2 className="font-display font-bold">{activeTab === 'table' ? 'Sơ Đồ Bàn' : isDayTime ? 'Làng Thức Giấc' : 'Kịch Bản Đêm'}</h2>
+          </div>
+        </div>
+        <div className="grimoire-controls min-w-0" hidden={activeTab !== 'night'}>
           <NightPhaseView
             key={`night-${roundNumber}`}
             roundNumber={roundNumber}
@@ -3202,7 +3167,7 @@ export default function App() {
           />
         </div>
 
-        <div style={{ display: activeTab === 'day' ? 'block' : 'none' }}>
+        <div className="grimoire-controls min-w-0" hidden={activeTab !== 'day'}>
           <DayPhaseView
             roundNumber={roundNumber}
             nightLogs={nightLogs}
@@ -3260,7 +3225,7 @@ export default function App() {
           />
         </div>
 
-        <div style={{ display: activeTab === 'table' ? 'block' : 'none' }}>
+        <div className="grimoire-controls min-w-0" hidden={activeTab !== 'table'}>
           <PlayersGridView
             players={players}
             nightState={nightState}

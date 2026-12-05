@@ -47,12 +47,12 @@ export default function CemeteryModal({ isOpen, onClose, players, roundNumber })
                   className={`p-3.5 rounded-2xl border transition-all flex items-start justify-between gap-3 ${
                     isWolf
                       ? 'bg-gradient-to-r from-[#240609] to-[#120204] border-rose-800/80 shadow-[0_0_15px_rgba(225,29,72,0.3)]'
-                      : 'bg-[#10121f] border-slate-800/80'
+                      : 'bg-[#161311] border-slate-800/80'
                   }`}
                 >
                   <div className="flex items-start gap-3">
                     <div className={`w-8 h-8 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 mt-0.5 border ${
-                      isWolf ? 'bg-rose-950 text-rose-300 border-rose-700' : 'bg-slate-900 text-slate-400 border-slate-800'
+                      isWolf ? 'bg-rose-950 text-rose-300 border-rose-700' : 'bg-[#1a1410] text-slate-400 border-slate-800'
                     }`}>
                       #{p.id}
                     </div>
@@ -64,7 +64,7 @@ export default function CemeteryModal({ isOpen, onClose, players, roundNumber })
                           <span className={`text-[10px] px-2 py-0.2 rounded font-bold border ${
                             isWolf 
                               ? 'bg-rose-950 text-rose-300 border-rose-600' 
-                              : 'bg-purple-950 text-purple-300 border-purple-700'
+                              : 'bg-[#2a2016] text-[#c59b5f] border-[#8a6d43]'
                           }`}>
                             {pRole.name}
                           </span>
@@ -94,10 +94,10 @@ export default function CemeteryModal({ isOpen, onClose, players, roundNumber })
                       <button
                         type="button"
                         onClick={() => setJourneyPlayer(p)}
-                        className="px-2 py-0.5 rounded-lg bg-purple-950/90 hover:bg-purple-900 border border-purple-600 text-purple-200 text-[10px] font-bold transition-all flex items-center gap-1 cursor-pointer active:scale-95 shadow-sm"
+                        className="px-2 py-0.5 rounded-lg bg-[#2a2016] hover:bg-[#332412] border border-[#c59b5f] text-[#efe2c9] text-[10px] font-bold transition-all flex items-center gap-1 cursor-pointer active:scale-95 shadow-sm"
                         title="Xem nhật ký biến đổi vai trò"
                       >
-                        <History className="w-2.5 h-2.5 text-purple-300" />
+                        <History className="w-2.5 h-2.5 text-[#c59b5f]" />
                         <span>Nhật ký ({p.roleHistory.length})</span>
                       </button>
                     )}
