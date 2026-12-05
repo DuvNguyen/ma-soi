@@ -1,10 +1,13 @@
 import React from 'react';
-import { Skull, AlertTriangle, Crosshair } from 'lucide-react';
+import { Skull, AlertTriangle, Crosshair, Swords } from 'lucide-react';
+import { getPlayerRole, isWolfPlayer } from '../../utils/roleUtils';
 
 export default function DayCasualtyAnnouncement({
   players,
   roundNumber,
-  nightLogs
+  nightLogs,
+  isVillageCursed = false,
+  onOpenRustySwordModal
 }) {
   const deadTonight = players.filter(p => !p.isAlive && p.deathPhase === `Đêm ${roundNumber}`);
   const deadFromHunter = players.filter(
@@ -12,6 +15,13 @@ export default function DayCasualtyAnnouncement({
     p.deathReason?.toLowerCase().includes('thợ săn') &&
     (p.deathPhase === `Đêm ${roundNumber}` || p.deathPhase === `Ngày ${roundNumber}`)
   );
+  const deadRustyKnight = !isVillageCursed
+    ? deadTonight.find(p =>
+        (getPlayerRole(p)?.id === 'hiep-si-kiem-gi' || p.currentRoleId === 'hiep-si-kiem-gi' || p.roleId === 'hiep-si-kiem-gi') &&
+        (p.deathReason?.includes('Sói') || p.deathReason?.includes('Thầy Thôi Miên'))
+      )
+    : null;
+  const poisonedWolf = players.find(p => p.isAlive && isWolfPlayer(p) && p.poisonedByRustySword && p.rustySwordPoisonRound === roundNumber + 1);
   const detailLogs = (nightLogs || []).filter(log => !log.startsWith('Đêm qua có ') && !log.startsWith('Đêm qua bình yên'));
 
   return (
@@ -45,6 +55,34 @@ export default function DayCasualtyAnnouncement({
               Phát súng Thợ Săn tiêu diệt <span className="text-amber-300 underline font-black">{deadFromHunter.length} người</span>: {deadFromHunter.map(p => `${p.name} (#${p.id})`).join(', ')}.
             </span>
           </div>
+        </div>
+      )}
+
+      {/* HIỆP SĨ KIẾM GỈ — CHỌN SÓI NHIỄM ĐỘC THỦ CÔNG */}
+      {(deadRustyKnight || poisonedWolf) && onOpenRustySwordModal && (
+        <div className="p-3.5 sm:p-4 rounded-2xl border border-amber-500/80 bg-gradient-to-r from-amber-950/90 via-[#221005] to-[#120802] text-amber-100 flex items-center justify-between gap-3 shadow-[0_0_20px_rgba(245,158,11,0.2)]">
+          <div className="flex items-center gap-3 min-w-0">
+            <Swords className="w-5 h-5 shrink-0 text-amber-400" />
+            <div className="min-w-0">
+              <div className="font-cinzel font-black text-sm text-amber-200 truncate">
+                {poisonedWolf
+                  ? `Kiếm Gỉ: #${poisonedWolf.id} ${poisonedWolf.name} trúng độc`
+                  : `Kiếm Gỉ (${deadRustyKnight?.name}) bị Sói cắn`}
+              </div>
+              <div className="text-xs text-amber-300/80 truncate">
+                {poisonedWolf
+                  ? 'Con Sói này sẽ chết vào đêm kế tiếp'
+                  : 'Chọn con Sói gần nhất bên trái để nhiễm độc'}
+              </div>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => onOpenRustySwordModal(deadRustyKnight)}
+            className="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs shrink-0 cursor-pointer shadow-md active:scale-95 transition-all"
+          >
+            {poisonedWolf ? 'Đổi Sói' : 'Chọn Sói 🗡️'}
+          </button>
         </div>
       )}
 

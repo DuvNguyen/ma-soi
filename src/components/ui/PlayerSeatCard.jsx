@@ -130,7 +130,7 @@ export default function PlayerSeatCard({
 
       {/* Center: Player Name + Optional Tiny Avatar */}
       <div className="flex items-center gap-1.5 w-full my-1 min-w-0">
-        {showAvatar && resolvedRole && isAlive && (
+        {showAvatar && resolvedRole && (
           <RoleAvatar role={resolvedRole} size="sm" dead={!isAlive} className="w-5 h-5 rounded-md shrink-0" />
         )}
         <div className={`text-body font-semibold truncate flex-1 ${
@@ -144,12 +144,12 @@ export default function PlayerSeatCard({
       <div className="w-full text-caption truncate shrink-0">
         {subtext !== null ? (
           <div className="truncate">{subtext}</div>
+        ) : showRole ? (
+          <span className={`truncate block ${!isAlive ? 'text-slate-400' : 'text-slate-400'}`}>
+            {resolvedRole?.name || (!isAlive ? 'Tử trận' : disabled ? 'Bị cấm' : 'Chưa lộ vai')}
+          </span>
         ) : !isAlive ? (
           <span className="text-rose-400/90 font-medium">Tử trận</span>
-        ) : showRole ? (
-          <span className="text-slate-400 truncate block">
-            {resolvedRole?.name || (disabled ? 'Bị cấm' : 'Chưa lộ vai')}
-          </span>
         ) : null}
       </div>
     </button>

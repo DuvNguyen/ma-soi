@@ -25,13 +25,13 @@ export default function GothicDialog({
   if (!isOpen) return null;
 
   const handleConfirm = () => {
-    if (onConfirm) onConfirm();
     if (onClose) onClose();
+    if (onConfirm) onConfirm();
   };
 
   const handleCancel = () => {
-    if (onCancel) onCancel();
     if (onClose) onClose();
+    if (onCancel) onCancel();
   };
 
   // Determine icon & header style based on variant

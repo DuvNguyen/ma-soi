@@ -221,6 +221,34 @@ export default function App() {
     } catch (e) {}
     return savedInitial?.canWolvesKillTeammates || false;
   });
+  const [wolvesWinByEliminatingAllVillagers, setWolvesWinByEliminatingAllVillagers] = useState(() => {
+    try {
+      const saved = localStorage.getItem('werewolf_rule_wolves_win_all_villagers');
+      if (saved !== null) return JSON.parse(saved);
+    } catch (e) {}
+    return savedInitial?.wolvesWinByEliminatingAllVillagers || false;
+  });
+  const [hunterShootOnLoverDeath, setHunterShootOnLoverDeath] = useState(() => {
+    try {
+      const saved = localStorage.getItem('werewolf_rule_hunter_shoot_on_lover');
+      if (saved !== null) return JSON.parse(saved);
+    } catch (e) {}
+    return savedInitial?.hunterShootOnLoverDeath !== undefined ? savedInitial.hunterShootOnLoverDeath : true;
+  });
+
+  const handleToggleWolvesWinMode = (nextVal) => {
+    setWolvesWinByEliminatingAllVillagers(nextVal);
+    try {
+      localStorage.setItem('werewolf_rule_wolves_win_all_villagers', JSON.stringify(nextVal));
+    } catch (e) {}
+  };
+
+  const handleToggleHunterShootOnLoverDeath = (nextVal) => {
+    setHunterShootOnLoverDeath(nextVal);
+    try {
+      localStorage.setItem('werewolf_rule_hunter_shoot_on_lover', JSON.stringify(nextVal));
+    } catch (e) {}
+  };
   const [isTestMode, setIsTestMode] = useState(() => {
     try {
       const saved = localStorage.getItem('werewolf_test_mode');
@@ -333,6 +361,8 @@ export default function App() {
         selectedTemplateId,
         currentNightStepIdx,
         canWolvesKillTeammates,
+        wolvesWinByEliminatingAllVillagers,
+        hunterShootOnLoverDeath,
         updatedAt: new Date().toISOString()
       };
 
@@ -345,7 +375,7 @@ export default function App() {
       // Lưu ý: Không đồng bộ Cloud DB liên tục trong lúc chơi để loại bỏ độ trễ (lag).
       // Bản ghi ván đấu hoàn chỉnh sẽ được lưu lên Neon khi kết thúc game.
     }
-  }, [roundNumber, isNight, activeTab, players, deckRoleIds, rolesInGame, nightState, lynchedTodayPlayerId, gameEndResult, isVillageCursed, wolfCanKillDouble, pendingHunterShot, pendingAvengerShot, scapegoatBannedVoterIds, scapegoatBannedRound, scapegoatNominatedId, scapegoatNominatedRound, preLynchSnapshot, selectedTemplateId, currentNightStepIdx, gameDiary, canWolvesKillTeammates]);
+  }, [roundNumber, isNight, activeTab, players, deckRoleIds, rolesInGame, nightState, lynchedTodayPlayerId, gameEndResult, isVillageCursed, wolfCanKillDouble, pendingHunterShot, pendingAvengerShot, scapegoatBannedVoterIds, scapegoatBannedRound, scapegoatNominatedId, scapegoatNominatedRound, preLynchSnapshot, selectedTemplateId, currentNightStepIdx, gameDiary, canWolvesKillTeammates, wolvesWinByEliminatingAllVillagers, hunterShootOnLoverDeath]);
 
   // Helper canonical diary chronologist: merges & sorts chapters strictly by round number and phase (Night before Day)
   const appendToDiary = (prevDiary, newEntry) => {
@@ -731,7 +761,7 @@ export default function App() {
   };
 
   const evaluateGameEnd = (currentPlayers) => {
-    const result = checkGameEnd(currentPlayers);
+    const result = checkGameEnd(currentPlayers, { wolvesWinByEliminatingAllVillagers });
     if (result.isEnded) {
       setGameEndResult(result);
       if (savedMatchIdRef.current) {
@@ -1252,6 +1282,8 @@ export default function App() {
             gameDiary,
             isVillageCursed,
             wolfCanKillDouble,
+            wolvesWinByEliminatingAllVillagers,
+            hunterShootOnLoverDeath,
             gameEndResult
           });
 
@@ -1359,6 +1391,31 @@ export default function App() {
           timestamp: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
         };
         setGameDiary(prev => appendToDiary(prev, decreeEntry));
+      } else if (type === 'rusty_sword') {
+        const wolfId = payload;
+        const targetRound = roundNumber + 1;
+        setPlayers(current => current.map(p => {
+          if (p.id === wolfId) {
+            return p instanceof Player
+              ? p.clone({ poisonedByRustySword: true, rustySwordPoisonRound: targetRound })
+              : { ...p, poisonedByRustySword: true, rustySwordPoisonRound: targetRound };
+          }
+          if (p.poisonedByRustySword && p.rustySwordPoisonRound === targetRound) {
+            return p instanceof Player
+              ? p.clone({ poisonedByRustySword: false, rustySwordPoisonRound: null })
+              : { ...p, poisonedByRustySword: false, rustySwordPoisonRound: null };
+          }
+          return p;
+        }));
+        if (wolfId) {
+          const wolfPlayer = players.find(p => p.id === wolfId);
+          setGameDiary(prev => appendToDiary(prev, {
+            phase: `Ngày ${roundNumber}`,
+            type: 'day',
+            round: roundNumber,
+            logs: [`🗡️ KIẾM GỈ NHIỄM ĐỘC: Quản trò đánh dấu #${wolfId} ${wolfPlayer?.name || ''} (Sói gần nhất bên trái) trúng độc kiếm gỉ, sẽ chết vào Đêm ${targetRound}.`]
+          }));
+        }
       }
       return next;
     });
@@ -1390,6 +1447,8 @@ export default function App() {
       gameDiary,
       isVillageCursed,
       wolfCanKillDouble,
+      wolvesWinByEliminatingAllVillagers,
+      hunterShootOnLoverDeath,
       gameEndResult
     });
 
@@ -1741,11 +1800,13 @@ export default function App() {
       gameDiary,
       isVillageCursed,
       wolfCanKillDouble,
+      wolvesWinByEliminatingAllVillagers,
+      hunterShootOnLoverDeath,
       gameEndResult
     });
 
     const result = game.resolveNight(nightState);
-    const { game: nextGame, deadSheriff, hunterTrigger, avengerTrigger, elderKilledByWitch, transformedShadows, transformedWildChildren, logs, gameEndResult: endResult } = result;
+    const { game: nextGame, deadSheriff, hunterTrigger, avengerTrigger, rustySwordKnight, elderKilledByWitch, transformedShadows, transformedWildChildren, logs, gameEndResult: endResult } = result;
 
     setPlayers(nextGame.players);
     setNightLogs(logs);
@@ -2105,7 +2166,7 @@ export default function App() {
       handleOpenSheriffModal(deadSheriff, false);
     }
 
-    if (endResult) {
+    if (endResult && !hunterTrigger && !avengerTrigger) {
       setGameEndResult(endResult);
       return;
     }
@@ -2135,6 +2196,15 @@ export default function App() {
         actionType: 'avenger',
         role: avengerTrigger.getRole(),
         player: avengerTrigger
+      });
+    }
+
+    if (rustySwordKnight && !hunterTrigger && !avengerTrigger) {
+      setActionModal({
+        isOpen: true,
+        actionType: 'rusty_sword',
+        role: getRole('hiep-si-kiem-gi'),
+        player: rustySwordKnight
       });
     }
 
@@ -2171,6 +2241,8 @@ export default function App() {
       gameDiary,
       isVillageCursed,
       wolfCanKillDouble,
+      wolvesWinByEliminatingAllVillagers,
+      hunterShootOnLoverDeath,
       gameEndResult
     });
 
@@ -2319,7 +2391,7 @@ export default function App() {
       }, 150);
     }
 
-    if (endResult) {
+    if (endResult && !hunterTrigger && !avengerTrigger) {
       setGameEndResult(endResult);
       return;
     }
@@ -2348,6 +2420,15 @@ export default function App() {
         actionType: 'avenger',
         role: avengerTrigger.getRole(),
         player: avengerTrigger
+      });
+    }
+
+    if (rustySwordKnight && !hunterTrigger && !avengerTrigger) {
+      setActionModal({
+        isOpen: true,
+        actionType: 'rusty_sword',
+        role: getRole('hiep-si-kiem-gi'),
+        player: rustySwordKnight
       });
     }
 
@@ -2409,6 +2490,8 @@ export default function App() {
       gameDiary,
       isVillageCursed,
       wolfCanKillDouble,
+      wolvesWinByEliminatingAllVillagers,
+      hunterShootOnLoverDeath,
       gameEndResult
     });
 
@@ -2512,6 +2595,15 @@ export default function App() {
         player: avengerTrigger
       });
     }
+
+    if (rustySwordKnight && !hunterTrigger && !avengerTrigger) {
+      setActionModal({
+        isOpen: true,
+        actionType: 'rusty_sword',
+        role: getRole('hiep-si-kiem-gi'),
+        player: rustySwordKnight
+      });
+    }
     if (endResult) {
       setGameEndResult(endResult);
     }
@@ -2547,6 +2639,8 @@ export default function App() {
       gameDiary,
       isVillageCursed,
       wolfCanKillDouble,
+      wolvesWinByEliminatingAllVillagers,
+      hunterShootOnLoverDeath,
       gameEndResult
     });
     const nextGame = game.undoLynch(playerId);
@@ -2568,11 +2662,13 @@ export default function App() {
   const handleSkipHunterShot = () => {
     setPendingHunterShot(null);
     setActionModal(prev => ({ ...prev, isOpen: false }));
+    evaluateGameEnd(players);
   };
 
   const handleSkipAvengerShot = () => {
     setPendingAvengerShot(null);
     setActionModal(prev => ({ ...prev, isOpen: false }));
+    evaluateGameEnd(players);
   };
 
   const handleOpenAvengerModal = () => {
@@ -3111,6 +3207,15 @@ export default function App() {
             roundNumber={roundNumber}
             nightLogs={nightLogs}
             players={players}
+            isVillageCursed={isVillageCursed}
+            onOpenRustySwordModal={(knight) => {
+              setActionModal({
+                isOpen: true,
+                actionType: 'rusty_sword',
+                role: getRole('hiep-si-kiem-gi'),
+                player: knight || null
+              });
+            }}
             onLynchPlayer={handleLynchPlayer}
             onUndoLynch={handleUndoLynch}
             onAdvanceToNight={handleAdvanceToNight}
@@ -3269,6 +3374,10 @@ export default function App() {
         onClose={() => setIsSettingsOpen(false)}
         canWolvesKillTeammates={canWolvesKillTeammates}
         onToggleWolvesKillTeammates={handleToggleWolvesKillTeammates}
+        wolvesWinByEliminatingAllVillagers={wolvesWinByEliminatingAllVillagers}
+        onToggleWolvesWinMode={handleToggleWolvesWinMode}
+        hunterShootOnLoverDeath={hunterShootOnLoverDeath}
+        onToggleHunterShootOnLoverDeath={handleToggleHunterShootOnLoverDeath}
         isTestMode={isTestMode}
         onToggleTestMode={handleToggleTestMode}
       />

@@ -141,15 +141,22 @@ export function checkGameEnd(players, extraRules = {}, roundNumber = 1) {
     };
   }
 
-  // 4. Werewolves win: Số Sói >= Số người đối địch (Dân + Phe 3) VÀ không còn Sói Trắng tranh chấp
+  // 4. Werewolves win:
+  // - Luật gốc (wolvesWinByEliminatingAllVillagers): Sói thắng khi loại hết phe Dân & Phe 3 (nonWolves === 0)
+  // - Mặc định: Số Sói >= Số người đối địch (Dân + Phe 3) VÀ không còn Sói Trắng tranh chấp
   const nonWolves = aliveVillagers + aliveThirdParty;
-  if (!whiteWolf && aliveWolves > 0 && aliveWolves >= nonWolves) {
+  const wolvesWinCondition = extraRules?.wolvesWinByEliminatingAllVillagers
+    ? nonWolves === 0
+    : aliveWolves >= nonWolves;
+  if (!whiteWolf && aliveWolves > 0 && wolvesWinCondition) {
     return {
       isEnded: true,
       winner: 'Werewolves',
       winnerTitle: 'Phe Ma Sói Chiến Thắng!',
       teamCode: 'W',
-      description: `Số Ma Sói (${aliveWolves}) đã áp đảo hoặc bằng toàn bộ phe đối địch (${nonWolves}).`
+      description: extraRules?.wolvesWinByEliminatingAllVillagers
+        ? 'Toàn bộ phe Dân Làng và các thế lực đối địch đã bị tiêu diệt sạch!'
+        : `Số Ma Sói (${aliveWolves}) đã áp đảo hoặc bằng toàn bộ phe đối địch (${nonWolves}).`
     };
   }
 
@@ -187,6 +194,7 @@ export function resolveNightPhase(players, nightActions, roundNumber) {
   let logs = [];
   let refundWitchHeal = false;
   let elderKilledByWitch = false;
+  let rustySwordKnight = null;
 
     const {
       wolfTargetId,
@@ -303,22 +311,9 @@ export function resolveNightPhase(players, nightActions, roundNumber) {
         logs.push(`🛡️ THẾ MẠNG THÔI MIÊN: Thầy Thôi Miên (${target.name} #${target.id}) bị Ma Sói cắn nhưng bùa mê đã chuyển hướng sang ${scapegoat.name} (#${scapegoat.id}) chết thay!`);
 
         const scapegoatRole = getPlayerRole(scapegoat);
-        if (scapegoatRole?.id === 'hiep-si-kiem-gi') {
-          const scapegoatIdx = updatedPlayers.findIndex(p => p.id === scapegoat.id);
-          const aliveWolves = updatedPlayers.filter(p => p.isAlive && isWolfPlayer(p) && p.id !== scapegoat.id);
-          if (aliveWolves.length > 0 && scapegoatIdx !== -1) {
-            aliveWolves.sort((a, b) => {
-              const idxA = updatedPlayers.findIndex(p => p.id === a.id);
-              const idxB = updatedPlayers.findIndex(p => p.id === b.id);
-              const distA = (idxA - scapegoatIdx + updatedPlayers.length) % updatedPlayers.length;
-              const distB = (idxB - scapegoatIdx + updatedPlayers.length) % updatedPlayers.length;
-              return distA - distB;
-            });
-            const targetWolf = aliveWolves[0];
-            targetWolf.poisonedByRustySword = true;
-            targetWolf.rustySwordPoisonRound = roundNumber + 1;
-            logs.push(`🗡️ KIẾM GỈ NHIỄM ĐỘC: Hiệp Sĩ Kiếm Gỉ (${scapegoat.name}) chết thay cho Thầy Thôi Miên, nhưng thanh kiếm gỉ đã chém nhiễm độc con Sói ngồi gần nhất bên trái (${targetWolf.name} #${targetWolf.id})!`);
-          }
+        if (scapegoatRole?.id === 'hiep-si-kiem-gi' && !isVillageCursed) {
+          rustySwordKnight = { id: scapegoat.id, name: scapegoat.name };
+          logs.push(`🗡️ KIẾM GỈ KÍCH HOẠT: Hiệp Sĩ Kiếm Gỉ (${scapegoat.name} #${scapegoat.id}) chết thay cho Thầy Thôi Miên! Quản trò chọn con Sói gần nhất bên trái để nhiễm độc (chết vào đêm kế tiếp).`);
         }
         return;
       }
@@ -366,23 +361,10 @@ export function resolveNightPhase(players, nightActions, roundNumber) {
         ? 'Bị Ma Sói cuồng nộ (Sói Con chết) cắn chết trong đêm'
         : 'Bị Ma Sói cắn chết trong đêm';
 
-      // Hiệp Sĩ Kiếm Gỉ: Nhiễm độc con Ma Sói sống gần nhất bên trái theo vòng tròn ghế ngồi
+      // Hiệp Sĩ Kiếm Gỉ: Kích hoạt để Quản trò chọn thủ công con Ma Sói gần nhất bên trái
       if (targetRole?.id === 'hiep-si-kiem-gi' && !isVillageCursed) {
-        const targetIdx = updatedPlayers.findIndex(p => p.id === target.id);
-        const aliveWolves = updatedPlayers.filter(p => p.isAlive && isWolfPlayer(p) && p.id !== target.id);
-        if (aliveWolves.length > 0 && targetIdx !== -1) {
-          aliveWolves.sort((a, b) => {
-            const idxA = updatedPlayers.findIndex(p => p.id === a.id);
-            const idxB = updatedPlayers.findIndex(p => p.id === b.id);
-            const distA = (idxA - targetIdx + updatedPlayers.length) % updatedPlayers.length;
-            const distB = (idxB - targetIdx + updatedPlayers.length) % updatedPlayers.length;
-            return distA - distB;
-          });
-          const targetWolf = aliveWolves[0];
-          targetWolf.poisonedByRustySword = true;
-          targetWolf.rustySwordPoisonRound = roundNumber + 1;
-          logs.push(`🗡️ KIẾM GỈ NHIỄM ĐỘC: Hiệp Sĩ Kiếm Gỉ (${target.name}) bị Sói cắn chết, nhưng thanh kiếm gỉ đã chém nhiễm độc con Sói ngồi gần nhất bên trái (${targetWolf.name} #${targetWolf.id})! Con Sói này sẽ phát độc chết vào đêm tiếp theo!`);
-        }
+        rustySwordKnight = { id: target.id, name: target.name };
+        logs.push(`🗡️ KIẾM GỈ KÍCH HOẠT: Hiệp Sĩ Kiếm Gỉ (${target.name} #${target.id}) bị Sói cắn chết! Quản trò chọn con Sói gần nhất bên trái để nhiễm độc (chết vào đêm kế tiếp).`);
       }
     }
   };
@@ -668,6 +650,7 @@ export function resolveNightPhase(players, nightActions, roundNumber) {
     poisonedPlayerIds: witchPoisonTargetId ? [witchPoisonTargetId] : [],
     refundWitchHeal,
     elderKilledByWitch,
+    rustySwordKnight,
     transformedShadows,
     transformedWildChildren,
     logs

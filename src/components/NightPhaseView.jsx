@@ -49,6 +49,10 @@ export default function NightPhaseView({
       'ba-anh-em': 2.2,
       'tham-phan-lap-bap': 2.3,
       'dua-tre-hoang-da': 3,
+      'gia-lang': 3.1,
+      'hiep-si-kiem-gi': 3.15,
+      'nguoi-thuan-phuc-gau': 3.2,
+      'nguoi-day-to-tan-tuy': 3.25,
       'tho-san': 3.3,
       'ki-si': 3.4,
       'ba-dong': 3.5,
@@ -77,7 +81,7 @@ export default function NightPhaseView({
     };
 
     const activeRoles = rolesInGame.filter(r => {
-      if (['cupid', 'dua-tre-hoang-da', 'anh-tu', 'an-trom', 'ke-bao-thu', 'soi-lai', 'cho-soi-soi-lai', 'ba-anh-em', 'hai-chi-em', 'tham-phan-lap-bap', 'tho-san', 'anh-em-soi', 'ki-si', 'thanh-vien-giao-phai'].includes(r.id) && roundNumber > 1) {
+      if (['cupid', 'dua-tre-hoang-da', 'anh-tu', 'an-trom', 'ke-bao-thu', 'soi-lai', 'cho-soi-soi-lai', 'ba-anh-em', 'hai-chi-em', 'tham-phan-lap-bap', 'tho-san', 'anh-em-soi', 'ki-si', 'thanh-vien-giao-phai', 'gia-lang', 'hiep-si-kiem-gi', 'nguoi-thuan-phuc-gau', 'nguoi-day-to-tan-tuy'].includes(r.id) && roundNumber > 1) {
         return false;
       }
       if (r.id === 'dien-vien' && roundNumber > 3) {
@@ -87,10 +91,10 @@ export default function NightPhaseView({
         return false;
       }
       if ([
-        'dan-lang', 'dan-thuong', 'gia-lang', 'canh-sat-truong', 
-        'nguoi-the-than', 'oan-nhan', 'nguoi-day-to-tan-tuy', 'hiep-si-gia', 
-        'thien-su', 'thien-than', 'bo-lao', 'thang-mo', 'nguoi-thuan-phuc-gau', 'than-gau',
-        'co-be', 'canh-sat-characters', 'hiep-si-kiem-gi', 'nua-nguoi-nua-soi', 'thang-ngoc'
+        'dan-lang', 'dan-thuong', 'canh-sat-truong', 
+        'nguoi-the-than', 'oan-nhan', 'hiep-si-gia', 
+        'thien-su', 'thien-than', 'bo-lao', 'thang-mo', 'than-gau',
+        'co-be', 'canh-sat-characters', 'nua-nguoi-nua-soi', 'thang-ngoc'
       ].includes(r.id)) {
         return false;
       }
@@ -114,6 +118,19 @@ export default function NightPhaseView({
           ...r,
           shortDesc: 'Thức dậy trong Đêm 1 để Quản trò nhận diện và gán người nắm giữ vai Kị Sĩ.',
           gmCall: 'Kị Sĩ thức dậy nhận diện Quản Trò.'
+        };
+      }
+      if (roundNumber === 1 && ['gia-lang', 'hiep-si-kiem-gi', 'nguoi-thuan-phuc-gau', 'nguoi-day-to-tan-tuy'].includes(r.id)) {
+        const night1IdentifyDesc = {
+          'gia-lang': 'Thức dậy trong Đêm 1 để Quản trò nhận diện người giữ vai Già Làng (2 mạng chống Sói cắn).',
+          'hiep-si-kiem-gi': 'Thức dậy trong Đêm 1 để Quản trò nhận diện Hiệp Sĩ Già (phản đòn Sói bên trái khi bị cắn chết).',
+          'nguoi-thuan-phuc-gau': 'Thức dậy trong Đêm 1 để Quản trò nhận diện Thần Gấu (kiểm tra gầm mỗi sáng).',
+          'nguoi-day-to-tan-tuy': 'Thức dậy trong Đêm 1 để Quản trò nhận diện Người Hầu (lấy lá khi có người bị treo cổ).'
+        };
+        return {
+          ...r,
+          shortDesc: night1IdentifyDesc[r.id],
+          gmCall: `${r.name} thức dậy nhận diện Quản Trò.`
         };
       }
       if (r.id === 'cao' && nightState?.foxLostPower) {
@@ -338,19 +355,26 @@ export default function NightPhaseView({
           shortMessage: 'Sói đã chết hết ✓'
         };
       }
-      if (currentWolves.length < maxWolves) {
-        return {
-          isValid: false,
-          isStrictBlock: true,
-          message: `BẮT BUỘC gán đủ ${maxWolves} Ma Sói theo bộ bài! (Hiện có ${currentWolves.length}/${maxWolves} Sói).`,
-          shortMessage: `Chưa đủ ${currentWolves.length}/${maxWolves} Sói`
-        };
-      }
       if (nightState.wolfTargetId === null && !nightState.wolfSkipped) {
         return { 
           isValid: false, 
           message: 'Bầy Sói phải chọn 1 con mồi hoặc bấm Bầy Sói Không Cắn Ai',
           shortMessage: 'Chưa chọn mục tiêu cắn'
+        };
+      }
+      const deadWolvesCount = currentWolves.length - livingWolves.length;
+      if (currentWolves.length < maxWolves) {
+        return {
+          isValid: true,
+          message: `Bầy Sói đã chọn mục tiêu (đang gán ${currentWolves.length}/${maxWolves} Sói${deadWolvesCount > 0 ? `, ${deadWolvesCount} đã chết` : ''})`,
+          shortMessage: `Đã chọn (${currentWolves.length}/${maxWolves} Sói${deadWolvesCount > 0 ? `, ${deadWolvesCount} chết` : ''}) ✓`
+        };
+      }
+      if (deadWolvesCount > 0) {
+        return {
+          isValid: true,
+          message: `Bầy Sói đã chọn mục tiêu (${livingWolves.length} sống, ${deadWolvesCount} đã chết)`,
+          shortMessage: `Đã chọn (${livingWolves.length} sống, ${deadWolvesCount} chết) ✓`
         };
       }
       return { 
@@ -381,16 +405,16 @@ export default function NightPhaseView({
     if (isRoleCursedOut) {
       return { 
         isValid: true, 
-        isDeadRole: true, 
+        isCursedOut: true,
         message: `Đã bị Sói Nguyền lây nhiễm (${cursedHolder?.name}) ➔ Mất phép thuật`,
         shortMessage: 'Bị nguyền mất phép'
       };
     }
 
-    if (isVillageCursed && ['bao-ve', 'tien-tri', 'phu-thuy', 'tho-san', 'hiep-si-kiem-gi'].includes(currentRole.id)) {
+    if (isVillageCursed && ['bao-ve', 'tien-tri', 'phu-thuy', 'tho-san', 'hiep-si-kiem-gi', 'cao'].includes(currentRole.id)) {
       return { 
         isValid: true, 
-        isDeadRole: true, 
+        isElderCursed: true,
         message: 'Lời nguyền Già Làng: Mất toàn bộ phép thuật',
         shortMessage: 'Trúng lời nguyền Già Làng'
       };
@@ -569,7 +593,8 @@ export default function NightPhaseView({
         };
       }
 
-      case 'con-qua': {
+      case 'con-qua':
+      case 'con-qua-plus': {
         if (!nightState.ravenTargetId && !nightState.ravenSkipped) {
           return { 
             isValid: false, 
@@ -658,18 +683,22 @@ export default function NightPhaseView({
         };
       }
 
-      case 'tho-san': {
-        const hasHunter = players.some(p => (p.currentRoleId || p.roleId) === 'tho-san');
-        if (!hasHunter) {
+      case 'tho-san':
+      case 'gia-lang':
+      case 'hiep-si-kiem-gi':
+      case 'nguoi-thuan-phuc-gau':
+      case 'nguoi-day-to-tan-tuy': {
+        const hasHolder = players.some(p => (p.currentRoleId || p.roleId) === currentRole.id);
+        if (!hasHolder) {
           return {
             isValid: true,
-            message: 'Chưa gán người giữ vai Thợ Săn (có thể gán sau khi chết)',
+            message: `Chưa gán người giữ vai ${currentRole.name}`,
             shortMessage: 'Chưa gán vai'
           };
         }
         return {
           isValid: true,
-          message: 'Thợ Săn đã nhận diện Quản Trò',
+          message: `${currentRole.name} đã nhận diện Quản Trò`,
           shortMessage: 'Đã nhận diện ✓'
         };
       }
@@ -815,16 +844,6 @@ export default function NightPhaseView({
   const stepValidation = getStepValidationState();
 
   const handleNextStep = (force = false) => {
-    if (stepValidation.isStrictBlock) {
-      showAlert({
-        title: 'BẮT BUỘC GÁN ĐỦ MA SÓI!',
-        message: stepValidation.message,
-        variant: 'danger',
-        confirmText: 'Đã Hiểu & Đi Chọn Sói'
-      });
-      return;
-    }
-
     if (!stepValidation.isValid && !force) {
       showAlert({
         title: 'HÀNH ĐỘNG CHƯA HỢP LỆ!',
@@ -986,37 +1005,39 @@ export default function NightPhaseView({
             cardRef={cardRef}
           />
 
-          {/* Step Specific Action Interface */}
-          <div className="space-y-4">
-            <NightRoleAction
-              currentRole={currentRole}
-              isWolfStep={isWolfStep}
-              players={players}
-              alivePlayers={alivePlayers}
-              nightState={nightState}
-              deckRoleIds={deckRoleIds}
-              roundNumber={roundNumber}
-              wolfCanKillDouble={wolfCanKillDouble}
-              canWolvesKillTeammates={canWolvesKillTeammates}
-              canCursedWolfInfect={canCursedWolfInfect}
-              wolfVictim={wolfVictim}
-              showWolfWhisper={showWolfWhisper}
-              setShowWolfWhisper={setShowWolfWhisper}
-              wolfLogs={wolfLogs}
-              setWolfLogs={setWolfLogs}
-              selectedSeerTarget={selectedSeerTarget}
-              setSelectedSeerTarget={setSelectedSeerTarget}
-              onSaveAction={onSaveAction}
-              onAssignRole={onAssignRole}
-              onAssignRoleToMultiple={onAssignRoleToMultiple}
-              isWolfPlayer={isWolfPlayer}
-              showConfirm={showConfirm}
-            />
-          </div>
+          {/* Step Specific Action Interface (ẩn khi vai đã chết / mất phép để gọi có lệ) */}
+          {(isWolfStep || (!stepValidation.isDeadRole && !stepValidation.isElderCursed && !stepValidation.isCursedOut)) && (
+            <div className="space-y-4">
+              <NightRoleAction
+                currentRole={currentRole}
+                isWolfStep={isWolfStep}
+                players={players}
+                alivePlayers={alivePlayers}
+                nightState={nightState}
+                deckRoleIds={deckRoleIds}
+                roundNumber={roundNumber}
+                wolfCanKillDouble={wolfCanKillDouble}
+                canWolvesKillTeammates={canWolvesKillTeammates}
+                canCursedWolfInfect={canCursedWolfInfect}
+                wolfVictim={wolfVictim}
+                showWolfWhisper={showWolfWhisper}
+                setShowWolfWhisper={setShowWolfWhisper}
+                wolfLogs={wolfLogs}
+                setWolfLogs={setWolfLogs}
+                selectedSeerTarget={selectedSeerTarget}
+                setSelectedSeerTarget={setSelectedSeerTarget}
+                onSaveAction={onSaveAction}
+                onAssignRole={onAssignRole}
+                onAssignRoleToMultiple={onAssignRoleToMultiple}
+                isWolfPlayer={isWolfPlayer}
+                showConfirm={showConfirm}
+              />
+            </div>
+          )}
 
           {/* GM Override Button (Optional & non-intrusive) */}
           <div className="space-y-3 pt-2 pb-24 sm:pb-6">
-            {!stepValidation.isValid && !stepValidation.isStrictBlock && (
+            {!stepValidation.isValid && (
               <div className="flex items-center justify-end animate-fade-in pr-1">
                 <button
                   type="button"

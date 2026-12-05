@@ -912,10 +912,59 @@ export default function NightSpecialRolesStep({
     );
   }
 
-  // 10. HAI CHỊ EM (TWO SISTERS - ĐÊM 1 NHẬN DIỆN & GÁN VAI TRỰC TIẾP)
+  // 9.6. CÁC VAI THỤ ĐỘNG / BAN NGÀY NHẬN DIỆN ĐÊM 1 (GIÀ LÀNG, HIỆP SĨ GIÀ, THẦN GẤU, NGƯỜI HẦU)
+  const night1IdentifyConfig = {
+    'gia-lang': {
+      title: 'Nhận Diện Già Làng',
+      desc: 'Thức dậy nhận diện Đêm 1 • Có 2 mạng chống Sói cắn; chết oan sẽ phong ấn phe Dân'
+    },
+    'hiep-si-kiem-gi': {
+      title: 'Nhận Diện Hiệp Sĩ Già',
+      desc: 'Thức dậy nhận diện Đêm 1 • Bị Sói cắn chết sẽ nhiễm độc con Sói bên trái vào đêm sau'
+    },
+    'nguoi-thuan-phuc-gau': {
+      title: 'Nhận Diện Thần Gấu',
+      desc: 'Thức dậy nhận diện Đêm 1 • Mỗi sáng kiểm tra Sói ngồi kề bên để gầm'
+    },
+    'nguoi-day-to-tan-tuy': {
+      title: 'Nhận Diện Người Hầu',
+      desc: 'Thức dậy nhận diện Đêm 1 • Có quyền lấy lá của người sắp bị treo cổ'
+    }
+  };
+  if (night1IdentifyConfig[currentRole.id]) {
+    const cfg = night1IdentifyConfig[currentRole.id];
+    const holder = players.find(p => (p.currentRoleId || p.roleId) === currentRole.id || getPlayerRole(p)?.id === currentRole.id);
+    return (
+      <div className="space-y-4">
+        <div className="p-4 rounded-2xl bg-[#14121e] border border-amber-500/30 text-amber-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="p-2.5 rounded-xl bg-amber-950/70 border border-amber-600/40 text-amber-300 shrink-0">
+              <Shield className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="font-bold text-amber-200 text-sm font-cinzel">{cfg.title}</div>
+              <div className="text-xs text-slate-400 mt-0.5">{cfg.desc}</div>
+            </div>
+          </div>
+          <div className="shrink-0">
+            {holder ? (
+              <span className="text-xs font-bold px-3 py-1 rounded-xl bg-amber-950/90 border border-amber-500 text-amber-200 shadow-sm">
+                #{holder.id} {holder.name}
+              </span>
+            ) : (
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-xl bg-slate-900 border border-slate-700 text-slate-400">
+                Chưa gán vai
+              </span>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // 10. HAI CHỊ EM (TWO SISTERS - ĐÊM 1 NHẬN DIỆN)
   if (currentRole.id === 'hai-chi-em') {
     const sisters = players.filter(p => (p.currentRoleId || p.roleId) === 'hai-chi-em' || getPlayerRole(p)?.id === 'hai-chi-em');
-    const sisterIds = sisters.map(s => s.id);
 
     return (
       <div className="space-y-4">
@@ -945,52 +994,13 @@ export default function NightSpecialRolesStep({
             )}
           </div>
         </div>
-
-        {/* Seat Picker for Hai Chị Em (Hỗ trợ gán / đổi người khi gán nhầm) */}
-        <div className="space-y-2">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-pink-300 uppercase tracking-wider">
-              Chọn Đúng 2 Ghế Cho Vai Hai Chị Em ({sisterIds.length}/2):
-            </span>
-            {sisterIds.length > 0 && typeof onAssignRoleToMultiple === 'function' && (
-              <button
-                type="button"
-                onClick={() => onAssignRoleToMultiple([], 'hai-chi-em')}
-                className="text-[11px] text-slate-400 hover:text-pink-300 cursor-pointer"
-              >
-                ✕ Xóa gán lại
-              </button>
-            )}
-          </div>
-          <PlayerSeatPicker
-            players={players}
-            selectedIds={sisterIds}
-            onSelect={(id) => {
-              let next = [];
-              if (sisterIds.includes(id)) {
-                next = sisterIds.filter(x => x !== id);
-              } else if (sisterIds.length < 2) {
-                next = [...sisterIds, id];
-              } else {
-                next = [sisterIds[1], id];
-              }
-              if (typeof onAssignRoleToMultiple === 'function') {
-                onAssignRoleToMultiple(next, 'hai-chi-em');
-              }
-            }}
-            maxSelect={2}
-            variant="cupid"
-            isWolfPlayer={isWolfPlayer}
-          />
-        </div>
       </div>
     );
   }
 
-  // 11. BA ANH EM (THREE BROTHERS - ĐÊM 1 NHẬN DIỆN & GÁN VAI TRỰC TIẾP)
+  // 11. BA ANH EM (THREE BROTHERS - ĐÊM 1 NHẬN DIỆN)
   if (currentRole.id === 'ba-anh-em') {
     const brothers = players.filter(p => (p.currentRoleId || p.roleId) === 'ba-anh-em' || getPlayerRole(p)?.id === 'ba-anh-em');
-    const brotherIds = brothers.map(b => b.id);
 
     return (
       <div className="space-y-4">
@@ -1019,44 +1029,6 @@ export default function NightSpecialRolesStep({
               </span>
             )}
           </div>
-        </div>
-
-        {/* Seat Picker for Ba Anh Em (Hỗ trợ gán / đổi người khi gán nhầm) */}
-        <div className="space-y-2">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-blue-300 uppercase tracking-wider">
-              Chọn Đúng 3 Ghế Cho Vai Ba Anh Em ({brotherIds.length}/3):
-            </span>
-            {brotherIds.length > 0 && typeof onAssignRoleToMultiple === 'function' && (
-              <button
-                type="button"
-                onClick={() => onAssignRoleToMultiple([], 'ba-anh-em')}
-                className="text-[11px] text-slate-400 hover:text-blue-300 cursor-pointer"
-              >
-                ✕ Xóa gán lại
-              </button>
-            )}
-          </div>
-          <PlayerSeatPicker
-            players={players}
-            selectedIds={brotherIds}
-            onSelect={(id) => {
-              let next = [];
-              if (brotherIds.includes(id)) {
-                next = brotherIds.filter(x => x !== id);
-              } else if (brotherIds.length < 3) {
-                next = [...brotherIds, id];
-              } else {
-                next = [...brotherIds.slice(1), id];
-              }
-              if (typeof onAssignRoleToMultiple === 'function') {
-                onAssignRoleToMultiple(next, 'ba-anh-em');
-              }
-            }}
-            maxSelect={3}
-            variant="villager"
-            isWolfPlayer={isWolfPlayer}
-          />
         </div>
       </div>
     );

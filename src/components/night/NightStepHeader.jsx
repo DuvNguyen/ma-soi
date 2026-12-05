@@ -44,16 +44,6 @@ export default function NightStepHeader({
                 key={`${step.id}-${idx}`}
                 onClick={() => {
                   if (idx > safeStepIdx) {
-                    if (stepValidation.isStrictBlock) {
-                      showAlert({
-                        title: 'BẮT BUỘC GÁN ĐỦ MA SÓI!',
-                        message: stepValidation.message,
-                        variant: 'danger',
-                        confirmText: 'Đã Hiểu & Đi Chọn Sói'
-                      });
-                      return;
-                    }
-
                     if (!hasHolders && !isSkipped && !isRoleCursedOut && !isWolfStep) {
                       showConfirm({
                         title: 'VAI TRÒ CHƯA CÓ NGƯỜI GIỮ!',
@@ -233,7 +223,7 @@ export default function NightStepHeader({
             </div>
           </div>
         </div>
-      ) : isVillageCursed && ['bao-ve', 'tien-tri', 'phu-thuy', 'tho-san', 'hiep-si-kiem-gi'].includes(currentRole.id) ? (
+      ) : isVillageCursed && ['bao-ve', 'tien-tri', 'phu-thuy', 'tho-san', 'hiep-si-kiem-gi', 'cao'].includes(currentRole.id) ? (
         <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-red-950/90 via-[#240810] to-[#16040a] border-2 border-red-500/80 text-rose-200 shadow-[0_0_30px_rgba(239,68,68,0.3)] space-y-3.5 animate-fade-in">
           <div className="flex items-center gap-2.5 font-cinzel font-black text-sm sm:text-base text-rose-300">
             <span className="text-xl">⚡💤</span>

@@ -651,6 +651,102 @@ export default function ActionModal({
         );
       }
 
+      // ================= HIỆP SĨ KIẾM GỈ — CHỌN SÓI NHIỄM ĐỘC =================
+      case 'rusty_sword': {
+        const aliveWolves = alivePlayers.filter(isWolfPlayer);
+        const filteredWolves = aliveWolves.filter(p => {
+          if (!hunterSearchQuery) return true;
+          const q = removeVietnameseTones(hunterSearchQuery);
+          return matchesSearch(p.name, q) || String(p.id).includes(q);
+        });
+
+        return (
+          <div className="space-y-4">
+            <div className="flex items-center justify-between gap-3 p-3.5 bg-gradient-to-r from-amber-950/90 via-[#221005] to-black border border-amber-600/70 rounded-2xl">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-10 h-10 rounded-xl bg-amber-950 border border-amber-500/60 flex items-center justify-center text-amber-300 shrink-0">
+                  <Swords className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <h4 className="font-cinzel font-black text-amber-100 text-sm sm:text-base">
+                    Hiệp Sĩ Kiếm Gỉ {player ? `(${player.name})` : ''}
+                  </h4>
+                  <p className="text-xs text-amber-300/80">
+                    Chọn con Sói ngồi gần nhất bên trái (chết đêm kế tiếp)
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="relative">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={hunterSearchQuery}
+                onChange={(e) => setHunterSearchQuery(e.target.value)}
+                placeholder="Tìm tên hoặc số ghế Sói..."
+                className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-amber-500"
+              />
+            </div>
+
+            <div className="space-y-2 max-h-[45vh] overflow-y-auto pr-1">
+              {filteredWolves.length === 0 ? (
+                <div className="text-center py-4 text-xs text-slate-400">
+                  Không còn Ma Sói nào còn sống
+                </div>
+              ) : filteredWolves.map(p => (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => {
+                    onSaveAction('rusty_sword', p.id);
+                    onClose();
+                  }}
+                  className={`w-full flex items-center justify-between p-3 rounded-2xl border text-left transition-all cursor-pointer active:scale-[0.99] ${
+                    p.poisonedByRustySword
+                      ? 'bg-amber-950/80 border-amber-400 text-amber-100 shadow-[0_0_14px_rgba(245,158,11,0.35)]'
+                      : 'bg-[#18080a] border-rose-800/80 hover:border-amber-500 text-slate-200'
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span className="w-8 h-8 rounded-lg flex items-center justify-center font-mono font-bold text-xs border bg-rose-950 border-rose-700 text-rose-200 shrink-0">
+                      #{p.id}
+                    </span>
+                    <div className="min-w-0">
+                      <div className="font-bold text-sm text-rose-100 truncate">{p.name}</div>
+                      <div className="text-xs text-slate-400 truncate">
+                        {getPlayerRole(p)?.name || 'Ma Sói'}
+                      </div>
+                    </div>
+                  </div>
+                  <span className={`text-xs font-bold px-3 py-1.5 rounded-xl border shrink-0 ${
+                    p.poisonedByRustySword
+                      ? 'bg-amber-600 text-white border-amber-400'
+                      : 'bg-amber-950/80 text-amber-300 border-amber-700'
+                  }`}>
+                    {p.poisonedByRustySword ? 'Đã chọn 🗡️' : 'Nhiễm độc 🗡️'}
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            <div className="pt-2 border-t border-slate-800 flex justify-end gap-2">
+              <GothicButton
+                type="button"
+                size="sm"
+                variant="ghost"
+                onClick={() => {
+                  onSaveAction('rusty_sword', null);
+                  onClose();
+                }}
+              >
+                Bỏ chọn
+              </GothicButton>
+            </div>
+          </div>
+        );
+      }
+
       // ================= KẺ BÁO THÙ TRẢ THÙ =================
       case 'avenger': {
         const avengerPlayer = player || players.find(p => p.currentRoleId === 'ke-bao-thu' || p.roleId === 'ke-bao-thu' || p.originalRoleId === 'ke-bao-thu');

@@ -12,7 +12,8 @@ export default function DayDiscussionTimer({
   formatTime,
   alivePlayers,
   players,
-  nightState = {}
+  nightState = {},
+  isVillageCursed = false
 }) {
   const silencedPlayer = nightState?.silencedPlayerId && !nightState?.moonPriestessSkipped
     ? players.find(p => p.id === nightState.silencedPlayerId)
@@ -33,13 +34,15 @@ export default function DayDiscussionTimer({
   // Transformed Wild Child (Con Hoang hóa Sói do Mẹ chết)
   const transformedWildChildren = players.filter(p => p.isAlive && p.isCursedWolf && p.originalRoleId === 'dua-tre-hoang-da');
 
-  // Living Devoted Servant (Người Đầy Tớ Tận Tụy)
-  const livingServants = players.filter(p => p.isAlive && ((p.currentRoleId || p.roleId) === 'nguoi-day-to-tan-tuy' || getPlayerRole(p)?.id === 'nguoi-day-to-tan-tuy'));
+  // Living Devoted Servant (Người Đầy Tớ Tận Tụy) - bị khóa nếu Già Làng đã nguyền phe Dân
+  const livingServants = !isVillageCursed
+    ? players.filter(p => p.isAlive && ((p.currentRoleId || p.roleId) === 'nguoi-day-to-tan-tuy' || getPlayerRole(p)?.id === 'nguoi-day-to-tan-tuy'))
+    : [];
 
   const aliveWolvesCount = players.filter(p => p.isAlive && isWolfPlayer(p)).length;
   const aliveThirdPartyCount = players.filter(p => p.isAlive && isHostileThirdParty(p)).length;
 
-  if (bearTamer && alivePlayers.length > 2) {
+  if (bearTamer && !isVillageCursed && alivePlayers.length > 2) {
     const sortedAlive = [...alivePlayers].sort((a, b) => a.id - b.id);
     const idx = sortedAlive.findIndex(p => p.id === bearTamer.id);
     if (idx !== -1) {
@@ -298,45 +301,26 @@ export default function DayDiscussionTimer({
 
       {/* BEAR TAMER: NGƯỜI THUẦN PHỤC GẤU */}
       {bearData && (
-        <div className={`p-4 rounded-2xl border backdrop-blur-md transition-all ${
+        <div className={`px-3.5 py-2.5 rounded-2xl border backdrop-blur-md transition-all flex items-center justify-between gap-3 ${
           bearData.bearHasWolf
             ? 'bg-gradient-to-r from-amber-950/80 via-[#261508] to-amber-950/80 border-amber-500 text-amber-200 shadow-[0_0_20px_rgba(245,158,11,0.35)] ring-1 ring-amber-500/40'
             : 'bg-slate-900/60 border-slate-700/60 text-slate-300'
         }`}>
-          <div className="flex items-center gap-3">
-            <span className="text-2xl shrink-0">🐻</span>
-            <div className="flex-1">
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] uppercase font-black tracking-widest text-amber-400">
-                  Kỹ Năng Ban Ngày: Người Thuần Phục Gấu
-                </span>
-                <span className="text-[10px] px-1.5 py-0.2 rounded bg-amber-950/80 border border-amber-700/80 text-amber-300 font-bold">
-                  Ghế #{bearData.bearTamer.id} ({bearData.bearTamer.name})
-                </span>
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="text-xl shrink-0">🐻</span>
+            <div className="min-w-0">
+              <div className="font-cinzel font-bold text-sm truncate">
+                Thần Gấu: #{bearData.bearTamer.id} {bearData.bearTamer.name}
               </div>
-              {bearData.bearHasWolf ? (
-                <div className="mt-1">
-                  <h4 className="font-cinzel font-black text-amber-200 text-sm sm:text-base">
-                    {bearData.isSelfWolf ? 'Gấu gầm: Người Thuần Hóa bị nhiễm Sói' : 'Gấu gầm: Có Ma Sói ngồi kề bên'}
-                  </h4>
-                  <p className="text-xs text-amber-300/80 mt-0.5">
-                    {bearData.isSelfWolf
-                      ? `Bản thân Người Thuần Phục Gấu (#${bearData.bearTamer.id} ${bearData.bearTamer.name}) đã bị nhiễm nanh Sói nên Gấu luôn gầm gừ!`
-                      : `Phát hiện Ma Sói kề cận (#${bearData.leftNeighbor.id} ${bearData.leftNeighbor.name} hoặc #${bearData.rightNeighbor.id} ${bearData.rightNeighbor.name}).`}
-                  </p>
-                </div>
-              ) : (
-                <div className="mt-1">
-                  <h4 className="font-cinzel font-bold text-slate-200 text-sm">
-                    Gấu nằm im ngoan ngoãn
-                  </h4>
-                  <p className="text-xs text-slate-400 mt-0.5">
-                    Hai người chơi ngồi cạnh (#{bearData.leftNeighbor.id} và #{bearData.rightNeighbor.id}) không phải Ma Sói.
-                  </p>
-                </div>
-              )}
             </div>
           </div>
+          <span className={`text-xs font-bold px-2.5 py-1 rounded-xl border shrink-0 ${
+            bearData.bearHasWolf
+              ? 'bg-amber-900/80 border-amber-500 text-amber-100'
+              : 'bg-slate-800/80 border-slate-700 text-slate-400'
+          }`}>
+            {bearData.bearHasWolf ? 'Gấu gầm' : 'Gấu im'}
+          </span>
         </div>
       )}
     </div>

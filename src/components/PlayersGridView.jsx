@@ -148,11 +148,10 @@ export default function PlayersGridView({ players, onOpenAssignRole, onOpenRoste
             );
 
             const renderSubtext = () => {
-              if (!p.isAlive) {
-                return <span className="text-rose-400/90 font-medium">Tử trận</span>;
-              }
               if (!hasRole) {
-                return <span className="text-slate-500 italic">Chưa gán</span>;
+                return !p.isAlive
+                  ? <span className="text-rose-400/90 font-medium">Tử trận</span>
+                  : <span className="text-slate-500 italic">Chưa gán</span>;
               }
               if (p.isCursedWolf && origRole) {
                 return (
@@ -220,7 +219,7 @@ export default function PlayersGridView({ players, onOpenAssignRole, onOpenRoste
                 role={pRole}
                 partner={partner}
                 mode="view"
-                showAvatar={hasRole && p.isAlive}
+                showAvatar={hasRole}
                 badges={badges}
                 subtext={renderSubtext()}
                 onClick={() => onOpenAssignRole(p)}

@@ -28,6 +28,8 @@ export class WerewolfGame {
     this.gameEndResult = state.gameEndResult || null;
     this.currentNightStepIdx = state.currentNightStepIdx || 0;
     this.canWolvesKillTeammates = Boolean(state.canWolvesKillTeammates);
+    this.wolvesWinByEliminatingAllVillagers = Boolean(state.wolvesWinByEliminatingAllVillagers);
+    this.hunterShootOnLoverDeath = state.hunterShootOnLoverDeath !== undefined ? Boolean(state.hunterShootOnLoverDeath) : true;
     this.isVillageCursed = Boolean(state.isVillageCursed);
     this.wolfCanKillDouble = Boolean(state.wolfCanKillDouble);
     this.scapegoatBannedVoterIds = state.scapegoatBannedVoterIds || [];
@@ -189,12 +191,15 @@ export class WerewolfGame {
     const deadHunter = updatedPlayers.find(p => rawResult.killedPlayerIds.includes(p.id) && p.getRole()?.id === 'tho-san');
     if (deadHunter) {
       const isPoisoned = rawResult.poisonedPlayerIds?.includes(deadHunter.id) || deadHunter.deathReason?.includes('độc');
+      const isLoverHeartbreak = deadHunter.deathReason?.includes('người yêu');
       if (isVillageCursed) {
         logs.push(`⚡ Thợ Săn ${deadHunter.name} tử trận nhưng không thể nổ súng do LỜI NGUYỀN GIÀ LÀNG (phe Dân đã mất sạch kỹ năng)!`);
       } else if (deadHunter.isPowerBurned) {
         logs.push(`🔥 Thợ Săn ${deadHunter.name} tử trận nhưng không thể nổ súng do đã bị SÓI LỬA thiêu rụi vũ khí!`);
       } else if (isPoisoned) {
         logs.push(`☠️ Thợ Săn ${deadHunter.name} bị Phù Thủy đầu độc trong lúc ngủ nên bị tê liệt, không thể rút súng bắn!`);
+      } else if (isLoverHeartbreak && !this.hunterShootOnLoverDeath) {
+        logs.push(`💔 Thợ Săn ${deadHunter.name} chết theo người yêu nên không thể nổ súng theo luật bàn chơi!`);
       } else {
         hunterTrigger = deadHunter;
       }
@@ -228,7 +233,7 @@ export class WerewolfGame {
     }
 
     if (!gameEndResult) {
-      const winResult = checkGameEnd(updatedPlayers);
+      const winResult = checkGameEnd(updatedPlayers, { wolvesWinByEliminatingAllVillagers: this.wolvesWinByEliminatingAllVillagers });
       if (winResult.isEnded) gameEndResult = winResult;
     }
 
@@ -252,6 +257,7 @@ export class WerewolfGame {
       deadSheriff,
       hunterTrigger,
       avengerTrigger,
+      rustySwordKnight: rawResult.rustySwordKnight || null,
       transformedShadows,
       transformedWildChildren,
       elderKilledByWitch: rawResult.elderKilledByWitch,
@@ -369,8 +375,8 @@ export class WerewolfGame {
         loverPartnerDied = deadPartner;
         if (deadPartner.isSheriff) deadSheriff = deadPartner;
 
-        // Luật Ma Sói chuẩn: Nếu người yêu chết theo là Thợ Săn và chưa mất phép -> Kích hoạt phát súng hấp hối
-        if (deadPartner.getRole()?.id === 'tho-san' && !isVillageCursed && !deadPartner.isPowerBurned) {
+        // Nếu người yêu chết theo là Thợ Săn -> chỉ bắn khi bật luật hunterShootOnLoverDeath
+        if (deadPartner.getRole()?.id === 'tho-san' && this.hunterShootOnLoverDeath && !isVillageCursed && !deadPartner.isPowerBurned) {
           hunterTrigger = deadPartner;
         }
 
@@ -400,7 +406,7 @@ export class WerewolfGame {
       transformedWildChildren.push(...wcRes2.transformedWildChildren);
     }
 
-    const winResult = checkGameEnd(updatedPlayers);
+    const winResult = checkGameEnd(updatedPlayers, { wolvesWinByEliminatingAllVillagers: this.wolvesWinByEliminatingAllVillagers });
     const gameEndResult = winResult.isEnded ? winResult : null;
 
     const nextGame = this.clone({
@@ -465,7 +471,7 @@ export class WerewolfGame {
       return p;
     });
 
-    const winResult = skipWinCheck ? { isEnded: false } : checkGameEnd(updatedPlayers);
+    const winResult = skipWinCheck ? { isEnded: false } : checkGameEnd(updatedPlayers, { wolvesWinByEliminatingAllVillagers: this.wolvesWinByEliminatingAllVillagers });
     const gameEndResult = winResult.isEnded ? winResult : null;
 
     const nextGame = this.clone({
@@ -522,7 +528,7 @@ export class WerewolfGame {
           loverPartnerDied = deadPartner;
           if (deadPartner.isSheriff) deadSheriff = deadPartner;
           if (deadPartner.getRole()?.id === 'soi-con' || (deadPartner.getRole()?.id === 'anh-em-soi' && !deadPartner.isLittleBrother)) wolfCanKillDouble = true;
-          if (deadPartner.getRole()?.id === 'tho-san' && !this.isVillageCursed && !deadPartner.isPowerBurned) hunterTrigger = deadPartner;
+          if (deadPartner.getRole()?.id === 'tho-san' && this.hunterShootOnLoverDeath && !this.isVillageCursed && !deadPartner.isPowerBurned) hunterTrigger = deadPartner;
         }
       }
 
@@ -538,7 +544,7 @@ export class WerewolfGame {
       logs.push(`🛡️ BÁO THÙ BẤT THÀNH: Kẻ Báo Thù (${avenger.name}) đã chỉ vào ${target.name} (#${target.id}), nhưng người này cùng phe tôn thờ nên được an toàn!`);
     }
 
-    const winResult = checkGameEnd(updatedPlayers);
+    const winResult = checkGameEnd(updatedPlayers, { wolvesWinByEliminatingAllVillagers: this.wolvesWinByEliminatingAllVillagers });
     const gameEndResult = winResult.isEnded ? winResult : null;
 
     const nextGame = this.clone({
@@ -695,7 +701,8 @@ export class WerewolfGame {
         wolfCanKillDouble = true;
         logs.push(`🐺 ${deadP.getRole()?.id === 'anh-em-soi' ? 'SÓI ANH' : 'SÓI CON'} (${deadP.name}) ĐÃ CHẾT! Bầy Ma Sói cuồng nộ: Đêm tiếp theo bầy Sói được cắn 2 người!`);
       }
-      if (deadP.getRole()?.id === 'tho-san' && !this.isVillageCursed && !deadP.isPowerBurned) {
+      const isLoverHeartbreak = deadP.deathReason?.includes('người yêu');
+      if (deadP.getRole()?.id === 'tho-san' && !this.isVillageCursed && !deadP.isPowerBurned && (!isLoverHeartbreak || this.hunterShootOnLoverDeath)) {
         hunterTrigger = deadP;
       }
       if ((deadP.currentRoleId === 'ke-bao-thu' || deadP.roleId === 'ke-bao-thu' || deadP.getRole()?.id === 'ke-bao-thu') && deadP.avengerFaction) {
@@ -713,7 +720,7 @@ export class WerewolfGame {
       });
     });
 
-    const winResult = checkGameEnd(updatedPlayers);
+    const winResult = checkGameEnd(updatedPlayers, { wolvesWinByEliminatingAllVillagers: this.wolvesWinByEliminatingAllVillagers });
     const gameEndResult = winResult.isEnded ? winResult : null;
 
     const nextGame = this.clone({
@@ -810,7 +817,10 @@ export class WerewolfGame {
    * Đánh giá điều kiện thắng cuộc
    */
   checkWinCondition(extraRules = {}) {
-    return checkGameEnd(this.players, extraRules);
+    return checkGameEnd(this.players, {
+      wolvesWinByEliminatingAllVillagers: this.wolvesWinByEliminatingAllVillagers,
+      ...extraRules
+    });
   }
 
   /**
@@ -843,6 +853,8 @@ export class WerewolfGame {
       gameEndResult: this.gameEndResult,
       currentNightStepIdx: this.currentNightStepIdx,
       canWolvesKillTeammates: this.canWolvesKillTeammates,
+      wolvesWinByEliminatingAllVillagers: this.wolvesWinByEliminatingAllVillagers,
+      hunterShootOnLoverDeath: this.hunterShootOnLoverDeath,
       isVillageCursed: this.isVillageCursed,
       wolfCanKillDouble: this.wolfCanKillDouble,
       scapegoatBannedVoterIds: this.scapegoatBannedVoterIds,

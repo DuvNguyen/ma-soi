@@ -1638,6 +1638,49 @@ console.log('🧪 Starting Phase 1 Domain Model & Strategy Tests...\n');
       console.log('✅ Test 73: Devoted Servant (Người Hầu) pre-lynch card steal verified.');
     }
 
-    console.log('\n🎉 ALL 73 DOMAIN ENGINE TESTS PASSED PERFECTLY!\n');
+    // 74. Test Configurable Group Rules: Wolves Win (Eliminate All Villagers) & Hunter Lover Heartbreak Toggle
+    {
+      const wolfP = new Player({ id: 720, name: 'Sói', roleId: 'soi-thuong', isAlive: true });
+      const villagerP = new Player({ id: 721, name: 'Dân', roleId: 'dan-lang', isAlive: true });
+
+      // Default: 1 Wolf vs 1 Villager -> Wolves win
+      const defaultEnd = checkGameEnd([wolfP, villagerP]);
+      assert.strictEqual(defaultEnd.isEnded, true);
+      assert.strictEqual(defaultEnd.winner, 'Werewolves');
+
+      // Eliminate All Villagers rule: 1 Wolf vs 1 Villager -> game continues
+      const strictContinue = checkGameEnd([wolfP, villagerP], { wolvesWinByEliminatingAllVillagers: true });
+      assert.strictEqual(strictContinue.isEnded, false, 'Game must continue under eliminate-all-villagers rule when 1 Villager is still alive');
+
+      // Eliminate All Villagers rule: 1 Wolf vs 0 Villagers -> Wolves win
+      const strictWin = checkGameEnd([wolfP, villagerP.kill('Treo cổ', 'Ngày 1')], { wolvesWinByEliminatingAllVillagers: true });
+      assert.strictEqual(strictWin.isEnded, true);
+      assert.strictEqual(strictWin.winner, 'Werewolves');
+
+      // Hunter dying of lover heartbreak with hunterShootOnLoverDeath = false
+      const loverVillager = new Player({ id: 722, name: 'Người Yêu', roleId: 'dan-lang', isAlive: true, loverId: 723 });
+      const loverHunter = new Player({ id: 723, name: 'Thợ Săn', roleId: 'tho-san', isAlive: true, loverId: 722 });
+      const extraVillager = new Player({ id: 724, name: 'Dân 2', roleId: 'dan-lang', isAlive: true });
+
+      const gameNoLoverShot = new WerewolfGame({
+        roundNumber: 1,
+        isNight: false,
+        players: [wolfP, loverVillager, loverHunter, extraVillager],
+        rolesInGameIds: ['soi-thuong', 'dan-lang', 'tho-san'],
+        hunterShootOnLoverDeath: false
+      });
+
+      const lynchLover = gameNoLoverShot.lynchPlayer(722);
+      assert.strictEqual(lynchLover.loverPartnerDied.id, 723);
+      assert.strictEqual(lynchLover.hunterTrigger, null, 'Hunter dying from lover heartbreak must NOT shoot when hunterShootOnLoverDeath is false');
+
+      // Night wolf bite on loverVillager -> loverHunter dies of heartbreak -> must NOT shoot when hunterShootOnLoverDeath is false
+      const nightNoLoverShot = gameNoLoverShot.resolveNight({ wolfTargetId: 722 });
+      assert.strictEqual(nightNoLoverShot.hunterTrigger, null, 'Hunter dying from night lover heartbreak must NOT shoot when hunterShootOnLoverDeath is false');
+
+      console.log('✅ Test 74: Configurable Wolves Win & Hunter Lover Heartbreak rules verified.');
+    }
+
+    console.log('\n🎉 ALL 74 DOMAIN ENGINE TESTS PASSED PERFECTLY!\n');
   });
 }

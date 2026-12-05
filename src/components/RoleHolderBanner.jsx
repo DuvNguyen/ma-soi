@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { UserCheck, AlertTriangle, AlertCircle, RefreshCw, ChevronDown, ChevronUp, Skull, ShieldCheck, X, SkipForward } from 'lucide-react';
 import { getRoleCapacity } from '../utils/deckUtils';
-import { getPlayerRole, WOLF_ROLE_IDS } from '../utils/roleUtils';
+import { getPlayerRole, WOLF_ROLE_IDS, matchesSearch, removeVietnameseTones } from '../utils/roleUtils';
+import SearchInput from './ui/SearchInput';
 import { useGothicDialog } from '../context/GothicDialogContext';
 
 export default function RoleHolderBanner({
@@ -27,10 +28,12 @@ export default function RoleHolderBanner({
   
   // MẶC ĐỊNH: Nếu chưa có ai giữ vai và vai chưa bị loại do nguyền thì TỰ ĐỘNG MỞ SẴN lưới gán vai
   const [showAssignDropdown, setShowAssignDropdown] = useState(!hasHolders && !isRoleCursedOut);
+  const [searchQuery, setSearchQuery] = useState('');
 
   // Khi chuyển sang vai mới, tự động mở nếu chưa có ai giữ vai và chưa bị loại
   useEffect(() => {
     setShowAssignDropdown(!hasHolders && !isRoleCursedOut);
+    setSearchQuery('');
   }, [currentRole?.id, isRoleCursedOut]);
 
   if (!currentRole) return null;
@@ -116,7 +119,9 @@ export default function RoleHolderBanner({
                   ? 'bg-rose-950 border-rose-500 text-rose-300 font-bold'
                   : 'bg-black/40 border-slate-800 text-slate-400'
               }`} title="Số người giữ vai / Tối đa theo bộ bài">
-                {holders.length}/{capacity}
+                {holders.length - aliveHolders.length > 0
+                  ? `${holders.length}/${capacity} (${aliveHolders.length} sống, ${holders.length - aliveHolders.length} đã chết)`
+                  : `${holders.length}/${capacity}`}
               </span>
             )}
           </div>
@@ -180,12 +185,25 @@ export default function RoleHolderBanner({
       {/* Quick Assign Dropdown Drawer */}
       {showAssignDropdown && !isWolfStep && (
         <div className="mt-3 pt-3 border-t border-slate-800 animate-fade-in space-y-2">
-          <div className="text-xs text-slate-300 flex items-center justify-between gap-1">
-            <span>Người giữ vai <strong>{currentRole.name}</strong> ({holders.length}/{capacity}):</span>
+          <div className="text-xs text-slate-300 flex items-center justify-between gap-2">
+            <span className="truncate">Người giữ vai <strong>{currentRole.name}</strong> ({holders.length}/{capacity}):</span>
+            <SearchInput
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              onClear={() => setSearchQuery('')}
+              placeholder="Tìm tên..."
+              className="w-32 sm:w-44 shrink-0"
+            />
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-1.5 max-h-48 overflow-y-auto pr-1">
-            {players.map(p => {
+            {players
+              .filter(p => {
+                if (!searchQuery) return true;
+                const q = removeVietnameseTones(searchQuery);
+                return matchesSearch(p.name, q) || String(p.id).includes(q);
+              })
+              .map(p => {
               const pCurrentId = p.currentRoleId || p.roleId;
               const isCursed = Boolean(p.isCursedWolf || pCurrentId === 'soi-bi-nguyen');
               const isCurrent = isCursed 
@@ -211,6 +229,7 @@ export default function RoleHolderBanner({
                   disabled={hasOtherRole}
                   onClick={() => {
                     onAssignRole(p.id, currentRole);
+                    setSearchQuery('');
                     if (currentRole.id !== 'hai-chi-em' && currentRole.id !== 'ba-anh-em') {
                       setShowAssignDropdown(false);
                     }

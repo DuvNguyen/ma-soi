@@ -40,7 +40,9 @@ export default function DayPhaseView({
   onClearScapegoatDecree,
   rolesInGame = [],
   deckRoleIds = [],
-  onAssignRole
+  onAssignRole,
+  isVillageCursed = false,
+  onOpenRustySwordModal
 }) {
   const { showConfirm, showAlert } = useGothicDialog();
   const [timeLeft, setTimeLeft] = useState(180); // 3 minutes discussion
@@ -101,6 +103,8 @@ export default function DayPhaseView({
         players={players}
         roundNumber={roundNumber}
         nightLogs={nightLogs}
+        isVillageCursed={isVillageCursed}
+        onOpenRustySwordModal={onOpenRustySwordModal}
       />
 
       {/* 2. Priority Day Event Actions Container */}
@@ -153,6 +157,7 @@ export default function DayPhaseView({
         alivePlayers={alivePlayers}
         players={players}
         nightState={nightState}
+        isVillageCursed={isVillageCursed}
       />
 
       {/* Scapegoat Nominated Player Banner (Lên giàn nghi vấn / giàn treo) */}

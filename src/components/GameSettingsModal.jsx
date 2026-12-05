@@ -11,6 +11,10 @@ export default function GameSettingsModal({
   onClose,
   canWolvesKillTeammates,
   onToggleWolvesKillTeammates,
+  wolvesWinByEliminatingAllVillagers = false,
+  onToggleWolvesWinMode,
+  hunterShootOnLoverDeath = true,
+  onToggleHunterShootOnLoverDeath,
   isTestMode = false,
   onToggleTestMode
 }) {
@@ -129,6 +133,84 @@ export default function GameSettingsModal({
               <span>Lưu ý: Mỗi lần bật/tắt luật này sẽ đặt lại bàn và bắt đầu một ván chơi mới.</span>
             </div>
           </div>
+
+          {/* RULE TOGGLE: WOLVES WIN BY ELIMINATING ALL VILLAGERS */}
+          {onToggleWolvesWinMode && (
+            <div className="p-4 rounded-2xl bg-[#141624] border border-purple-900/70 shadow-lg flex items-start justify-between gap-3">
+              <div className="flex items-start gap-3">
+                <div className="w-9 h-9 rounded-xl bg-rose-950 border border-rose-500/80 flex items-center justify-center text-rose-300 shrink-0 mt-0.5">
+                  <Skull className="w-4 h-4 text-rose-400" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-sm text-slate-100 flex items-center gap-2 flex-wrap">
+                    <span>Sói Thắng Khi Loại Hết Dân (Luật Gốc)</span>
+                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                      wolvesWinByEliminatingAllVillagers
+                        ? 'bg-emerald-950 border-emerald-500 text-emerald-300'
+                        : 'bg-slate-900 border-slate-700 text-slate-400'
+                    }`}>
+                      {wolvesWinByEliminatingAllVillagers ? 'Loại hết Dân' : 'Sói >= Dân'}
+                    </span>
+                  </h4>
+                  <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+                    Bật để chỉ kết thúc khi không còn Dân/Phe 3 nào sống sót. Tắt để Sói thắng ngay khi số Sói bằng hoặc hơn phe đối địch.
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => onToggleWolvesWinMode(!wolvesWinByEliminatingAllVillagers)}
+                className={`hit-44 relative inline-flex h-6 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
+                  wolvesWinByEliminatingAllVillagers ? 'bg-rose-600 shadow-[0_0_12px_rgba(225,29,72,0.6)]' : 'bg-slate-800'
+                }`}
+              >
+                <span
+                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out ${
+                    wolvesWinByEliminatingAllVillagers ? 'translate-x-6' : 'translate-x-0'
+                  }`}
+                />
+              </button>
+            </div>
+          )}
+
+          {/* RULE TOGGLE: HUNTER SHOOTS ON LOVER HEARTBREAK */}
+          {onToggleHunterShootOnLoverDeath && (
+            <div className="p-4 rounded-2xl bg-[#141624] border border-purple-900/70 shadow-lg flex items-start justify-between gap-3">
+              <div className="flex items-start gap-3">
+                <div className="w-9 h-9 rounded-xl bg-amber-950 border border-amber-500/80 flex items-center justify-center text-amber-300 shrink-0 mt-0.5">
+                  <Shield className="w-4 h-4 text-amber-400" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-sm text-slate-100 flex items-center gap-2 flex-wrap">
+                    <span>Thợ Săn Bắn Khi Chết Theo Người Yêu</span>
+                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                      hunterShootOnLoverDeath
+                        ? 'bg-emerald-950 border-emerald-500 text-emerald-300'
+                        : 'bg-slate-900 border-slate-700 text-slate-400'
+                    }`}>
+                      {hunterShootOnLoverDeath ? 'Được Bắn' : 'Không Bắn'}
+                    </span>
+                  </h4>
+                  <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+                    Tắt nếu bàn chơi chỉ cho Thợ Săn nổ súng khi bị Sói cắn hoặc bị treo cổ (chết theo cặp đôi Cupid sẽ không bắn).
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => onToggleHunterShootOnLoverDeath(!hunterShootOnLoverDeath)}
+                className={`hit-44 relative inline-flex h-6 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
+                  hunterShootOnLoverDeath ? 'bg-amber-600 shadow-[0_0_12px_rgba(245,158,11,0.6)]' : 'bg-slate-800'
+                }`}
+              >
+                <span
+                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out ${
+                    hunterShootOnLoverDeath ? 'translate-x-6' : 'translate-x-0'
+                  }`}
+                />
+              </button>
+            </div>
+          )}
 
           {/* TOGGLE TEST MODE (KHÔNG LƯU LỊCH SỬ ĐẤU) */}
           <div className="p-4 rounded-2xl bg-[#141624] border border-amber-900/60 shadow-lg space-y-3">
