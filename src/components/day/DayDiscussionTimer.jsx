@@ -293,7 +293,8 @@ export default function DayDiscussionTimer({
             <button
               type="button"
               onClick={() => triggerHaptic('timer-end')}
-              className="px-3 py-1.5 rounded-[4px] bg-[#7c1d23] text-[#efe2c9] text-xs font-bold flex items-center gap-1.5 shrink-0 cursor-pointer"
+              data-button-variant="secondary"
+              className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-3"
             >
               <Volume2 className="w-3.5 h-3.5" />
               Báo Lại

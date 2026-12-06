@@ -31,7 +31,7 @@ export default function PlayerSeatCard({
   const resolvedRole = role || getPlayerRole(p);
 
   // Faction identifier for CSS token mapping
-  const faction = isWolf ? 'werewolf' : resolvedRole?.teamCode === '3' ? 'neutral' : 'village';
+  const faction = isWolf ? 'wolf' : resolvedRole?.teamCode === '3' ? 'neutral' : 'village';
 
   // Base card surface and border styles (Vintage Woodcut Parchment)
   let cardStyles = '';
@@ -73,11 +73,11 @@ export default function PlayerSeatCard({
       return <Skull className="w-3.5 h-3.5 text-rose-400 shrink-0" aria-label="Tử trận" />;
     }
     if (selected) {
-      if (variant === 'cupid') return <Heart className="w-3.5 h-3.5 text-pink-400 fill-pink-500 animate-bounce" />;
+      if (variant === 'cupid') return <Heart className="w-3.5 h-3.5 text-pink-200 fill-pink-300" />;
       if (variant === 'protect') return <Shield className="w-3.5 h-3.5 text-teal-300 fill-teal-400" />;
-      if (variant === 'wolf') return <Skull className="w-3.5 h-3.5 text-rose-400 fill-rose-500 animate-pulse" />;
+      if (variant === 'wolf') return <Skull className="w-3.5 h-3.5 text-rose-200" />;
       if (variant === 'seer') return <Eye className="w-3.5 h-3.5 text-[#c59b5f]" />;
-      return <Check className="w-3.5 h-3.5 text-emerald-400" />;
+      return <Check className="w-3.5 h-3.5 text-[#f5d294]" />;
     }
     if (isWolf && (mode === 'view' || mode === 'vote')) {
       return <WolfIcon className="w-3 h-3 text-rose-400 shrink-0" />;
@@ -101,7 +101,7 @@ export default function PlayerSeatCard({
       data-faction={faction}
       aria-pressed={selected}
       aria-label={`Ghế ${p.id}, ${p.name}, ${statusLabel}`}
-      className={`grimoire-seat relative p-2 sm:p-2.5 rounded-[4px] border-2 text-left transition-all duration-100 select-none touch-manipulation active:scale-[0.98] cursor-pointer flex flex-col justify-between min-h-[72px] sm:min-h-[84px] overflow-hidden ${cardStyles} ${className}`}
+      className={`grimoire-seat relative p-2 sm:p-2.5 rounded-[4px] border-2 text-left transition-colors duration-100 select-none touch-manipulation active:scale-[0.98] cursor-pointer flex flex-col justify-between min-h-[72px] sm:min-h-[84px] overflow-hidden ${cardStyles} ${className}`}
     >
       {/* Top Headrest Indicator Bar */}
       <div className={`w-6 sm:w-8 h-0.5 sm:h-1 rounded-full mb-1 shrink-0 ${barColor}`} />

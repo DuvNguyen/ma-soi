@@ -56,10 +56,10 @@ export default function GameSettingsModal({
       }}
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/75 backdrop-blur-sm animate-fade-in"
     >
-      <div className="relative bg-gradient-to-b from-[#180407]/95 via-[#0d0204]/90 to-[#070102]/95 backdrop-blur-md border-2 border-[#8a6d43] rounded-3xl w-full max-w-xl max-h-[88dvh] flex flex-col shadow-md ring-1 ring-[#c59b5f] overflow-hidden my-auto">
+      <div className="grimoire-book relative w-full max-w-xl max-h-[88dvh] flex flex-col overflow-hidden my-auto" role="dialog" aria-modal="true" aria-label="Cài đặt luật chơi và hệ thống">
         {/* Werewolf Claw Marks */}
-        <div className="absolute -top-6 -right-6 rotate-12 opacity-80 pointer-events-none">
-          <ClawMarks size={120} color="#a855f7" />
+        <div className="absolute -top-6 -right-6 rotate-12 opacity-20 pointer-events-none">
+          <ClawMarks size={120} color="#8b4b35" />
         </div>
 
         {/* Modal Header */}
@@ -70,11 +70,8 @@ export default function GameSettingsModal({
             </div>
             <div>
               <h3 className="font-cinzel font-black text-base sm:text-xl text-slate-100">
-                CÀI ĐẶT LUẬT CHƠI & HỆ THỐNG
+                Cài Đặt Luật Chơi & Hệ Thống
               </h3>
-              <p className="text-xs text-[#c59b5f]">
-                Tùy chỉnh quy tắc ván đấu và lưu giữ trạng thái
-              </p>
             </div>
           </div>
 
@@ -88,17 +85,17 @@ export default function GameSettingsModal({
         {/* Modal Content - Scrollable */}
         <div className="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1 overscroll-contain pr-2 sm:pr-4">
           {/* RULE TOGGLE: WEREWOLVES CAN BITE TEAMMATES */}
-          <div className="p-4 rounded-2xl bg-[#161311] border border-[#6b5335] shadow-lg space-y-3">
+          <div className="p-4 rounded-card bg-surface-1 border border-line space-y-3">
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-start gap-3">
                 <div className="w-9 h-9 rounded-xl bg-rose-950 border border-rose-500 flex items-center justify-center text-rose-300 shrink-0 mt-0.5">
                   <WolfIcon className="w-5 h-5 text-rose-400" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-sm text-slate-100 flex items-center gap-2">
+                  <h4 className="font-bold text-sm text-slate-100 flex flex-wrap items-center gap-2">
                     <span>Ma Sói Có Thể Cắn Đồng Loại</span>
                     {canWolvesKillTeammates ? (
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-950 border border-emerald-500 text-emerald-300">
+                      <span className="text-caption font-bold px-2 py-0.5 rounded-full bg-surface-2 border border-village/60 text-ink">
                         Đang Bật
                       </span>
                     ) : (
@@ -108,26 +105,19 @@ export default function GameSettingsModal({
                     )}
                   </h4>
                   <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                    Cho phép bầy Ma Sói thống nhất cắn chính đồng bọn trong đêm để lừa Tiên Tri, hoặc loại bỏ đồng bọn khi bị nghi ngờ.
+                    Bầy Sói có thể chọn Sói khác làm mục tiêu trong đêm.
                   </p>
                 </div>
               </div>
 
-              {/* iOS-style toggle switch */}
               <button
                 type="button"
+                role="switch"
+                aria-label="Ma Sói có thể cắn đồng loại"
+                aria-checked={canWolvesKillTeammates}
                 onClick={handleToggle}
-                className={`hit-44 relative inline-flex h-6 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                  canWolvesKillTeammates ? 'bg-rose-600 shadow-[0_0_12px_rgba(225,29,72,0.6)]' : 'bg-slate-800'
-                }`}
-                title="Bấm để bật/tắt luật này"
-              >
-                <span
-                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out ${
-                    canWolvesKillTeammates ? 'translate-x-6' : 'translate-x-0'
-                  }`}
-                />
-              </button>
+                className="grimoire-switch"
+              />
             </div>
 
             <div className="p-2.5 rounded-xl bg-amber-950/40 border border-amber-900/60 text-amber-300/90 text-[11px] flex items-center gap-2">
@@ -138,7 +128,7 @@ export default function GameSettingsModal({
 
           {/* RULE TOGGLE: WOLVES WIN BY ELIMINATING ALL VILLAGERS */}
           {onToggleWolvesWinMode && (
-            <div className="p-4 rounded-2xl bg-[#161311] border border-[#6b5335] shadow-lg flex items-start justify-between gap-3">
+            <div className="p-4 rounded-card bg-surface-1 border border-line flex items-start justify-between gap-3">
               <div className="flex items-start gap-3">
                 <div className="w-9 h-9 rounded-xl bg-rose-950 border border-rose-500/80 flex items-center justify-center text-rose-300 shrink-0 mt-0.5">
                   <Skull className="w-4 h-4 text-rose-400" />
@@ -148,36 +138,31 @@ export default function GameSettingsModal({
                     <span>Sói Thắng Khi Loại Hết Dân (Luật Gốc)</span>
                     <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
                       wolvesWinByEliminatingAllVillagers
-                        ? 'bg-emerald-950 border-emerald-500 text-emerald-300'
+                        ? 'bg-surface-2 border-village/60 text-ink'
                         : 'bg-[#1a1410] border-slate-700 text-slate-400'
                     }`}>
-                      {wolvesWinByEliminatingAllVillagers ? 'Loại hết Dân' : 'Sói >= Dân'}
+                      {wolvesWinByEliminatingAllVillagers ? 'Loại hết Dân' : 'Sói ≥ Dân'}
                     </span>
                   </h4>
                   <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                    Bật để chỉ kết thúc khi không còn Dân/Phe 3 nào sống sót. Tắt để Sói thắng ngay khi số Sói bằng hoặc hơn phe đối địch.
+                    Sói thắng khi loại hết Dân và phe thứ ba, hoặc khi quân số bằng hay vượt phe đối địch, tùy chế độ.
                   </p>
                 </div>
               </div>
               <button
                 type="button"
+                role="switch"
+                aria-label="Sói thắng khi loại hết Dân"
+                aria-checked={wolvesWinByEliminatingAllVillagers}
                 onClick={() => onToggleWolvesWinMode(!wolvesWinByEliminatingAllVillagers)}
-                className={`hit-44 relative inline-flex h-6 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                  wolvesWinByEliminatingAllVillagers ? 'bg-rose-600 shadow-[0_0_12px_rgba(225,29,72,0.6)]' : 'bg-slate-800'
-                }`}
-              >
-                <span
-                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out ${
-                    wolvesWinByEliminatingAllVillagers ? 'translate-x-6' : 'translate-x-0'
-                  }`}
-                />
-              </button>
+                className="grimoire-switch"
+              />
             </div>
           )}
 
           {/* RULE TOGGLE: HUNTER SHOOTS ON LOVER HEARTBREAK */}
           {onToggleHunterShootOnLoverDeath && (
-            <div className="p-4 rounded-2xl bg-[#161311] border border-[#6b5335] shadow-lg flex items-start justify-between gap-3">
+            <div className="p-4 rounded-card bg-surface-1 border border-line flex items-start justify-between gap-3">
               <div className="flex items-start gap-3">
                 <div className="w-9 h-9 rounded-xl bg-amber-950 border border-amber-500/80 flex items-center justify-center text-amber-300 shrink-0 mt-0.5">
                   <Shield className="w-4 h-4 text-amber-400" />
@@ -187,42 +172,37 @@ export default function GameSettingsModal({
                     <span>Thợ Săn Bắn Khi Chết Theo Người Yêu</span>
                     <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
                       hunterShootOnLoverDeath
-                        ? 'bg-emerald-950 border-emerald-500 text-emerald-300'
+                        ? 'bg-surface-2 border-village/60 text-ink'
                         : 'bg-[#1a1410] border-slate-700 text-slate-400'
                     }`}>
                       {hunterShootOnLoverDeath ? 'Được Bắn' : 'Không Bắn'}
                     </span>
                   </h4>
                   <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                    Tắt nếu bàn chơi chỉ cho Thợ Săn nổ súng khi bị Sói cắn hoặc bị treo cổ (chết theo cặp đôi Cupid sẽ không bắn).
+                    Phát súng cuối khi Thợ Săn chết theo cặp đôi Cupid.
                   </p>
                 </div>
               </div>
               <button
                 type="button"
+                role="switch"
+                aria-label="Thợ Săn bắn khi chết theo người yêu"
+                aria-checked={hunterShootOnLoverDeath}
                 onClick={() => onToggleHunterShootOnLoverDeath(!hunterShootOnLoverDeath)}
-                className={`hit-44 relative inline-flex h-6 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                  hunterShootOnLoverDeath ? 'bg-amber-600 shadow-[0_0_12px_rgba(245,158,11,0.6)]' : 'bg-slate-800'
-                }`}
-              >
-                <span
-                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out ${
-                    hunterShootOnLoverDeath ? 'translate-x-6' : 'translate-x-0'
-                  }`}
-                />
-              </button>
+                className="grimoire-switch"
+              />
             </div>
           )}
 
           {/* TOGGLE TEST MODE (KHÔNG LƯU LỊCH SỬ ĐẤU) */}
-          <div className="p-4 rounded-2xl bg-[#161311] border border-amber-900/60 shadow-lg space-y-3">
+          <div className="p-4 rounded-card bg-surface-1 border border-line space-y-3">
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-start gap-3">
                 <div className="w-9 h-9 rounded-xl bg-amber-950 border border-amber-500/80 flex items-center justify-center text-amber-300 shrink-0 mt-0.5">
                   <FlaskConical className="w-5 h-5 text-amber-400" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-sm text-slate-100 flex items-center gap-2">
+                  <h4 className="font-bold text-sm text-slate-100 flex flex-wrap items-center gap-2">
                     <span title="Chế Độ Thử Nghiệm (Test Mode)">Chế Độ Thử Nghiệm</span>
                     {isTestMode ? (
                       <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-950 border border-amber-500 text-amber-300">
@@ -235,7 +215,7 @@ export default function GameSettingsModal({
                     )}
                   </h4>
                   <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                    Dành cho Quản trò thử nghiệm tương tác role hoặc test ván đấu. Khi bật, ván chơi diễn ra bình thường nhưng kết quả sẽ không lưu vào Lịch sử Đấu.
+                    Ván thử không xuất hiện trong lịch sử đấu.
                   </p>
                 </div>
               </div>
@@ -243,30 +223,24 @@ export default function GameSettingsModal({
               {/* Toggle Switch */}
               <button
                 type="button"
+                role="switch"
+                aria-label="Chế độ thử nghiệm"
+                aria-checked={isTestMode}
                 onClick={() => onToggleTestMode && onToggleTestMode(!isTestMode)}
-                className={`hit-44 relative inline-flex h-6 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                  isTestMode ? 'bg-amber-600 shadow-[0_0_12px_rgba(217,119,6,0.6)]' : 'bg-slate-800'
-                }`}
-                title="Bật/tắt chế độ thử nghiệm"
-              >
-                <span
-                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out ${
-                    isTestMode ? 'translate-x-6' : 'translate-x-0'
-                  }`}
-                />
-              </button>
+                className="grimoire-switch"
+              />
             </div>
 
             {isTestMode && (
               <div className="p-2.5 rounded-xl bg-amber-950/60 border border-amber-700/80 text-amber-200 text-[11px] flex items-center gap-2">
-                <span className="font-bold">🧪 ĐANG BẬT:</span>
+                <span className="font-bold">🧪 Đang bật</span>
                 <span>Ván đấu này sẽ KHÔNG ghi vào lịch sử lưu trữ.</span>
               </div>
             )}
           </div>
 
           {/* SYSTEM AUTO SAVE STATE STATUS CARD */}
-          <div className="p-4 rounded-2xl bg-[#161311] border border-[#6b5335] shadow-lg space-y-2">
+          <div className="p-4 rounded-card bg-surface-1 border border-line space-y-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-[#2a2016] border border-[#c59b5f] flex items-center justify-center text-[#c59b5f] shrink-0">
@@ -277,24 +251,27 @@ export default function GameSettingsModal({
                     Tự Động Lưu Ván
                   </h4>
                   <p className="text-xs text-slate-400">
-                    Bảo toàn 100% dữ liệu ván đấu khi tải lại trang
+                    Lưu tiến độ khi tải lại trang
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-950/80 border border-emerald-500 text-emerald-300 text-xs font-bold shadow-sm">
-                <Check className="w-3.5 h-3.5 text-emerald-400" />
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-2 border border-village/60 text-ink text-xs font-bold shadow-sm">
+                <Check className="w-3.5 h-3.5 text-village" />
                 <span>Hoạt Động</span>
               </div>
             </div>
 
             <div className="pl-12 flex items-center justify-between gap-2 flex-wrap">
               <p className="text-[11px] text-slate-400">
-                Bộ bài & nhóm người chơi được cache 7 ngày (tự xóa khi lưu/sửa/xóa).
+                Bộ bài và nhóm người chơi
               </p>
-              <button
+              <GothicButton
                 type="button"
+                size="sm"
+                variant="secondary"
                 disabled={isRefreshingCache}
+                aria-busy={isRefreshingCache}
                 onClick={async () => {
                   setIsRefreshingCache(true);
                   try {
@@ -304,24 +281,25 @@ export default function GameSettingsModal({
                       fetchRosters({ forceRefresh: true })
                     ]);
                     showAlert({
-                      title: 'ĐÃ LÀM MỚI CACHE',
-                      message: 'Đã xóa cache cũ và tải lại danh sách bộ bài & nhóm người chơi mới nhất từ Neon DB.',
+                      title: 'Đã cập nhật dữ liệu',
+                      message: 'Bộ bài và nhóm người chơi đã được tải lại.',
                       variant: 'cyan'
                     });
                   } finally {
                     setIsRefreshingCache(false);
                   }
                 }}
-                className="text-xs font-bold px-2.5 py-1 rounded-xl border border-[#8a6d43]/80 bg-[#2a2016] hover:bg-[#332412] text-[#efe2c9] flex items-center gap-1.5 cursor-pointer disabled:opacity-50 shrink-0"
               >
-                <RefreshCw className={`w-3.5 h-3.5 ${isRefreshingCache ? 'animate-spin' : ''}`} />
-                <span>{isRefreshingCache ? 'Đang tải...' : 'Làm mới cache'}</span>
-              </button>
+                <span className="inline-flex items-center gap-1.5">
+                  <RefreshCw className={`w-3.5 h-3.5 ${isRefreshingCache ? 'animate-spin' : ''}`} aria-hidden="true" />
+                  {isRefreshingCache ? 'Đang tải…' : 'Tải lại dữ liệu'}
+                </span>
+              </GothicButton>
             </div>
           </div>
 
           {/* IPHONE PWA APP INSTALLATION CARD */}
-          <div className="p-4 rounded-2xl bg-[#161311] border border-[#6b5335] shadow-lg space-y-3">
+          <div className="p-4 rounded-card bg-surface-1 border border-line space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-[#2a2016] border border-[#c59b5f] flex items-center justify-center text-[#c59b5f] shrink-0">
@@ -338,8 +316,8 @@ export default function GameSettingsModal({
               </div>
 
               {isStandalone ? (
-                <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-950/80 border border-emerald-500 text-emerald-300 text-xs font-bold shadow-sm">
-                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-2 border border-village/60 text-ink text-xs font-bold shadow-sm">
+                  <Check className="w-3.5 h-3.5 text-village" />
                   <span>Đã Cài Đặt</span>
                 </div>
               ) : (
@@ -347,6 +325,7 @@ export default function GameSettingsModal({
                   type="button"
                   size="sm"
                   variant="witch"
+                  aria-expanded={showIosGuide}
                   onClick={() => setShowIosGuide(!showIosGuide)}
                 >
                   {showIosGuide ? 'Thu Gọn ▲' : 'Xem Hướng Dẫn ▼'}
@@ -375,7 +354,7 @@ export default function GameSettingsModal({
                       <span>(Add to Home Screen).</span>
                     </li>
                   </ol>
-                  <p className="text-[11px] text-emerald-400/90 italic pt-1">
+                  <p className="text-[11px] text-village/90 italic pt-1">
                     ✓ Sau khi thêm, icon Ma Sói sẽ xuất hiện ngoài màn hình iPhone. Mở lên sẽ chạy toàn màn hình, không có thanh URL Safari, chạy mượt mà offline!
                   </p>
                 </div>

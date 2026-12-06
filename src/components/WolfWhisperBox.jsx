@@ -178,25 +178,19 @@ export default function WolfWhisperBox({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#080102]/98 backdrop-blur-md overflow-y-auto overscroll-contain p-3 sm:p-6 pb-32 sm:pb-16 animate-fade-in text-slate-100 touch-pan-y">
+    <div role="dialog" aria-modal="true" aria-label="Chuyền máy cho bầy Sói" className="fixed inset-0 z-50 bg-bg/95 backdrop-blur-md overflow-y-auto overscroll-contain modal-safe-overlay p-3 sm:p-6 pb-32 sm:pb-16 animate-fade-in text-ink touch-pan-y">
       <div className="max-w-xl w-full mx-auto space-y-4 py-2">
-        <div className="rounded-3xl border border-rose-900/80 bg-gradient-to-b from-[#1c0407] via-[#100204] to-[#0a0102] p-4 sm:p-5 shadow-[0_0_35px_rgba(225,29,72,0.35)] ring-1 ring-rose-500/40 space-y-4">
+        <div className="grimoire-book p-3 sm:p-5 space-y-4">
           {/* Header */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rose-900/60 pb-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-rose-950 border border-rose-500 flex items-center justify-center text-rose-300 shadow-[0_0_12px_rgba(225,29,72,0.6)]">
-                <Skull className="w-5 h-5 animate-pulse text-rose-400" />
+              <div className="w-9 h-9 rounded-control bg-[#321510] border border-wolf flex items-center justify-center text-rose-200">
+                <Skull className="w-5 h-5" aria-hidden="true" />
               </div>
               <div>
                 <h4 className="font-cinzel font-black text-sm sm:text-base text-rose-100 flex items-center gap-2">
-                  <span>HỘP NHẮN TIN BÍ MẬT CỦA BẦY SÓI</span>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-rose-950 border border-rose-600 text-rose-300 font-sans font-bold">
-                    {timerDuration}s
-                  </span>
+                  <span>Tin Nhắn Bầy Sói</span>
                 </h4>
-                <p className="text-[11px] text-rose-300/70">
-                  Chuyền máy cho từng con Sói chọn mục tiêu & nhắn tin trong im lặng
-                </p>
               </div>
             </div>
 
@@ -212,8 +206,10 @@ export default function WolfWhisperBox({
               <button
                 type="button"
                 data-testid="wolf-timer-settings-btn"
+                aria-label={`Thời gian chuyền máy, ${timerDuration} giây`}
                 onClick={() => setShowSettings(!showSettings)}
-                className="hit-44 py-1.5 px-2.5 rounded-xl bg-[#260509] hover:bg-[#3d080e] border border-rose-800/80 text-caption font-bold text-rose-200 flex items-center gap-1.5 transition-colors cursor-pointer"
+                aria-expanded={showSettings}
+                className="grimoire-choice inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-2.5"
               >
                 <Settings className="w-3.5 h-3.5" />
                 <span>{timerDuration}s</span>
@@ -250,11 +246,8 @@ export default function WolfWhisperBox({
                     key={secs}
                     type="button"
                     onClick={() => handleUpdateDuration(secs)}
-                    className={`hit-44 py-1.5 px-3 rounded-xl text-caption font-bold transition-all cursor-pointer border ${
-                      timerDuration === secs
-                        ? 'bg-rose-600 text-white border-rose-400 shadow-[0_0_12px_rgba(225,29,72,0.6)]'
-                        : 'bg-[#150204] text-rose-300 border-rose-900 hover:border-rose-700'
-                    }`}
+                    aria-pressed={timerDuration === secs}
+                    className="grimoire-choice inline-flex items-center justify-center gap-1.5 text-caption font-semibold min-w-11 px-2"
                   >
                     {secs}s {secs === 25 ? '⭐' : ''}
                   </button>
@@ -272,7 +265,8 @@ export default function WolfWhisperBox({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="mt-2 px-4 py-2 rounded-xl bg-rose-900 hover:bg-rose-800 text-white font-bold text-xs cursor-pointer"
+                  data-button-variant="secondary"
+                  className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold mt-2 px-4"
                 >
                   Đóng Chuyền Máy
                 </button>
@@ -295,13 +289,8 @@ export default function WolfWhisperBox({
                         setTimeLeft(timerDuration);
                         setIsRunning(false);
                       }}
-                      className={`py-1.5 px-3 rounded-2xl text-xs font-bold transition-all shrink-0 flex items-center gap-2 border cursor-pointer ${
-                        isActive
-                          ? 'bg-gradient-to-r from-rose-800 to-rose-950 text-white border-rose-400 shadow-[0_0_16px_rgba(225,29,72,0.6)] ring-1 ring-rose-400 scale-[1.02]'
-                          : hasWhispered
-                          ? 'bg-[#1c0407] text-rose-300 border-rose-800'
-                          : 'bg-[#120204] text-rose-400/60 border-rose-950 hover:border-rose-800'
-                      }`}
+                      aria-pressed={isActive}
+                      className="grimoire-choice inline-flex items-center justify-center gap-1.5 text-caption font-semibold shrink-0 px-3"
                     >
                       <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black ${
                         isActive ? 'bg-rose-500 text-white' : 'bg-rose-950 text-rose-400 border border-rose-800'
@@ -317,20 +306,17 @@ export default function WolfWhisperBox({
 
               {/* ACTIVE WOLF HAND-OFF CARD */}
               {currentWolf && (
-                <div className="p-4 rounded-2xl bg-gradient-to-b from-[#240508] to-[#140204] border border-rose-600/90 shadow-2xl relative overflow-hidden space-y-3.5">
-                  {timeLeft <= 5 && isRunning && (
-                    <div className="absolute inset-0 bg-rose-600/15 animate-ping pointer-events-none"></div>
-                  )}
+                <div className="p-3 sm:p-4 rounded-card bg-[#251413] border border-[#733f34] space-y-3.5">
 
                   {/* Header & Countdown Clock */}
-                  <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-b border-rose-900/60 pb-3">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#733f34] pb-3">
                     <div className="flex items-center gap-3">
-                      <div className="w-11 h-11 rounded-2xl bg-rose-950 border-2 border-rose-500 flex items-center justify-center shadow-[0_0_15px_rgba(225,29,72,0.7)] shrink-0 p-2">
+                      <div className="w-11 h-11 rounded-control bg-[#321510] border border-wolf flex items-center justify-center shrink-0 p-2">
                         <WolfIcon className="w-full h-full" />
                       </div>
                       <div>
-                        <div className="text-[10px] uppercase font-bold tracking-widest text-rose-400">
-                          ĐANG CHUYỀN MÁY CHO SÓI {activeWolfIndex + 1}/{livingWolves.length}:
+                        <div className="text-caption font-bold text-[#e2b7aa]">
+                          Sói {activeWolfIndex + 1}/{livingWolves.length}
                         </div>
                         <div className="text-base sm:text-lg font-black font-cinzel text-white flex items-center gap-2">
                           <span>{currentWolf.name}</span>
@@ -341,10 +327,10 @@ export default function WolfWhisperBox({
 
                     {/* COUNTDOWN TIMER DISPLAY */}
                     <div className="flex items-center gap-2.5 bg-[#0c0103] px-3.5 py-1.5 rounded-2xl border border-rose-800/80 shadow-inner">
-                      <Clock className={`w-4 h-4 ${timeLeft <= 5 ? 'text-rose-400 animate-bounce' : 'text-amber-400'}`} />
+                      <Clock className={`w-4 h-4 ${timeLeft <= 5 ? 'text-rose-300' : 'text-amber-400'}`} />
                       <div className="text-center">
                         <div className={`text-xl sm:text-2xl font-black font-cinzel tracking-wider tabular-nums ${
-                          timeLeft <= 5 ? 'text-rose-400 animate-pulse drop-shadow-[0_0_10px_rgba(225,29,72,0.9)]' : 'text-amber-300'
+                          timeLeft <= 5 ? 'text-rose-300' : 'text-amber-300'
                         }`}>
                           {timeLeft < 10 ? `0${timeLeft}` : timeLeft}s
                         </div>
@@ -403,12 +389,13 @@ export default function WolfWhisperBox({
 
                   {/* Step 1: Text message / Secret note input */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-rose-200 block">
-                      Nhắn tin bí mật cho bầy Sói
+                    <label htmlFor="wolf-whisper-message" className="text-caption font-bold text-rose-200 block">
+                      Lời nhắn bí mật
                     </label>
                     <div className="flex gap-2">
                       <input
                         type="text"
+                        id="wolf-whisper-message"
                         value={messageText}
                         onChange={(e) => setMessageText(e.target.value)}
                         onKeyDown={(e) => {
@@ -417,8 +404,7 @@ export default function WolfWhisperBox({
                             handleSendAndNextWolf();
                           }
                         }}
-                        placeholder="Nhập tin nhắn bí mật (VD: cắn người này, tôi giả Tiên Tri...)"
-                        className="flex-1 bg-[#120204] border border-rose-800/80 rounded-xl px-3 py-2 text-xs text-rose-100 placeholder:text-rose-400/40 focus:outline-none focus:border-rose-400 transition-colors"
+                        className="flex-1 min-w-0 min-h-11 bg-bg border border-[#733f34] rounded-control px-3 py-2 text-body text-ink"
                       />
                     </div>
 
@@ -429,7 +415,7 @@ export default function WolfWhisperBox({
                           key={note}
                           type="button"
                           onClick={() => setMessageText(prev => prev ? `${prev} - ${note}` : note)}
-                          className="shrink-0 px-2 py-0.5 rounded-lg bg-[#180306] hover:bg-[#25050a] border border-rose-900/60 text-[10px] text-rose-300/80 transition-colors cursor-pointer"
+                          className="grimoire-choice inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-2 shrink-0"
                         >
                           + {note}
                         </button>
@@ -441,7 +427,7 @@ export default function WolfWhisperBox({
                   <div className="space-y-1.5 pt-1">
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-bold text-rose-200">
-                        Mục tiêu muốn cắn <span className="text-[11px] text-rose-400/70 font-normal">(tùy chọn hoặc chỉ tay)</span>
+                        Mục tiêu đề xuất
                       </span>
                       {proposedTargetId && (
                         <button
@@ -466,15 +452,16 @@ export default function WolfWhisperBox({
                             key={p.id}
                             type="button"
                             disabled={isBlocked}
+                            aria-pressed={isSelected}
                             onClick={() => {
                               if (isBlocked) return;
                               setProposedTargetId(isSelected ? null : p.id);
                             }}
-                            className={`px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5 ${
+                            className={`grimoire-picker px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5 ${
                               isBlocked
                                 ? 'bg-[#120204]/60 border-rose-950/40 text-rose-800/60 cursor-not-allowed opacity-40 line-through'
                                 : isSelected
-                                ? 'bg-rose-600 text-white border-rose-400 shadow-[0_0_12px_rgba(225,29,72,0.8)] font-bold cursor-pointer active:scale-95'
+                                ? 'bg-[#55241c] text-ink border-[#d39468] font-bold cursor-pointer'
                                 : isSelfOrWolf
                                 ? 'bg-[#180306] border-rose-950 text-rose-400/80 hover:border-rose-800 cursor-pointer active:scale-95'
                                 : 'bg-[#0f0103] hover:bg-[#200307] border-rose-900/60 text-slate-200 cursor-pointer active:scale-95'
@@ -499,7 +486,7 @@ export default function WolfWhisperBox({
                       {activeWolfIndex < livingWolves.length - 1 ? (
                         <span>➔ Chuyền tiếp cho: <strong className="text-rose-100">{livingWolves[activeWolfIndex + 1]?.name}</strong></span>
                       ) : (
-                        <span className="text-emerald-400 font-bold">✓ Sói cuối cùng trong bầy đêm nay</span>
+                        <span className="text-village font-bold">Sói cuối cùng</span>
                       )}
                     </div>
 

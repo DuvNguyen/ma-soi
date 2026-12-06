@@ -1,5 +1,11 @@
 # Session Handover - Werewolf Moderator Web App
 
+## 0. Phiên Mới Nhất (2026-12-06, đang chuẩn bị push) — Hoàn Thiện Gothic UI & Sửa Mobile
+- **Đồng bộ lại giao diện Gothic Bento**: Chuẩn hóa nút, modal, ô tìm kiếm, banner, bảng ngày/đêm và các màn hình setup/role theo tông obsidian, gỗ tối, vàng đồng; thêm asset nút trong `public/ui/` và cập nhật nền ngày/đêm trong [index.css](file:///projects/werewolf/src/index.css). Cập nhật cache asset tại [sw.js](file:///projects/werewolf/public/sw.js).
+- **Sửa thao tác mobile ở Sơ Đồ**: Đưa [PlayerJourneyModal.jsx](file:///projects/werewolf/src/components/PlayerJourneyModal.jsx) lên portal ở `document.body`, để modal không bị header sticky che; chuyển nút nhật ký khỏi phần tử `<button>` lồng nhau trong [PlayersGridView.jsx](file:///projects/werewolf/src/components/PlayersGridView.jsx), và giữ nội dung modal cuộn bên trong [GothicModalContainer.jsx](file:///projects/werewolf/src/components/ui/GothicModalContainer.jsx). Tăng vùng chạm cho hai chế độ Sơ Đồ Chuỗi / Dòng Thời Gian.
+- **Kiểm tra đã chạy trước khi bàn giao**: `npm run build` và `npm test` đều PASS ở lượt làm việc trước; kiểm tra thao tác mobile trên viewport 320, 375 và 390px đã PASS. `git diff --check` PASS.
+- **GitNexus**: `detect-changes --scope all` PASS qua CLI cache với 39 file, 51 symbols, 36 execution flows; risk **critical** do phạm vi redesign chạm các component UI dùng chung. `git diff --check` PASS. Commit/push được thực hiện sau khi ghi handover.
+
 > [!IMPORTANT]
 > **Handover Reading Rule (Token-Saving)**:
 > When starting a new session and reading this handover, **only read the first ~60–100 lines** (the latest section at the top) first. Only read further lines in small chunks if you need older historical context or detect that the relevant logic/context is cut off.

@@ -40,9 +40,9 @@ export default function DayVotingSection({
   return (
     <GrimoireFrame innerClassName="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div className="flex items-center justify-between w-full sm:w-auto gap-3">
+        <div className="flex flex-wrap items-center gap-2">
           <h3 className="font-bold text-base text-[#1a1410] flex items-center gap-2 font-cinzel">
-            <Flame className="w-5 h-5 text-[#7c1d23]" />
+            <Flame className="w-5 h-5 text-[#7c1d23] shrink-0" aria-hidden="true" />
             BIỂU QUYẾT TREO CỔ
           </h3>
           {hasStutteringJudge && nightState?.stutteringJudgeSignal && (
@@ -50,34 +50,22 @@ export default function DayVotingSection({
               ⚖️ Dấu hiệu Thẩm Phán: {nightState.stutteringJudgeSignal}
             </span>
           )}
-          {!hasLynchedToday && (
-            <SearchInput
-              value={searchQuery}
-              onChange={e => setSearchQuery(e.target.value)}
-              onClear={() => setSearchQuery('')}
-              placeholder="Tìm tên..."
-              className="w-24 sm:hidden"
-            />
-          )}
         </div>
 
-        <div className="flex items-center gap-2">
-          {!hasLynchedToday && (
-            <SearchInput
-              value={searchQuery}
-              onChange={e => setSearchQuery(e.target.value)}
-              onClear={() => setSearchQuery('')}
-              placeholder="Tìm tên hoặc số ghế..."
-              className="w-36 hidden sm:flex"
-            />
-          )}
-          {hasLynchedToday && (
-            <GothicBadge variant="wolf">
-              <Check className="w-3.5 h-3.5" />
-              Đã xong biểu quyết sáng nay
-            </GothicBadge>
-          )}
-        </div>
+        {hasLynchedToday ? (
+          <GothicBadge variant="wolf">
+            <Check className="w-3.5 h-3.5" aria-hidden="true" />
+            Đã xong biểu quyết sáng nay
+          </GothicBadge>
+        ) : (
+          <SearchInput
+            value={searchQuery}
+            onChange={e => setSearchQuery(e.target.value)}
+            onClear={() => setSearchQuery('')}
+            placeholder="Tìm tên hoặc số ghế…"
+            className="w-full sm:w-56 shrink-0"
+          />
+        )}
       </div>
 
       {/* LOCKED BANNER WHEN 1 PERSON IS ALREADY LYNCHED */}

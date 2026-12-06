@@ -71,7 +71,7 @@ export default function ActionModal({
                       onSaveAction('protect', p.id);
                       onClose();
                     }}
-                    className={`w-full flex items-center justify-between p-3 rounded-2xl border text-left transition-all duration-200 ${
+                    className={`grimoire-picker w-full flex items-center justify-between p-3 rounded-2xl border text-left transition-all duration-200 ${
                       isLastNight
                         ? 'opacity-30 cursor-not-allowed bg-black/40 border-slate-900 text-slate-600'
                         : isCurrentProtected
@@ -172,7 +172,7 @@ export default function ActionModal({
                       setSeerResult({ player: p, isWolf });
                       onSaveAction('seer', p.id);
                     }}
-                    className={`w-full flex items-center justify-between p-3 rounded-2xl border text-left transition-all ${
+                    className={`grimoire-picker w-full flex items-center justify-between p-3 rounded-2xl border text-left transition-all ${
                       isWolf
                         ? 'bg-[#18080a] border-rose-700/80 hover:border-rose-500 shadow-[0_0_12px_rgba(225,29,72,0.35)] text-slate-200'
                         : 'bg-[#161311] hover:bg-[#181a2e] border-slate-800 hover:border-[#8a6d43] text-slate-300'
@@ -234,7 +234,7 @@ export default function ActionModal({
                       onSaveAction('wolves', p.id);
                       onClose();
                     }}
-                    className={`w-full flex items-center justify-between p-3 rounded-2xl border text-left transition-all ${
+                    className={`grimoire-picker w-full flex items-center justify-between p-3 rounded-2xl border text-left transition-all ${
                       isSelected
                         ? 'bg-gradient-to-r from-rose-950 to-black border-rose-500 shadow-[0_0_25px_rgba(225,29,72,0.7)] text-white'
                         : isWolf
@@ -338,7 +338,7 @@ export default function ActionModal({
                 <div className="space-y-1.5 max-h-[35vh] overflow-y-auto pr-1">
                   <button
                     onClick={() => setWitchPoisonId(null)}
-                    className={`w-full p-2.5 text-xs rounded-xl border text-left font-bold transition-colors ${
+                    className={`grimoire-picker w-full p-2.5 text-xs rounded-xl border text-left font-bold transition-colors ${
                       witchPoisonId === null
                         ? 'bg-[#2a2016] border-[#c59b5f] text-[#efe2c9]'
                         : 'bg-[#161311] border-slate-800 text-slate-400'
@@ -354,7 +354,7 @@ export default function ActionModal({
                       <button
                         key={p.id}
                         onClick={() => setWitchPoisonId(p.id)}
-                        className={`w-full flex items-center justify-between p-2.5 rounded-xl border text-left text-xs transition-all ${
+                        className={`grimoire-picker w-full flex items-center justify-between p-2.5 rounded-xl border text-left text-xs transition-all ${
                           isSelected
                             ? 'bg-rose-950 border-rose-500 text-rose-100 shadow-[0_0_15px_rgba(225,29,72,0.6)]'
                             : isWolf
@@ -438,7 +438,7 @@ export default function ActionModal({
                   <button
                     key={p.id}
                     onClick={() => togglePair(p.id)}
-                    className={`p-3 rounded-2xl border text-left transition-all duration-200 flex items-center justify-between ${
+                    className={`grimoire-picker p-3 rounded-2xl border text-left transition-all duration-200 flex items-center justify-between ${
                       isSelected
                         ? 'bg-[#1e1813] border-pink-500 text-white shadow-md ring-1 ring-pink-400'
                         : isWolf
@@ -570,7 +570,7 @@ export default function ActionModal({
                       onSaveAction('hunter', p.id);
                       onClose();
                     }}
-                    className={`w-full flex items-center justify-between p-3 rounded-2xl border text-left transition-all cursor-pointer active:scale-[0.99] ${
+                    className={`grimoire-picker w-full flex items-center justify-between p-3 rounded-2xl border text-left transition-all cursor-pointer active:scale-[0.99] ${
                       isWolf
                         ? 'bg-[#18080a] border-rose-700/90 hover:border-rose-500 shadow-[0_0_14px_rgba(225,29,72,0.4)] text-slate-200'
                         : 'bg-[#161311] hover:bg-[#181a2e] border-slate-800 hover:border-amber-600 text-slate-300'
@@ -673,7 +673,7 @@ export default function ActionModal({
                     onSaveAction('rusty_sword', p.id);
                     onClose();
                   }}
-                  className={`w-full flex items-center justify-between p-3 rounded-2xl border text-left transition-all cursor-pointer active:scale-[0.99] ${
+                  className={`grimoire-picker w-full flex items-center justify-between p-3 rounded-2xl border text-left transition-all cursor-pointer active:scale-[0.99] ${
                     p.poisonedByRustySword
                       ? 'bg-amber-950/80 border-amber-400 text-amber-100 shadow-[0_0_14px_rgba(245,158,11,0.35)]'
                       : 'bg-[#18080a] border-rose-800/80 hover:border-amber-500 text-slate-200'
@@ -787,7 +787,7 @@ export default function ActionModal({
                       onSaveAction('avenger_retaliate', p.id);
                       onClose();
                     }}
-                    className="w-full flex items-center justify-between p-3 rounded-2xl border text-left transition-all duration-200 bg-[#161311] hover:bg-[#1f0b12] border-slate-800 hover:border-rose-600/70 text-slate-300 cursor-pointer"
+                    className="grimoire-picker w-full flex items-center justify-between p-3 rounded-2xl border text-left transition-all duration-200 bg-[#161311] hover:bg-[#1f0b12] border-slate-800 hover:border-rose-600/70 text-slate-300 cursor-pointer"
                   >
                     <div className="flex items-center gap-3">
                       <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs border ${
@@ -872,16 +872,13 @@ export default function ActionModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 md:p-4 bg-black/65 backdrop-blur-sm animate-fade-in">
-      <div className="bg-[#161311] border border-[#6b5335] rounded-3xl w-full max-w-lg overflow-hidden shadow-[0_0_60px_rgba(46,16,101,0.5)] backdrop-blur-md flex flex-col max-h-[92vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 md:p-4 modal-safe-overlay bg-black/65 backdrop-blur-sm animate-fade-in">
+      <div className="grimoire-book w-full max-w-lg overflow-hidden flex flex-col max-h-[92dvh]" role="dialog" aria-modal="true" aria-labelledby="gm-action-title">
         {/* Header */}
-        <div className="flex items-center justify-between p-4 border-b border-[#6b5335] bg-[#161311]">
-          <div className="flex items-center gap-2">
-            <div className="w-2.5 h-2.5 rounded-full bg-[#332412] shadow-md animate-pulse"></div>
-            <h3 className="font-cinzel font-black text-sm md:text-base text-slate-100 uppercase tracking-wider">
-              QUẢN TRÒ THAO TÁC BÍ MẬT
-            </h3>
-          </div>
+        <div className="flex items-center justify-between gap-2 px-4 py-2 border-b border-line bg-surface-1 shrink-0">
+          <h2 id="gm-action-title" className="font-display font-bold text-title text-ink">
+            {actionType === 'assign_role' ? 'Gán Vai & Trạng Thái' : 'Thao Tác Quản Trò'}
+          </h2>
           <IconButton
             icon={X}
             label="Đóng cửa sổ thao tác bí mật"
@@ -890,7 +887,7 @@ export default function ActionModal({
         </div>
 
         {/* Body */}
-        <div className="p-4 md:p-5 overflow-y-auto pb-24 sm:pb-8">
+        <div className="min-h-0 p-3.5 sm:p-5 overflow-y-auto overscroll-contain">
           {renderContent()}
         </div>
       </div>

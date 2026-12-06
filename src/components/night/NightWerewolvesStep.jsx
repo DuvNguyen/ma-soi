@@ -57,7 +57,8 @@ export default function NightWerewolvesStep({
         <button
           type="button"
           onClick={() => setShowWolfWhisper(true)}
-          className="text-xs font-bold px-3 py-1.5 rounded-lg bg-rose-950 hover:bg-rose-900 text-rose-200 border border-rose-700/80 transition-all cursor-pointer shrink-0 flex items-center gap-1 shadow-sm"
+          data-button-variant="secondary"
+          className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-3 shrink-0"
         >
           <span>Mở Chuyền Máy 📱</span>
         </button>
@@ -206,7 +207,8 @@ export default function NightWerewolvesStep({
               <button
                 type="button"
                 onClick={() => onSaveAction('undo_curse_convert', nightState.lastCursedVictimId)}
-                className="text-[11px] font-bold px-2.5 py-1 rounded-[3px] bg-[#3d1115] hover:bg-[#4a1216] border border-[#c59b5f]/60 text-[#f7d5d8] transition-all cursor-pointer self-end sm:self-auto shrink-0 shadow-sm"
+                data-button-variant="secondary"
+                className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-3"
                 title="Hủy nguyền & phục hồi vai ban đầu"
               >
                 ↩ Hoàn tác nguyền
@@ -284,7 +286,7 @@ export default function NightWerewolvesStep({
           <button
             type="button"
             onClick={() => onSaveAction('wolves', null, { wolfSkipped: true })}
-            className={`text-xs px-3 py-1.5 rounded-xl border transition-all font-bold cursor-pointer ${
+            className={`grimoire-picker text-xs px-3 py-1.5 rounded-xl border transition-all font-bold cursor-pointer ${
               nightState.wolfSkipped
                 ? 'bg-[#332412] border-[#c59b5f] text-[#f0d6ab] shadow-sm'
                 : 'bg-[#1a1410] hover:bg-[#2a2016] border-[#6b5335] text-[#d6c4a8]'
@@ -333,7 +335,8 @@ export default function NightWerewolvesStep({
               <button
                 type="button"
                 onClick={() => onSaveAction('curse_convert', wolfVictim.id)}
-                className="px-3.5 py-2 rounded-[3px] text-xs font-black transition-all border cursor-pointer flex items-center gap-1.5 shadow-md bg-[#7c1d23] hover:bg-[#8c272e] text-[#efe2c9] border-[#c59b5f] active:scale-95"
+                data-button-variant="blood"
+                className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-3"
               >
                 <span>🔮 Nguyền thành Sói</span>
               </button>
@@ -363,7 +366,7 @@ export default function NightWerewolvesStep({
             <button
               type="button"
               onClick={() => onSaveAction('little_girl_caught', isCaught ? null : littleGirl.id)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer shrink-0 ${
+              className={`grimoire-picker px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer shrink-0 ${
                 isCaught
                   ? 'bg-rose-950 border-rose-500 text-rose-200 shadow-md'
                   : 'bg-black/60 hover:bg-black/80 border-slate-700 text-slate-300'

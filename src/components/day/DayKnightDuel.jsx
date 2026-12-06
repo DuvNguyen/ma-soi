@@ -79,7 +79,7 @@ export default function DayKnightDuel({
                     onAssignRole(p.id, knightRoleObj);
                   }
                 }}
-                className={`p-2.5 rounded-[3px] border text-left transition-all cursor-pointer flex items-center justify-between active:scale-95 ${
+                className={`grimoire-picker p-2.5 rounded-[3px] border text-left transition-all cursor-pointer flex items-center justify-between active:scale-95 ${
                   hasOtherRole
                     ? 'bg-[#14110f] border-[#3d2e20] text-[#8c785c] hover:border-[#8a6d43]'
                     : 'bg-[#1e1813] hover:bg-[#2a2016] border-[#6b5335] hover:border-[#c59b5f] text-[#efe2c9] shadow-sm'
@@ -195,7 +195,7 @@ export default function DayKnightDuel({
               key={p.id}
               type="button"
               onClick={() => setSelectedKnightTargetId(p.id)}
-              className={`p-2.5 rounded-[3px] border text-left transition-all cursor-pointer flex items-center justify-between ${
+              className={`grimoire-picker p-2.5 rounded-[3px] border text-left transition-all cursor-pointer flex items-center justify-between ${
                 isSelected
                   ? 'bg-[#3d1115] border-[#c59b5f] text-[#efe2c9] ring-1 ring-[#c59b5f]'
                   : 'bg-[#1e1813] hover:bg-[#2a2016] border-[#4a392a] text-[#d6c4a8]'

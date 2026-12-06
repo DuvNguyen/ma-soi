@@ -52,7 +52,8 @@ export default function NightSeerStep({
             <button
               type="button"
               onClick={() => setSelectedSeerTarget(null)}
-              className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-rose-600 hover:bg-rose-500 text-white flex items-center justify-center shadow-lg active:scale-95 transition-all cursor-pointer z-10"
+              data-button-variant="danger"
+              className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold absolute top-2.5 right-2.5 min-w-11"
               title="Đóng thẻ bài"
             >
               <X className="w-5 h-5 stroke-[2.5]" />

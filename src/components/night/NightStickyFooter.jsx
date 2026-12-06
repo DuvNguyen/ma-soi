@@ -24,7 +24,7 @@ export default function NightStickyFooter({
       </GothicButton>
 
       {/* Validation Feedback in Middle */}
-      <div className="flex-1 text-center truncate px-1 sm:px-2">
+      <div className="flex-1 text-center truncate px-1 sm:px-2" aria-live="polite">
         {stepValidation.isDeadRole ? (
           <span className="text-[11px] text-rose-300 font-semibold flex items-center justify-center gap-1 truncate">
             <Skull className="w-3.5 h-3.5 text-rose-400 shrink-0 inline" />
@@ -36,15 +36,15 @@ export default function NightStickyFooter({
             <span className="truncate">{stepValidation.shortMessage || stepValidation.message}</span>
           </span>
         ) : (
-          <span className="text-[11px] text-emerald-400 font-semibold flex items-center justify-center gap-1 truncate" title={stepValidation.message}>
-            <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0 inline" />
+          <span className="text-caption text-ink font-semibold flex items-center justify-center gap-1 truncate" title={stepValidation.message}>
+            <Check className="w-3.5 h-3.5 text-village shrink-0 inline" />
             <span className="truncate">{stepValidation.shortMessage || stepValidation.message || 'Sẵn sàng tiếp tục'}</span>
           </span>
         )}
       </div>
 
       <GothicButton
-        variant={isWolfStep ? 'blood' : 'witch'}
+        variant={isWolfStep ? 'blood' : 'primary'}
         size="md"
         disabled={!stepValidation.isValid}
         onClick={() => onNextStep(false)}

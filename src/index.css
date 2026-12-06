@@ -242,26 +242,32 @@ button, a, input, select, textarea, [role="button"] {
 }
 
 .grimoire-app {
-  --chapter-art: url('/bg-night-woodcut-mobile-v1.webp');
+  --phase-art: url('/bg-night-woodcut-mobile-v1.webp');
+  --phase-wash: linear-gradient(180deg, #10192718 20%, #12152152 58%, #100c09b3);
   --chapter-line: #9f5945;
-  background: radial-gradient(ellipse at top, #3f291c66, transparent 50%),
-    linear-gradient(#100c09bd, #100c09ed), url('/grimoire-leather.jpg') #100c09;
-  background-size: auto, auto, 380px;
+  isolation: isolate;
+  background-color: var(--color-bg);
 }
 
 .grimoire-app[data-phase='day'] {
-  --chapter-art: url('/bg-day-woodcut-mobile-v1.webp');
+  --phase-art: url('/bg-day-woodcut-mobile-v1.webp');
+  --phase-wash: linear-gradient(180deg, #d9983b18 20%, #4f2b1652 58%, #100c09a6);
   --chapter-line: #c19656;
+}
+
+.grimoire-app::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--phase-wash), var(--phase-art) center 6.5rem / cover no-repeat;
 }
 
 .grimoire-masthead {
   background: linear-gradient(180deg, #251a14, #130e0b);
   border-bottom: 1px solid #765638;
   box-shadow: 0 1px #080604, 0 6px 24px #0806049c;
-}
-
-.grimoire-masthead-row {
-  flex-wrap: wrap;
 }
 
 .grimoire-crest,
@@ -283,21 +289,7 @@ button, a, input, select, textarea, [role="button"] {
 }
 
 .grimoire-tab {
-  min-height: 2.25rem;
-  border: 1px solid transparent;
-  border-radius: 2px;
-  color: #d3bda0;
-}
-
-.grimoire-tab:hover,
-.grimoire-tab[aria-pressed='true'] {
-  background: #3d291c;
-  border-color: #9b7346;
-  color: #fff0d1;
-}
-
-.grimoire-tab[aria-pressed='true'] {
-  box-shadow: inset 0 -2px #a27643;
+  font-variant-numeric: tabular-nums;
 }
 
 .grimoire-workspace {
@@ -320,9 +312,7 @@ button, a, input, select, textarea, [role="button"] {
   isolation: isolate;
   border: 1px solid var(--chapter-line);
   border-radius: 4px;
-  background: linear-gradient(0deg, #100a06 0%, #100a0638 58%, transparent 83%),
-    var(--chapter-art) center 10% / cover no-repeat, #16100c;
-  box-shadow: 0 8px 26px #0805038c;
+  background: linear-gradient(0deg, #100a06f2, #100a0666 38%, transparent 73%);
 }
 
 .grimoire-chapter::before {
@@ -385,8 +375,12 @@ button, a, input, select, textarea, [role="button"] {
 }
 
 .grimoire-seat {
-  outline: 1px solid #76563865;
+  outline: 1px solid color-mix(in srgb, var(--f-line, #765638), transparent 45%);
   outline-offset: -4px;
+}
+
+.grimoire-seat[aria-pressed='false'] {
+  background-image: linear-gradient(#f5dfb50a, #74502d1f);
 }
 
 .grimoire-seat-grid {
@@ -398,9 +392,142 @@ button, a, input, select, textarea, [role="button"] {
   outline-offset: 2px;
 }
 
-button[data-button-variant]:not([data-button-variant='ghost']) {
-  border-radius: 4px;
-  box-shadow: inset 0 0 0 1px #fff0c319, 0 2px 0 #0c0805;
+@layer components {
+  .grimoire-button {
+    --button-plate: url('/ui/btn/iron.webp');
+    --button-fill: #201a15;
+    --button-edge: #806248;
+    --button-ink: var(--color-ink);
+    min-height: 2.75rem;
+    background-color: var(--button-fill);
+    color: var(--button-ink);
+    border: 1px solid var(--button-edge);
+    border-radius: 5px;
+    border-image: var(--button-plate) 25 fill / 10px stretch;
+    cursor: pointer;
+    transition: filter 120ms ease, transform 120ms ease;
+  }
+
+  .grimoire-button:where([data-button-variant='primary']) {
+    --button-plate: url('/ui/btn/wax.webp');
+    --button-fill: #601d17;
+    --button-edge: #a57743;
+    --button-ink: #fff0d5;
+  }
+
+  .grimoire-button:where([data-button-variant='blood'], [data-button-variant='danger'], [data-wolf='true']) {
+    --button-plate: url('/ui/btn/blood.webp');
+    --button-fill: #471115;
+    --button-edge: #a94d43;
+    --button-ink: #ffdeda;
+  }
+
+  .grimoire-button:where([data-button-variant='gold']) { --button-ink: #f4d390; }
+  .grimoire-button:where([data-button-variant='cyan']) { --button-ink: #bcdfda; }
+  .grimoire-button:where([data-button-variant='ghost']) {
+    --button-plate: none;
+    --button-fill: transparent;
+    --button-edge: transparent;
+    --button-ink: #e2c8a4;
+  }
+
+  .grimoire-button:where([data-button-variant='ghost']):is(:hover, [aria-expanded='true'], [aria-pressed='true']):enabled {
+    --button-fill: #36261c;
+    --button-edge: #8a6845;
+  }
+
+  .grimoire-button:hover:enabled { filter: brightness(1.18); }
+  .grimoire-button:active:enabled { transform: translateY(1px); }
+  .grimoire-button:disabled {
+    filter: saturate(.4);
+    opacity: .55;
+    cursor: not-allowed;
+  }
+
+  .grimoire-choice {
+    min-height: 2.75rem;
+    border: 1px solid #624830;
+    border-radius: 4px;
+    background: #1d1611;
+    color: #decbaf;
+    cursor: pointer;
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+
+  .grimoire-choice:is(:hover, [aria-pressed='true'], [aria-expanded='true'], [aria-current='step']):enabled {
+    border-color: #a67b4e;
+    color: #fff0d1;
+  }
+
+  .grimoire-choice:is([aria-pressed='true'], [aria-expanded='true'], [aria-current='step']) {
+    background: #442a1e;
+    box-shadow: inset 0 -2px #bb8c52;
+  }
+
+  .grimoire-choice:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+  }
+
+  .grimoire-picker {
+    min-height: 2.75rem;
+    border-radius: 4px;
+  }
+
+  .grimoire-choice[data-faction='wolf'][aria-current='step'] {
+    background: #491b18;
+    border-color: #a96a50;
+  }
+
+  .grimoire-switch {
+    width: 3.5rem;
+    height: 2.75rem;
+    display: grid;
+    align-items: center;
+    position: relative;
+    flex: none;
+    cursor: pointer;
+  }
+
+  .grimoire-switch::before {
+    content: '';
+    height: 1.625rem;
+    border: 1px solid #806248;
+    border-radius: 1rem;
+    background: #160f0b;
+    box-shadow: inset 0 1px 4px #070503;
+  }
+
+  .grimoire-switch::after {
+    content: '';
+    position: absolute;
+    left: .25rem;
+    width: 1.125rem;
+    height: 1.125rem;
+    border: 1px solid #c59b5f;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 25%, #cba97a, #715233 78%);
+    box-shadow: 0 1px 3px #080503;
+    transition: transform 150ms ease;
+  }
+
+  .grimoire-switch[aria-checked='true']::before {
+    background: #542719;
+    border-color: #c59b5f;
+  }
+
+  .grimoire-switch[aria-checked='true']::after {
+    transform: translateX(1.875rem);
+    background: radial-gradient(circle at 35% 25%, #ffe2a3, #aa733b 78%);
+  }
+
+  .grimoire-switch:hover::before { border-color: #d4ae75; }
+}
+
+@media (forced-colors: active) {
+  .grimoire-button { border-image: none; }
+  .grimoire-choice:is([aria-pressed='true'], [aria-expanded='true'], [aria-current='step']),
+  .grimoire-switch[aria-checked='true']::after { border-color: Highlight; }
 }
 
 .grimoire-progress {
@@ -423,21 +550,24 @@ button[data-button-variant]:not([data-button-variant='ghost']) {
 
 @media (min-width: 48rem) {
   .grimoire-app {
-    --chapter-art: url('/bg-night-woodcut-v1.webp');
+    --phase-art: url('/bg-night-woodcut-v1.webp');
   }
 
   .grimoire-app[data-phase='day'] {
-    --chapter-art: url('/bg-day-woodcut-v1.webp');
+    --phase-art: url('/bg-day-woodcut-v1.webp');
   }
-}
 
-@media (min-width: 48rem) and (max-width: 63.99rem) {
-  .grimoire-chapter {
-    background-position: center, center 42%;
+  .grimoire-app::before {
+    background-position: center, center 4rem;
   }
 }
 
 @media (min-width: 64rem) {
+  .grimoire-app::before {
+    background-position: center, left 0 top 4rem;
+    background-size: auto, max(132vw, 150vh) auto;
+  }
+
   .grimoire-workspace {
     grid-template-columns: minmax(0, 1fr) minmax(17rem, 32%);
     grid-template-areas: 'controls chapter';
@@ -447,7 +577,6 @@ button[data-button-variant]:not([data-button-variant='ghost']) {
     position: sticky;
     top: 7.5rem;
     min-height: clamp(23rem, 58vh, 37rem);
-    background-position: center, 56% center;
   }
 
   .grimoire-chapter-title {

@@ -146,7 +146,8 @@ export default function RoleHolderBanner({
                   onConfirm: () => onSkipRole(currentRole.id)
                 });
               }}
-              className="text-xs px-2 py-1 rounded-xl border border-slate-700 bg-[#1a1410] hover:bg-[#2a2016] text-slate-400 hover:text-slate-200 transition-all flex items-center gap-1 cursor-pointer"
+              data-button-variant="secondary"
+              className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-2 min-w-11"
               title="Bỏ qua nếu vai này không có trong làng hoặc không ai giơ tay"
             >
               <SkipForward className="w-3 h-3" />
@@ -158,7 +159,8 @@ export default function RoleHolderBanner({
             <button
               type="button"
               onClick={() => setShowAssignDropdown(!showAssignDropdown)}
-              className="text-xs font-bold px-2.5 py-1 rounded-[4px] border border-[#8a6d43] bg-[#2c2218] hover:bg-[#382b1e] text-[#f3e7d3] transition-all flex items-center gap-1 cursor-pointer shrink-0"
+              data-button-variant="primary"
+              className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-2"
             >
               <RefreshCw className="w-3 h-3" />
               <span>{hasHolders ? 'Đổi vai' : 'Gán vai'}</span>
@@ -232,7 +234,7 @@ export default function RoleHolderBanner({
                       setShowAssignDropdown(false);
                     }
                   }}
-                  className={`p-2 rounded-[4px] text-xs font-semibold text-left border transition-all flex items-center justify-between gap-1.5 ${
+                  className={`grimoire-picker p-2 rounded-[4px] text-xs font-semibold text-left border transition-all flex items-center justify-between gap-1.5 ${
                     isCurrent
                       ? 'bg-[#2c2218] text-[#f3e7d3] border-[#c59b5f] ring-1 ring-[#c59b5f]/60 cursor-pointer'
                       : hasOtherRole

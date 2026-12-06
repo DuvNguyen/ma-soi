@@ -885,11 +885,7 @@ export default function UnifiedGameSetupModal({
                 setActiveTab('deck');
               }}
               aria-pressed={activeTab === 'deck'}
-              className={`px-1 sm:px-6 py-2 sm:py-2.5 min-h-11 rounded-t-md font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1 sm:gap-2 cursor-pointer border-t-2 ${
-                activeTab === 'deck'
-                  ? 'bg-[#161311] text-amber-300 border-amber-500 border-x border-slate-800 relative z-10 shadow-[0_-4px_12px_rgba(0,0,0,0.6)]'
-                  : 'bg-[#161311] text-slate-400 hover:text-slate-200 border-transparent hover:bg-[#161311]'
-              }`}
+              className="grimoire-choice inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-1 sm:px-4"
             >
               <Layers className="hidden sm:block w-4 h-4 text-amber-400 shrink-0" />
               <span>Bộ Bài</span>
@@ -906,11 +902,7 @@ export default function UnifiedGameSetupModal({
                 setActiveTab('players');
               }}
               aria-pressed={activeTab === 'players'}
-              className={`px-1 sm:px-6 py-2 sm:py-2.5 min-h-11 rounded-t-md font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1 sm:gap-2 cursor-pointer border-t-2 ${
-                activeTab === 'players'
-                  ? 'bg-[#161311] text-[#efe2c9] border-[#c59b5f] border-x border-slate-800 relative z-10 shadow-[0_-4px_12px_rgba(0,0,0,0.6)]'
-                  : 'bg-[#161311] text-slate-400 hover:text-slate-200 border-transparent hover:bg-[#161311]'
-              }`}
+              className="grimoire-choice inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-1 sm:px-4"
             >
               <Users className="hidden sm:block w-4 h-4 text-[#c59b5f] shrink-0" />
               <span>Người Chơi</span>
@@ -927,11 +919,7 @@ export default function UnifiedGameSetupModal({
                 setActiveTab('rosters');
               }}
               aria-pressed={activeTab === 'rosters'}
-              className={`px-1 sm:px-6 py-2 sm:py-2.5 min-h-11 rounded-t-md font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1 sm:gap-2 cursor-pointer border-t-2 ${
-                activeTab === 'rosters'
-                  ? 'bg-[#161311] text-rose-300 border-rose-500 border-x border-slate-800 relative z-10 shadow-[0_-4px_12px_rgba(0,0,0,0.6)]'
-                  : 'bg-[#161311] text-slate-400 hover:text-slate-200 border-transparent hover:bg-[#161311]'
-              }`}
+              className="grimoire-choice inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-1 sm:px-4"
             >
               <Bookmark className="hidden sm:block w-4 h-4 text-rose-400 shrink-0" />
               <span>Nhóm Đã Lưu</span>
@@ -978,7 +966,8 @@ export default function UnifiedGameSetupModal({
                     disabled={isSavingTemplate}
                     onClick={handleRestoreDeletedPresets}
                     title="Nạp lại các bộ bài mẫu chuẩn vào Database"
-                    className="px-2.5 py-2 rounded-xl bg-[#1a1410] hover:bg-[#2a2016] border border-slate-700 text-xs text-slate-300 hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-1 cursor-pointer"
+                    data-button-variant="secondary"
+                    className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-3"
                   >
                     <Undo2 className="w-3.5 h-3.5 text-slate-400" />
                     <span>{isSavingTemplate ? 'Đang nạp...' : 'Nạp Bộ Mẫu'}</span>
@@ -990,7 +979,8 @@ export default function UnifiedGameSetupModal({
                       setNewTemplateNameInput(`Bộ bài ${selectedRoleIds.length} lá mới`);
                       setIsSavingAsNew(true);
                     }}
-                    className="px-3 py-2 rounded-xl bg-[#1a1410] hover:bg-[#2a2016] border border-slate-700 hover:border-[#c59b5f] text-slate-200 text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                    data-button-variant="primary"
+                    className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-3"
                   >
                     <Plus className="w-3.5 h-3.5 text-[#c59b5f]" />
                     <span>Tạo Bộ Bài Mới</span>
@@ -1005,7 +995,8 @@ export default function UnifiedGameSetupModal({
                     type="button"
                     disabled={isSavingTemplate}
                     onClick={handleRestoreDeletedPresets}
-                    className="px-3 py-1.5 rounded-xl bg-[#332412] hover:bg-[#4a3620] text-[#efe2c9] text-xs font-bold disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-1.5 cursor-pointer"
+                    data-button-variant="secondary"
+                    className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-3"
                   >
                     <Undo2 className="w-3.5 h-3.5" />
                     <span>{isSavingTemplate ? 'Đang nạp...' : 'Nạp 3 bộ bài mẫu mặc định vào Database'}</span>
@@ -1022,7 +1013,8 @@ export default function UnifiedGameSetupModal({
                       type="button" 
                       onClick={() => setIsSavingAsNew(false)} 
                       aria-label="Đóng form tạo bộ bài"
-                      className="text-slate-400 hover:text-slate-200 cursor-pointer p-1 rounded-lg"
+                      data-button-variant="ghost"
+                      className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold min-w-11 shrink-0"
                     >
                       <X className="w-4 h-4" />
                     </button>
@@ -1276,7 +1268,8 @@ export default function UnifiedGameSetupModal({
                                 type="button"
                                 disabled={isSavingTemplate}
                                 onClick={handleSaveDeckConfig}
-                                className="w-full sm:w-auto px-5 py-2 rounded-xl bg-[#2a2016] hover:bg-[#332412] border border-[#c59b5f] text-white text-xs font-bold shadow-md disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+                                data-button-variant="primary"
+                                className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-4 w-full sm:w-auto"
                               >
                                 <Save className="w-3.5 h-3.5 text-[#efe2c9]" />
                                 <span>{isSavingTemplate ? 'Đang lưu...' : 'Lưu'}</span>
@@ -1293,7 +1286,8 @@ export default function UnifiedGameSetupModal({
                               e.stopPropagation();
                               handleSelectTemplate(t);
                             }}
-                            className={`text-xs font-bold flex items-center gap-1 cursor-pointer transition-colors ${isSelected ? 'text-amber-400' : 'text-slate-400 hover:text-slate-200'}`}
+                            aria-pressed={isSelected}
+                            className="grimoire-choice inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-2"
                           >
                             {isSelected ? (
                               <>
@@ -1315,11 +1309,8 @@ export default function UnifiedGameSetupModal({
                               disabled={settingDefaultId === t.id || t.isDefault}
                               onClick={(e) => handleSetDefaultTemplate(t, e)}
                               title={t.isDefault ? 'Bộ bài mặc định của hệ thống' : 'Đặt làm bộ bài mặc định'}
-                              className={`px-2 py-1.5 rounded-xl border text-xs font-semibold disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center gap-1 cursor-pointer ${
-                                t.isDefault
-                                  ? 'bg-amber-950/70 border-amber-500/80 text-amber-300 shadow-sm'
-                                  : 'bg-[#1a1410] hover:bg-amber-950/40 border-slate-700 hover:border-amber-600/50 text-slate-400 hover:text-amber-300'
-                              }`}
+                              data-button-variant="gold"
+                              className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold min-w-11 px-2"
                             >
                               <Star className={`w-3.5 h-3.5 ${t.isDefault ? 'fill-amber-400 text-amber-400' : ''}`} />
                               <span className="hidden sm:inline">{settingDefaultId === t.id ? 'Đang lưu...' : (t.isDefault ? 'Mặc định' : 'Đặt mặc định')}</span>
@@ -1340,11 +1331,8 @@ export default function UnifiedGameSetupModal({
                                   setShowRoleCustomizer(true);
                                 }
                               }}
-                              className={`px-2.5 py-1.5 rounded-xl border text-xs font-bold disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center gap-1.5 cursor-pointer ${
-                                isEditing
-                                  ? 'bg-amber-950/80 border-amber-500 text-amber-200 shadow-sm'
-                                  : 'bg-[#1a1410] hover:bg-amber-950/50 border-slate-700 hover:border-amber-500/80 text-slate-300 hover:text-amber-300'
-                              }`}
+                              data-button-variant={isEditing ? 'primary' : 'secondary'}
+                              className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-2"
                             >
                               <SlidersHorizontal className="w-3.5 h-3.5 text-amber-400" />
                               <span>{isEditing ? (isSavingTemplate ? 'Đang lưu...' : 'Lưu & Đóng') : 'Sửa Lá Bài'}</span>
@@ -1390,7 +1378,8 @@ export default function UnifiedGameSetupModal({
                   <button
                     type="button"
                     onClick={handleAddPlayer}
-                    className="flex-1 sm:flex-initial px-3 py-1.5 rounded-xl bg-[#2a2016] hover:bg-[#332412] border border-[#c59b5f] text-xs font-bold text-[#efe2c9] transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm active:scale-95"
+                    data-button-variant="primary"
+                    className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold flex-1 sm:flex-initial px-3"
                   >
                     <Plus className="w-3.5 h-3.5 text-[#c59b5f]" />
                     <span>Thêm Người</span>
@@ -1399,7 +1388,8 @@ export default function UnifiedGameSetupModal({
                   <button
                     type="button"
                     onClick={handleOpenBulkEdit}
-                    className="flex-1 sm:flex-initial px-3 py-1.5 rounded-xl bg-[#1a1410] hover:bg-[#2a2016] border border-slate-700 hover:border-[#c59b5f] text-xs font-bold text-slate-200 transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm active:scale-95"
+                    data-button-variant="secondary"
+                    className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold flex-1 sm:flex-initial px-3"
                   >
                     <Edit3 className="w-3.5 h-3.5 text-[#c59b5f]" />
                     <span>Sửa Nhiều</span>
@@ -1412,7 +1402,8 @@ export default function UnifiedGameSetupModal({
                       setIsSaveCurrentAsRosterOpen(true);
                     }}
                     title="Lưu danh sách người chơi hiện tại thành Nhóm vào Neon DB"
-                    className="px-3 py-1.5 rounded-xl bg-rose-950/70 hover:bg-rose-900/90 border border-rose-600/70 text-xs font-bold text-rose-200 transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm active:scale-95"
+                    data-button-variant="secondary"
+                    className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-3"
                   >
                     <Bookmark className="w-3.5 h-3.5 text-rose-300" />
                     <span>Lưu Nhóm Mới</span>
@@ -1423,7 +1414,8 @@ export default function UnifiedGameSetupModal({
                       type="button"
                       onClick={() => setActiveTab('rosters')}
                       title="Xem danh sách nhóm người chơi đã lưu trong Neon DB"
-                      className="px-2.5 py-1.5 rounded-xl bg-[#1a1410] hover:bg-[#2a2016] border border-slate-700 hover:border-rose-500/80 text-xs font-bold text-slate-300 hover:text-rose-200 transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm active:scale-95"
+                      data-button-variant="secondary"
+                      className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-3"
                     >
                       <Users className="w-3.5 h-3.5 text-rose-400" />
                       <span>Chọn Nhóm ({rosters.length})</span>
@@ -1495,7 +1487,8 @@ export default function UnifiedGameSetupModal({
               <button
                 type="button"
                 onClick={handleAddPlayer}
-                className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl border border-dashed border-[#6b5335] hover:border-[#c59b5f] bg-[#2a2016] hover:bg-[#2a2016] text-[#c59b5f] hover:text-[#efe2c9] text-xs font-bold transition-all cursor-pointer active:scale-98"
+                data-button-variant="secondary"
+                className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold w-full px-3"
               >
                 <Plus className="w-4 h-4 text-[#c59b5f]" />
                 <span>Thêm Người Chơi Mới (Ghế #{playerNames.length + 1})</span>
@@ -1649,7 +1642,8 @@ export default function UnifiedGameSetupModal({
                     <button
                       type="button"
                       onClick={handleOpenCreateRoster}
-                      className="px-3.5 py-2 rounded-xl bg-rose-950 hover:bg-rose-900 border border-rose-600/80 text-xs font-bold text-rose-200 transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm active:scale-95 shrink-0"
+                      data-button-variant="primary"
+                      className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-3"
                     >
                       <Plus className="w-4 h-4 text-rose-300" />
                       <span>Tạo Nhóm Mới</span>
@@ -1769,7 +1763,7 @@ export default function UnifiedGameSetupModal({
         <div className="p-2.5 sm:p-4 border-t border-slate-800 bg-[#161311] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 shrink-0 z-20">
           <div className="flex items-center justify-center sm:justify-start min-w-0">
             <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-amber-300 bg-amber-950/60 border border-amber-800/80 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl max-w-full truncate">
-              <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-400 shrink-0" />
+              <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-village shrink-0" aria-hidden="true" />
               <span className="truncate">
                 {(selectedTemplateId === activeTemplate?.id && editingDeckName.trim()) || activeTemplate?.name || 'Bộ bài'}: {playerNames.length} người ⟷ {selectedRoleIds.length} lá ({wolfCount} Sói, {villagerCount} Dân)
               </span>
@@ -1777,7 +1771,7 @@ export default function UnifiedGameSetupModal({
           </div>
 
           <GothicButton
-            variant="witch"
+            variant="primary"
             size="md"
             icon={Play}
             onClick={handleApplySetup}

@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Skull, Clock, Heart, Shield, X, History } from 'lucide-react';
 import GothicModalContainer from './ui/GothicModalContainer';
 import GothicButton from './ui/GothicButton';
-import WolfHead from './ui/WolfHead';
 import { isWolfPlayer, getPlayerRole } from '../utils/roleUtils';
 import PlayerJourneyModal from './PlayerJourneyModal';
 
@@ -27,14 +26,11 @@ export default function CemeteryModal({ isOpen, onClose, players, roundNumber })
     >
       <div className="space-y-4">
         {deadPlayers.length === 0 ? (
-          <div className="p-8 text-center rounded-2xl bg-black/60 border border-slate-800 text-slate-400 space-y-3">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-b from-[#2a080c] to-[#140305] border border-rose-600/70 shadow-[0_0_20px_rgba(225,29,72,0.4)] flex items-center justify-center mx-auto">
-              <WolfHead size={36} glowingEye={true} />
+          <div className="p-8 text-center rounded-card bg-bg border border-line space-y-3">
+            <div className="w-14 h-14 rounded-control bg-surface-2 border border-village/50 flex items-center justify-center mx-auto">
+              <Skull className="w-7 h-7 text-village" aria-hidden="true" />
             </div>
-            <div className="font-bold text-sm text-slate-200">Chưa Ai Hy Sinh!</div>
-            <p className="text-xs text-slate-400">
-              Cả làng vẫn còn sống trọn vẹn {players.length} người. Bầy Sói vẫn chưa cướp đi sinh mạng nào.
-            </p>
+            <p className="font-display font-bold text-title text-ink">Chưa có người hy sinh</p>
           </div>
         ) : (
           <div className="space-y-2.5 max-h-[60vh] overflow-y-auto pr-1">
@@ -94,7 +90,8 @@ export default function CemeteryModal({ isOpen, onClose, players, roundNumber })
                       <button
                         type="button"
                         onClick={() => setJourneyPlayer(p)}
-                        className="px-2 py-0.5 rounded-lg bg-[#2a2016] hover:bg-[#332412] border border-[#c59b5f] text-[#efe2c9] text-[10px] font-bold transition-all flex items-center gap-1 cursor-pointer active:scale-95 shadow-sm"
+                        data-button-variant="secondary"
+                        className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-2"
                         title="Xem nhật ký biến đổi vai trò"
                       >
                         <History className="w-2.5 h-2.5 text-[#c59b5f]" />

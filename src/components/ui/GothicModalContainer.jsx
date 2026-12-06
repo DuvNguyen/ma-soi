@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { X, Skull, Moon } from 'lucide-react';
 import ClawMarks from './ClawMarks';
 import WolfHead from './WolfHead';
+import IconButton from './IconButton';
 
 export default function GothicModalContainer({
   isOpen,
@@ -30,10 +31,13 @@ export default function GothicModalContainer({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/65 backdrop-blur-sm animate-fade-in overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/65 backdrop-blur-sm animate-fade-in modal-safe-overlay">
       {/* Outer Glow & Shadow Container */}
       <div 
-        className={`grimoire-book relative w-full ${maxWidth} overflow-hidden my-auto`}
+        className={`grimoire-book relative flex max-h-full w-full ${maxWidth} flex-col overflow-hidden`}
+        role="dialog"
+        aria-modal="true"
+        aria-label={typeof title === 'string' ? title : 'Chi tiết'}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Werewolf Head Ghost Watermark in Background */}
@@ -44,7 +48,7 @@ export default function GothicModalContainer({
         )}
 
         {/* Top Header Bar */}
-        <div className="relative z-10 px-5 pt-4 pb-3.5 border-b border-[#2d2629] flex items-start justify-between gap-3 bg-[#1a1512]/90">
+        <div className="relative z-10 px-5 pt-4 pb-3.5 border-b border-[#2d2629] flex shrink-0 items-start justify-between gap-3 bg-[#1a1512]/90">
           <div className="flex items-center gap-3">
             {useWolfHeadIcon ? (
               <div className="w-10 h-10 rounded-[6px] bg-[#241614] border border-[#8a6d43]/80 flex items-center justify-center shrink-0 p-1">
@@ -73,19 +77,18 @@ export default function GothicModalContainer({
           </div>
 
           {onClose && (
-            <button
-              type="button"
+            <IconButton
+              icon={X}
               onClick={onClose}
-              className="w-8 h-8 rounded-xl bg-black/60 hover:bg-rose-950 text-slate-400 hover:text-rose-200 border border-rose-900/60 hover:border-rose-500 transition-all flex items-center justify-center shrink-0 cursor-pointer shadow-md"
-              title="Đóng (ESC)"
-            >
-              <X className="w-4 h-4" />
-            </button>
+              label="Đóng"
+              variant="solid"
+              size="sm"
+            />
           )}
         </div>
 
         {/* Body Content */}
-        <div className="relative z-10 p-5 sm:p-6 text-slate-200">
+        <div className="relative z-10 min-h-0 overflow-y-auto overscroll-contain p-5 sm:p-6 text-slate-200">
           {children}
         </div>
       </div>

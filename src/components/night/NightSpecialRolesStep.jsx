@@ -122,7 +122,7 @@ export default function NightSpecialRolesStep({
                   disabled={isSelf}
                   type="button"
                   onClick={() => onSaveAction('wildChild', p.id)}
-                  className={`p-3 rounded-2xl border text-left transition-all duration-200 flex items-center justify-between cursor-pointer ${
+                  className={`grimoire-picker p-3 rounded-2xl border text-left transition-all duration-200 flex items-center justify-between cursor-pointer ${
                     isSelf
                       ? 'opacity-35 cursor-not-allowed bg-black/40 border-slate-900 text-slate-600'
                       : isSelected
@@ -264,7 +264,7 @@ export default function NightSpecialRolesStep({
                   disabled={isSelf}
                   type="button"
                   onClick={() => onSaveAction('shadowHost', p.id)}
-                  className={`p-3 rounded-2xl border text-left transition-all duration-200 flex items-center justify-between cursor-pointer ${
+                  className={`grimoire-picker p-3 rounded-2xl border text-left transition-all duration-200 flex items-center justify-between cursor-pointer ${
                     isSelf
                       ? 'opacity-30 cursor-not-allowed bg-black/40 border-slate-900 text-slate-600'
                       : isSelected
@@ -362,7 +362,7 @@ export default function NightSpecialRolesStep({
                   }
                   onSaveAction('piper', next);
                 }}
-                className={`p-3 rounded-2xl border text-left transition-all duration-200 flex items-center justify-between cursor-pointer ${
+                className={`grimoire-picker p-3 rounded-2xl border text-left transition-all duration-200 flex items-center justify-between cursor-pointer ${
                   isSelf
                     ? 'opacity-30 cursor-not-allowed bg-black/40 border-slate-900 text-slate-600'
                     : isSelected
@@ -444,7 +444,7 @@ export default function NightSpecialRolesStep({
               <button
                 key={p.id}
                 onClick={() => onSaveAction('raven', p.id, { ravenSkipped: false })}
-                className={`p-3 rounded-2xl border text-left transition-all duration-200 flex items-center justify-between cursor-pointer ${
+                className={`grimoire-picker p-3 rounded-2xl border text-left transition-all duration-200 flex items-center justify-between cursor-pointer ${
                   isSelected
                     ? 'bg-slate-800 border-slate-400 text-white shadow-lg'
                     : 'bg-[#121422] hover:bg-[#1a1730] border-[#4a392a] text-slate-300'
@@ -551,7 +551,7 @@ export default function NightSpecialRolesStep({
           <button
             type="button"
             onClick={() => onSaveAction('fox', null, { foxLostPower: false, foxSkipped: false, foxCheckedThisNight: true, foxFoundWolf: true })}
-            className={`p-4 rounded-2xl border text-left transition-all duration-200 flex flex-col justify-between gap-2 cursor-pointer ${
+            className={`grimoire-picker p-4 rounded-2xl border text-left transition-all duration-200 flex flex-col justify-between gap-2 cursor-pointer ${
               isFoundWolf && !isSkipped
                 ? 'bg-gradient-to-r from-emerald-950/90 via-[#07271b] to-emerald-950/90 border-emerald-500 text-emerald-100 shadow-[0_0_25px_rgba(16,185,129,0.4)] ring-1 ring-emerald-400'
                 : 'bg-[#161311] hover:bg-[#241c15] border-emerald-900/60 hover:border-emerald-600/80 text-slate-200'
@@ -591,7 +591,7 @@ export default function NightSpecialRolesStep({
           <button
             type="button"
             onClick={() => onSaveAction('fox', null, { foxLostPower: true, foxSkipped: false, foxCheckedThisNight: true, foxFoundWolf: false })}
-            className={`p-4 rounded-2xl border text-left transition-all duration-200 flex flex-col justify-between gap-2 cursor-pointer ${
+            className={`grimoire-picker p-4 rounded-2xl border text-left transition-all duration-200 flex flex-col justify-between gap-2 cursor-pointer ${
               isNotFoundWolf && !isSkipped
                 ? 'bg-gradient-to-r from-rose-950/90 via-[#26080e] to-rose-950/90 border-rose-500 text-rose-100 shadow-[0_0_25px_rgba(244,63,94,0.4)] ring-1 ring-rose-400'
                 : 'bg-[#180e14] hover:bg-[#25121b] border-rose-900/60 hover:border-rose-600/80 text-slate-200'
@@ -674,7 +674,7 @@ export default function NightSpecialRolesStep({
           <button
             type="button"
             onClick={() => onSaveAction('bigBadWolf', null, { bigBadWolfSkipped: true })}
-            className={`text-xs px-3 py-1 rounded-xl border transition-all font-bold cursor-pointer ${
+            className={`grimoire-picker text-xs px-3 py-1 rounded-xl border transition-all font-bold cursor-pointer ${
               nightState.bigBadWolfSkipped
                 ? 'bg-rose-950 border-rose-500 text-rose-200 shadow-md'
                 : 'bg-black/60 border-[#4a392a] text-slate-400 hover:text-white'
@@ -752,7 +752,7 @@ export default function NightSpecialRolesStep({
                   key={w.id}
                   type="button"
                   onClick={() => onSaveAction('whiteWolf', w.id, { whiteWolfSkipped: false })}
-                  className={`p-3 rounded-2xl border text-left transition-all duration-200 flex items-center justify-between cursor-pointer ${
+                  className={`grimoire-picker p-3 rounded-2xl border text-left transition-all duration-200 flex items-center justify-between cursor-pointer ${
                     isSelected
                       ? 'bg-rose-950 border-rose-500 text-white shadow-[0_0_20px_rgba(225,29,72,0.6)] ring-1 ring-rose-400'
                       : 'bg-[#18080a] hover:bg-[#220a0d] border-rose-900/80 text-rose-200'
@@ -791,7 +791,7 @@ export default function NightSpecialRolesStep({
           <button
             type="button"
             onClick={() => onSaveAction('moonPriestess', null, { moonPriestessSkipped: true })}
-            className={`text-xs px-3 py-1 rounded-xl border transition-all font-bold cursor-pointer ${
+            className={`grimoire-picker text-xs px-3 py-1 rounded-xl border transition-all font-bold cursor-pointer ${
               nightState.moonPriestessSkipped
                 ? 'bg-[#2a2016] border-[#c59b5f] text-[#efe2c9] shadow-md'
                 : 'bg-[#1a1410] hover:bg-[#2a2016] border-[#4a392a] text-slate-300'
@@ -828,7 +828,7 @@ export default function NightSpecialRolesStep({
           <button
             type="button"
             onClick={() => onSaveAction('hypnotist', null, { hypnotistSkipped: true })}
-            className={`text-xs px-3 py-1 rounded-xl border transition-all font-bold cursor-pointer ${
+            className={`grimoire-picker text-xs px-3 py-1 rounded-xl border transition-all font-bold cursor-pointer ${
               nightState.hypnotistSkipped
                 ? 'bg-blue-950 border-blue-500 text-blue-200 shadow-md'
                 : 'bg-[#1a1410] hover:bg-[#2a2016] border-[#4a392a] text-slate-300'
@@ -1081,7 +1081,7 @@ export default function NightSpecialRolesStep({
                           onAssignRole(d.id, 'dan-lang');
                         }
                       }}
-                      className={`text-xs px-2.5 py-1 rounded-lg border font-bold cursor-pointer transition-all ${
+                      className={`grimoire-picker text-xs px-2.5 py-1 rounded-lg border font-bold cursor-pointer transition-all ${
                         isVillager && !isWolf
                           ? 'bg-[#2a2016] border-[#c59b5f] text-[#efe2c9] shadow-sm'
                           : 'bg-[#1a1410] border-[#4a392a] text-slate-400 hover:text-white'
@@ -1098,7 +1098,7 @@ export default function NightSpecialRolesStep({
                           onAssignRole(d.id, 'soi-thuong');
                         }
                       }}
-                      className={`text-xs px-2.5 py-1 rounded-lg border font-bold cursor-pointer transition-all ${
+                      className={`grimoire-picker text-xs px-2.5 py-1 rounded-lg border font-bold cursor-pointer transition-all ${
                         isWolf
                           ? 'bg-rose-950 border-rose-500 text-rose-200 shadow-sm'
                           : 'bg-[#1a1410] border-[#4a392a] text-slate-400 hover:text-white'
@@ -1159,7 +1159,7 @@ export default function NightSpecialRolesStep({
               key={sig}
               type="button"
               onClick={() => onSaveAction('stuttering_judge_signal', sig)}
-              className={`p-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer text-center ${
+              className={`grimoire-picker p-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer text-center ${
                 currentSignal === sig
                   ? 'bg-blue-950 border-blue-500 text-blue-200 shadow-md'
                   : 'bg-[#101424] border-[#4a392a] text-slate-400 hover:text-slate-200'
@@ -1212,7 +1212,7 @@ export default function NightSpecialRolesStep({
                       const otherBro = brothers.find(x => x.id !== b.id);
                       onSaveAction('wolf_brothers_designate', { bigBrotherId: b.id, littleBrotherId: otherBro?.id || null });
                     }}
-                    className={`px-2 py-1 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
+                    className={`grimoire-picker px-2 py-1 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
                       isBig ? 'bg-rose-950 border-rose-500 text-rose-200' : 'bg-[#1a1410] border-[#4a392a] text-slate-400'
                     }`}
                   >
@@ -1224,7 +1224,7 @@ export default function NightSpecialRolesStep({
                       const otherBro = brothers.find(x => x.id !== b.id);
                       onSaveAction('wolf_brothers_designate', { bigBrotherId: otherBro?.id || null, littleBrotherId: b.id });
                     }}
-                    className={`px-2 py-1 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
+                    className={`grimoire-picker px-2 py-1 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
                       isLittle ? 'bg-[#2a2016] border-[#c59b5f] text-[#efe2c9]' : 'bg-[#1a1410] border-[#4a392a] text-slate-400'
                     }`}
                   >
@@ -1501,7 +1501,7 @@ export default function NightSpecialRolesStep({
                     onAssignRole(thiefPlayer.id, role.id);
                   }
                 }}
-                className={`p-3.5 rounded-2xl border text-left flex items-center justify-between transition-all cursor-pointer ${
+                className={`grimoire-picker p-3.5 rounded-2xl border text-left flex items-center justify-between transition-all cursor-pointer ${
                   isSelected
                     ? 'bg-[#2a2016] border-[#c59b5f] ring-1 ring-[#c59b5f] shadow-md'
                     : 'bg-[#121422] border-[#4a392a] hover:border-slate-600'
@@ -1534,7 +1534,8 @@ export default function NightSpecialRolesStep({
                   onAssignRole(thiefPlayer.id, 'dan-lang');
                 }
               }}
-              className="px-3 py-1.5 rounded-xl border border-[#4a392a] bg-[#121422] text-xs font-bold text-slate-400 hover:text-slate-200 cursor-pointer"
+              data-button-variant="secondary"
+              className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-3"
             >
               Giữ Nguyên Dân Thường
             </button>
@@ -1611,7 +1612,7 @@ export default function NightSpecialRolesStep({
                       onAssignRole(actorPlayer.id, role.id);
                     }
                   }}
-                  className={`p-3 rounded-2xl border text-left flex flex-col justify-between gap-2 transition-all cursor-pointer ${
+                  className={`grimoire-picker p-3 rounded-2xl border text-left flex flex-col justify-between gap-2 transition-all cursor-pointer ${
                     isSelected
                       ? 'bg-amber-950/50 border-amber-500 ring-1 ring-amber-400'
                       : 'bg-[#121422] border-[#4a392a] hover:border-slate-600'
@@ -1706,7 +1707,7 @@ export default function NightSpecialRolesStep({
                       apothecarySkipped: false
                     });
                   }}
-                  className={`px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+                  className={`grimoire-picker px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                     curePoison
                       ? 'bg-emerald-600 border-emerald-400 text-white shadow-[0_0_12px_rgba(16,185,129,0.4)]'
                       : 'bg-[#1a1410] border-[#4a392a] text-slate-400 hover:text-slate-200'
@@ -1752,7 +1753,7 @@ export default function NightSpecialRolesStep({
               <button
                 type="button"
                 onClick={() => onSaveAction('apothecary', null, { sleepTargetId: null, curePoison: false, apothecarySkipped: true })}
-                className={`px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+                className={`grimoire-picker px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                   isSkipped
                     ? 'bg-teal-950 border-teal-500 text-teal-200'
                     : 'bg-[#121422] border-[#4a392a] text-slate-400 hover:text-slate-200'
@@ -1915,7 +1916,7 @@ export default function NightSpecialRolesStep({
                     key={q}
                     type="button"
                     onClick={() => onSaveAction('soothsayer', targetId, { question: q, soothsayerSkipped: false })}
-                    className={`p-2.5 rounded-xl border text-xs text-left transition-all cursor-pointer ${
+                    className={`grimoire-picker p-2.5 rounded-xl border text-xs text-left transition-all cursor-pointer ${
                       selectedQuestion === q
                         ? 'bg-blue-950/70 border-blue-500 text-blue-200 font-bold'
                         : 'bg-[#121422] border-[#4a392a] text-slate-400 hover:text-slate-200'
@@ -2055,7 +2056,7 @@ export default function NightSpecialRolesStep({
           <button
             type="button"
             onClick={() => onSaveAction('avenger_allegiance', 'V')}
-            className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
+            className={`grimoire-picker p-4 rounded-2xl border text-left transition-all cursor-pointer ${
               chosenFaction === 'V'
                 ? 'bg-sky-950/60 border-sky-500 ring-1 ring-sky-400 shadow-[0_0_15px_rgba(56,189,248,0.3)]'
                 : 'bg-[#121422] border-[#4a392a] hover:border-[#4a392a]'
@@ -2075,7 +2076,7 @@ export default function NightSpecialRolesStep({
           <button
             type="button"
             onClick={() => onSaveAction('avenger_allegiance', 'W')}
-            className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
+            className={`grimoire-picker p-4 rounded-2xl border text-left transition-all cursor-pointer ${
               chosenFaction === 'W'
                 ? 'bg-rose-950/60 border-rose-500 ring-1 ring-rose-400 shadow-[0_0_15px_rgba(244,63,94,0.3)]'
                 : 'bg-[#121422] border-[#4a392a] hover:border-[#4a392a]'
@@ -2140,7 +2141,7 @@ export default function NightSpecialRolesStep({
                       const nextMap = { ...cultMap, [p.id]: currentGroup === 'A' ? null : 'A' };
                       onSaveAction('cult_setup', nextMap);
                     }}
-                    className={`py-1 rounded-lg text-[10px] font-bold transition-all cursor-pointer ${
+                    className={`grimoire-picker py-1 rounded-lg text-[10px] font-bold transition-all cursor-pointer ${
                       currentGroup === 'A'
                         ? 'bg-[#332412] text-[#f0d6ab] border border-[#c59b5f]'
                         : 'bg-[#1a1410] text-slate-400 hover:text-slate-200'
@@ -2154,7 +2155,7 @@ export default function NightSpecialRolesStep({
                       const nextMap = { ...cultMap, [p.id]: currentGroup === 'B' ? null : 'B' };
                       onSaveAction('cult_setup', nextMap);
                     }}
-                    className={`py-1 rounded-lg text-[10px] font-bold transition-all cursor-pointer ${
+                    className={`grimoire-picker py-1 rounded-lg text-[10px] font-bold transition-all cursor-pointer ${
                       currentGroup === 'B'
                         ? 'bg-amber-600 text-white'
                         : 'bg-[#1a1410] text-slate-400 hover:text-slate-200'

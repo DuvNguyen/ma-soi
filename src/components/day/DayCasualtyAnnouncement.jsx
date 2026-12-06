@@ -93,7 +93,8 @@ export default function DayCasualtyAnnouncement({
             <button
               type="button"
               onClick={() => onOpenRustySwordModal(deadRustyKnight)}
-              className="px-3 py-1.5 rounded-[4px] bg-[#1a1410] hover:bg-[#33271f] border border-[#1a1410] text-[#efe2c9] font-bold text-xs shrink-0 cursor-pointer active:scale-95 transition-all"
+              data-button-variant="secondary"
+              className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-3 shrink-0"
             >
               {poisonedWolf ? 'Đổi Sói' : 'Chọn Sói'}
             </button>

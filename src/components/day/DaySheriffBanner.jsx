@@ -96,7 +96,7 @@ export default function DaySheriffBanner({
                     if (onToggleSheriff) onToggleSheriff(p.id);
                     setShowSheriffSelector(false);
                   }}
-                  className={`p-2 rounded-xl text-xs font-semibold text-left border transition-all flex items-center justify-between gap-1.5 cursor-pointer ${
+                  className={`grimoire-picker p-2 rounded-xl text-xs font-semibold text-left border transition-all flex items-center justify-between gap-1.5 cursor-pointer ${
                     isCurrentSheriff
                       ? 'bg-amber-950 border-amber-400 text-amber-200 shadow-[0_0_12px_rgba(245,158,11,0.5)] ring-1 ring-amber-300'
                       : 'bg-[#10121d] hover:bg-[#1a172e] text-slate-300 border-slate-800 hover:border-amber-600/60'

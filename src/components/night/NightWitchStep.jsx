@@ -109,7 +109,8 @@ export default function NightWitchStep({
                   <button
                     type="button"
                     onClick={() => onSaveAction('witch', { saved: nightState.witchSaved, poisonTargetId: null })}
-                    className="px-2.5 py-1 rounded-lg bg-rose-900 hover:bg-rose-800 text-white font-bold text-[11px] border border-rose-400 transition-colors cursor-pointer shrink-0"
+                    data-button-variant="danger"
+                    className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-3"
                   >
                     ↩ Hủy Dùng Độc
                   </button>
@@ -120,7 +121,7 @@ export default function NightWitchStep({
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
               <button
                 onClick={() => onSaveAction('witch', { saved: nightState.witchSaved, poisonTargetId: null })}
-                className={`p-2.5 rounded-[3px] border text-xs font-bold text-left transition-colors cursor-pointer ${
+                className={`grimoire-picker p-2.5 rounded-[3px] border text-xs font-bold text-left transition-colors cursor-pointer ${
                   nightState.witchPoisonTargetId === null
                     ? 'bg-[#2a2016] border-[#c59b5f] text-[#f0d6ab] shadow-sm'
                     : 'bg-[#14110f] border-[#4a392a] text-[#a89070] hover:text-[#efe2c9]'
@@ -142,7 +143,7 @@ export default function NightWitchStep({
                   <button
                     key={p.id}
                     onClick={() => handleSelectPoisonTarget(p)}
-                    className={`p-2.5 rounded-xl border text-xs text-left truncate transition-all flex items-center justify-between cursor-pointer ${
+                    className={`grimoire-picker p-2.5 rounded-xl border text-xs text-left truncate transition-all flex items-center justify-between cursor-pointer ${
                       isPoisoned
                         ? 'bg-rose-950 border-rose-500 text-rose-100 shadow-[0_0_15px_rgba(225,29,72,0.6)] ring-1 ring-rose-400'
                         : isWolf

@@ -43,6 +43,9 @@ export default function NightStepHeader({
             return (
               <button
                 key={`${step.id}-${idx}`}
+                type="button"
+                aria-current={isCurrent ? 'step' : undefined}
+                data-faction={isStepWolf ? 'wolf' : undefined}
                 onClick={() => {
                   if (idx > safeStepIdx) {
                     if (!hasHolders && !isSkipped && !isRoleCursedOut && !isWolfStep) {
@@ -82,17 +85,9 @@ export default function NightStepHeader({
                   if (onSelectSeerTarget) onSelectSeerTarget(null);
                   if (onSetShowAssignDropdown) onSetShowAssignDropdown(false);
                 }}
-                className={`hit-44 py-1.5 px-3 rounded-[4px] text-xs font-bold transition-all flex items-center gap-1.5 border cursor-pointer ${
-                  isCurrent
-                    ? isStepWolf
-                      ? 'bg-[#4a1016] border-[#9f1d28] text-[#f5e6d3]'
-                      : 'bg-[#2c2218] border-[#c59b5f] text-[#f3e7d3]'
-                    : isPassed
-                    ? 'bg-[#161311] border-[#5c4938] text-[#c59b5f]'
-                    : 'bg-[#12100e]/85 border-[#2d2629] text-[#9e9389] hover:text-[#ebe4d8]'
-                }`}
+                className="grimoire-choice inline-flex items-center gap-1.5 px-3 text-caption font-semibold"
               >
-                {isPassed ? <Check className="w-3.5 h-3.5 text-[#c59b5f]" /> : <span>{idx + 1}.</span>}
+                {isPassed ? <Check className="w-3.5 h-3.5 text-village" aria-label="Đã qua" /> : <span>{idx + 1}.</span>}
                 <span className="truncate max-w-[120px]">{step.name}</span>
               </button>
             );

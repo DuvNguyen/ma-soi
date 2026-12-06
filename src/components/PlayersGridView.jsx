@@ -87,7 +87,8 @@ export default function PlayersGridView({ players, onOpenAssignRole, onOpenRoste
               <button
                 type="button"
                 onClick={() => setJourneyPlayer(transformedPlayers[0])}
-                className="px-3 py-1.5 rounded-xl bg-amber-950/70 hover:bg-amber-900 border border-amber-600/80 hover:border-amber-400 text-amber-200 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-md hover:scale-105 active:scale-95"
+                data-button-variant="gold"
+                className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-3"
                 title="Xem sơ đồ chuỗi biến đổi của các nhân vật"
               >
                 <History className="w-3.5 h-3.5 text-amber-300" />
@@ -98,7 +99,8 @@ export default function PlayersGridView({ players, onOpenAssignRole, onOpenRoste
               <button
                 type="button"
                 onClick={onOpenRosters}
-                className="px-3 py-1.5 rounded-xl bg-[#2a2016] hover:bg-[#332412] border border-[#c59b5f] hover:border-[#c59b5f] text-[#efe2c9] text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-md hover:scale-105 active:scale-95"
+                data-button-variant="secondary"
+                className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-3"
                 title="Mở danh sách nhóm người chơi để đổi hoặc sửa tên"
               >
                 <Edit3 className="w-3.5 h-3.5 text-[#c59b5f]" />
@@ -128,20 +130,6 @@ export default function PlayersGridView({ players, onOpenAssignRole, onOpenRoste
                 )}
                 {scapegoatBannedVoterIds?.includes(p.id) && (
                   <Scale className="w-3 h-3 text-amber-400 shrink-0" title="Bị cấm biểu quyết (Di ngôn Oan Nhân)" />
-                )}
-                {p.roleHistory && p.roleHistory.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setJourneyPlayer(p);
-                    }}
-                    className="hit-44 px-1 py-0.2 rounded bg-[#2a2016] hover:bg-[#332412] border border-[#c59b5f] text-[#efe2c9] text-caption flex items-center gap-0.5 cursor-pointer shadow-sm ml-0.5"
-                    title="Xem nhật ký các lần biến đổi vai trò của người chơi này"
-                  >
-                    <History className="w-2.5 h-2.5 text-[#c59b5f]" />
-                    <span>{p.roleHistory.length}</span>
-                  </button>
                 )}
               </div>
             );
@@ -212,17 +200,30 @@ export default function PlayersGridView({ players, onOpenAssignRole, onOpenRoste
             };
 
             return (
-              <PlayerSeatCard
-                key={p.id}
-                player={p}
-                role={pRole}
-                partner={partner}
-                mode="view"
-                showAvatar
-                badges={badges}
-                subtext={renderSubtext()}
-                onClick={() => onOpenAssignRole(p)}
-              />
+              <div key={p.id} className="flex min-w-0 flex-col gap-1">
+                <PlayerSeatCard
+                  player={p}
+                  role={pRole}
+                  partner={partner}
+                  mode="view"
+                  showAvatar
+                  badges={badges}
+                  subtext={renderSubtext()}
+                  onClick={() => onOpenAssignRole(p)}
+                />
+                {p.roleHistory?.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setJourneyPlayer(p)}
+                    data-button-variant="secondary"
+                    className="grimoire-button inline-flex items-center justify-center gap-1.5 px-2 text-caption font-semibold"
+                    aria-label={`Nhật ký của ${p.name} (${p.roleHistory.length})`}
+                  >
+                    <History className="size-3.5 shrink-0 text-village" aria-hidden="true" />
+                    <span>Nhật ký ({p.roleHistory.length})</span>
+                  </button>
+                )}
+              </div>
             );
           })}
         </div>

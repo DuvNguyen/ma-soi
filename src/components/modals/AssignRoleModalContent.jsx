@@ -61,7 +61,7 @@ export default function AssignRoleModalContent({
                     onClose();
                   }
                 }}
-                className={`w-full flex items-center justify-between p-3 rounded-2xl border text-left transition-all ${
+                className={`grimoire-picker w-full flex items-center justify-between p-3 rounded-2xl border text-left transition-all ${
                   isAssigned
                     ? 'bg-[#2a2016] border-[#c59b5f] text-white shadow-md cursor-pointer'
                     : hasOtherRole
@@ -169,13 +169,13 @@ export default function AssignRoleModalContent({
     <div className="space-y-4">
       {/* Header: Thông tin người chơi được gán */}
       <div className="p-3.5 bg-[#1e1813] border border-[#8a6d43]/80 rounded-2xl shadow-md space-y-2">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
+        <div className="flex flex-col gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-9 h-9 rounded-xl bg-[#332412] border border-[#c59b5f] text-[#efe2c9] flex items-center justify-center font-bold text-sm shrink-0">
               #{targetPlayer?.id}
             </div>
             <div>
-              <h4 className="font-bold text-white text-sm sm:text-base font-cinzel flex items-center gap-2">
+              <h4 className="font-bold text-ink text-body sm:text-base font-cinzel flex flex-wrap items-center gap-2 wrap-anywhere">
                 <span>{targetPlayer?.name}</span>
                 {!targetPlayer?.isAlive && (
                   <span className="text-[10px] px-1.5 py-0.5 rounded bg-rose-950/90 border border-rose-700 text-rose-300 font-sans font-bold">
@@ -199,7 +199,7 @@ export default function AssignRoleModalContent({
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0 flex-wrap justify-end">
+          <div className="flex flex-wrap items-center gap-1.5 empty:hidden">
             {typeof onRevivePlayer === 'function' && !targetPlayer?.isAlive && (
               <button
                 type="button"
@@ -214,7 +214,8 @@ export default function AssignRoleModalContent({
                   });
                 }}
                 title="Hồi sinh người chơi này"
-                className="px-2.5 py-1 rounded-lg bg-[#1f2618] hover:bg-[#2a3420] border border-[#6d8252] text-[#d4e0c5] text-xs font-bold transition-all flex items-center gap-1 cursor-pointer shrink-0 active:scale-95"
+                data-button-variant="primary"
+                className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-2"
               >
                 <HeartPulse className="w-3.5 h-3.5 text-[#9bb878]" />
                 <span>Hồi sinh</span>
@@ -235,7 +236,8 @@ export default function AssignRoleModalContent({
                   });
                 }}
                 title="Đánh dấu hy sinh thủ công"
-                className="px-2.5 py-1 rounded-lg bg-rose-950/70 hover:bg-rose-900 border border-rose-700/80 text-rose-300 text-xs font-bold transition-all flex items-center gap-1 cursor-pointer shrink-0 active:scale-95"
+                data-button-variant="danger"
+                className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-2"
               >
                 <UserX className="w-3.5 h-3.5" />
                 <span>Báo tử</span>
@@ -247,11 +249,8 @@ export default function AssignRoleModalContent({
                 type="button"
                 onClick={() => onToggleSheriff(targetPlayer.id)}
                 title={targetPlayer.isSheriff ? 'Bỏ chức Cảnh Sát Trưởng' : 'Trao chức Cảnh Sát Trưởng'}
-                className={`px-2.5 py-1 rounded-lg border text-xs font-bold transition-all flex items-center gap-1 cursor-pointer shrink-0 active:scale-95 ${
-                  targetPlayer.isSheriff
-                    ? 'bg-amber-950 border-amber-500 text-amber-200 shadow-[0_0_10px_rgba(245,158,11,0.4)]'
-                    : 'bg-[#1a1410] hover:bg-[#2a2016] border-slate-700 text-slate-300'
-                }`}
+                aria-pressed={targetPlayer.isSheriff}
+                className="grimoire-choice inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-2"
               >
                 <Star className={`w-3.5 h-3.5 ${targetPlayer.isSheriff ? 'text-amber-400 fill-amber-400' : 'text-slate-400'}`} />
                 <span>{targetPlayer.isSheriff ? 'CST ✓' : 'Trao CST'}</span>
@@ -263,7 +262,8 @@ export default function AssignRoleModalContent({
                 type="button"
                 onClick={() => onToggleHypnotized(targetPlayer.id)}
                 title="Hủy trạng thái bị thôi miên"
-                className="px-2.5 py-1 rounded-lg bg-[#2a2016] hover:bg-[#332412] border border-[#c59b5f] text-[#efe2c9] text-xs font-bold transition-all flex items-center gap-1 cursor-pointer shrink-0 active:scale-95"
+                data-button-variant="secondary"
+                className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-2"
               >
                 <span>🎵 Bỏ thôi miên</span>
               </button>
@@ -274,7 +274,8 @@ export default function AssignRoleModalContent({
                 type="button"
                 onClick={() => onOpenJourney(targetPlayer)}
                 title="Xem nhật ký biến đổi vai trò của người chơi này"
-                className="px-2.5 py-1 rounded-lg bg-[#2a2016] hover:bg-[#332412] border border-[#c59b5f] text-[#efe2c9] text-xs font-bold transition-all flex items-center gap-1 cursor-pointer shrink-0 active:scale-95 shadow-md"
+                data-button-variant="secondary"
+                className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-2"
               >
                 <History className="w-3.5 h-3.5 text-[#c59b5f]" />
                 <span>Nhật ký ({targetPlayer.roleHistory.length})</span>
@@ -290,7 +291,8 @@ export default function AssignRoleModalContent({
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
                 }}
                 title="Lật bài quyết đấu"
-                className="px-2.5 py-1 rounded-lg bg-blue-950/80 hover:bg-blue-900 border border-blue-600 text-blue-200 text-xs font-bold transition-all flex items-center gap-1 cursor-pointer shrink-0 active:scale-95 shadow-md"
+                data-button-variant="primary"
+                className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-2"
               >
                 <Swords className="w-3.5 h-3.5" />
                 <span>Quyết Đấu ⚔️</span>
@@ -307,7 +309,8 @@ export default function AssignRoleModalContent({
                   }
                 }}
                 title="Gỡ vai trò này"
-                className="px-2.5 py-1 rounded-lg bg-rose-950/70 hover:bg-rose-900 border border-rose-700/80 text-rose-300 text-xs font-bold transition-all flex items-center gap-1 cursor-pointer shrink-0 active:scale-95"
+                data-button-variant="danger"
+                className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-2"
               >
                 <X className="w-3.5 h-3.5" />
                 <span>Gỡ vai</span>
@@ -324,7 +327,7 @@ export default function AssignRoleModalContent({
               Còn <strong>{remainingFunctionalCount}</strong> vai chức năng chưa gán
             </span>
           ) : (
-            <span className="text-emerald-400 font-semibold">
+            <span className="text-village font-semibold">
               ✓ Đã gán hết chức năng! Còn lại là Dân Làng ({remainingVillagersCount} lá)
             </span>
           )}
@@ -353,7 +356,8 @@ export default function AssignRoleModalContent({
                   onConfirm: () => onSaveAction('cupid', [])
                 });
               }}
-              className="text-[11px] px-2.5 py-1 rounded-lg bg-pink-900/80 hover:bg-pink-800 border border-pink-500 text-pink-100 font-bold transition-all cursor-pointer shrink-0"
+              data-button-variant="danger"
+              className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-2"
             >
               Hủy ghép đôi
             </button>
@@ -405,7 +409,8 @@ export default function AssignRoleModalContent({
                 <button
                   type="button"
                   onClick={() => onSaveAction('cupid', [])}
-                  className="text-[11px] px-2 py-0.5 rounded-lg bg-rose-950/70 hover:bg-rose-900 border border-rose-800 text-rose-300 font-semibold transition-all cursor-pointer"
+                  data-button-variant="danger"
+                  className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-2"
                   title="Hủy cặp đôi hiện tại"
                 >
                   Hủy cặp đôi
@@ -444,7 +449,7 @@ export default function AssignRoleModalContent({
                         onSaveAction('cupid', next);
                       }
                     }}
-                    className={`p-2 rounded-xl border text-left transition-all duration-150 flex items-center justify-between cursor-pointer ${
+                    className={`grimoire-picker p-2 rounded-xl border text-left transition-all duration-150 flex items-center justify-between cursor-pointer ${
                       isSelected
                         ? 'bg-pink-950/90 border-pink-400 text-pink-100 shadow-[0_0_15px_rgba(244,114,182,0.4)] ring-1 ring-pink-400'
                         : isWolf
@@ -524,7 +529,8 @@ export default function AssignRoleModalContent({
                 <button
                   type="button"
                   onClick={() => onSaveAction('shadowHost', null)}
-                  className="text-[11px] px-2 py-0.5 rounded-lg bg-rose-950/70 hover:bg-rose-900 border border-rose-800 text-rose-300 font-semibold transition-all cursor-pointer"
+                  data-button-variant="danger"
+                  className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-2"
                   title="Hủy liên kết bản thể hiện tại"
                 >
                   Hủy liên kết
@@ -555,7 +561,7 @@ export default function AssignRoleModalContent({
                         onSaveAction('shadowHost', isSelected ? null : p.id);
                       }
                     }}
-                    className={`p-2 rounded-xl border text-left transition-all duration-150 flex items-center justify-between cursor-pointer ${
+                    className={`grimoire-picker p-2 rounded-xl border text-left transition-all duration-150 flex items-center justify-between cursor-pointer ${
                       isSelected
                         ? 'bg-[#2a2016] border-[#c59b5f] text-white shadow-md ring-1 ring-[#c59b5f]'
                         : isWolf
@@ -635,7 +641,8 @@ export default function AssignRoleModalContent({
                 <button
                   type="button"
                   onClick={() => onSaveAction('wildChild', null)}
-                  className="text-[11px] px-2 py-0.5 rounded-lg bg-rose-950/70 hover:bg-rose-900 border border-rose-800 text-rose-300 font-semibold transition-all cursor-pointer"
+                  data-button-variant="danger"
+                  className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-2"
                   title="Hủy liên kết Mẹ hiện tại"
                 >
                   Hủy liên kết
@@ -666,7 +673,7 @@ export default function AssignRoleModalContent({
                         onSaveAction('wildChild', isSelected ? null : p.id);
                       }
                     }}
-                    className={`p-2 rounded-xl border text-left transition-all duration-150 flex items-center justify-between cursor-pointer ${
+                    className={`grimoire-picker p-2 rounded-xl border text-left transition-all duration-150 flex items-center justify-between cursor-pointer ${
                       isSelected
                         ? 'bg-amber-950/90 border-amber-400 text-amber-100 shadow-[0_0_15px_rgba(245,158,11,0.4)] ring-1 ring-amber-400'
                         : isWolf
@@ -708,8 +715,8 @@ export default function AssignRoleModalContent({
 
       {/* Thông báo nếu đã hết vai chức năng */}
       {remainingFunctionalCount === 0 && (
-        <div className="p-2.5 rounded-xl bg-blue-950/50 border border-blue-800/60 text-blue-200 text-xs flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-blue-400 shrink-0" />
+        <div className="p-2.5 rounded-control bg-surface-2 border border-line text-ink text-caption flex items-center gap-2">
+          <Sparkles className="w-4 h-4 text-village shrink-0" aria-hidden="true" />
           <span>
             Các vai chức năng trong bộ bài đã có chủ. Tất cả slot còn lại đều là <strong>Dân Làng</strong>.
           </span>
@@ -736,7 +743,7 @@ export default function AssignRoleModalContent({
                     onClose();
                   }
                 }}
-                className={`w-full flex items-center justify-between p-2.5 sm:p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+                className={`grimoire-picker w-full flex items-center justify-between p-2.5 sm:p-3 rounded-2xl border text-left transition-all cursor-pointer ${
                   isCurrent
                     ? 'bg-amber-950/60 border-amber-500 text-amber-200 shadow-[0_0_15px_rgba(245,158,11,0.25)]'
                     : isWolf
@@ -816,7 +823,7 @@ export default function AssignRoleModalContent({
 
                   <span className={`text-xs font-bold px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl border transition-all shrink-0 ${
                     isCurrent
-                      ? 'bg-amber-500 text-black border-amber-400 font-black'
+                      ? 'bg-[#5a3624] text-[#fff0d1] border-village font-bold'
                       : 'bg-[#2a2016] hover:bg-[#332412] text-[#efe2c9] hover:text-white border-[#8a6d43]'
                   }`}>
                     {isCurrent ? '✓ Đang chọn' : remainingCount > 0 ? 'Gán vai ➔' : 'Chuyển vai ➔'}

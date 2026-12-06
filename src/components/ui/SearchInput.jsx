@@ -1,5 +1,6 @@
 import React from 'react';
 import { Search, X } from 'lucide-react';
+import IconButton from './IconButton';
 
 /**
  * Standardized Compact Search Input
@@ -7,7 +8,7 @@ import { Search, X } from 'lucide-react';
 export default function SearchInput({
   value,
   onChange,
-  placeholder = 'Tìm kiếm...',
+  placeholder = 'Tìm kiếm…',
   className = '',
   onClear = null,
   autoFocus = false
@@ -20,18 +21,18 @@ export default function SearchInput({
         value={value}
         onChange={onChange}
         placeholder={placeholder}
+        aria-label={placeholder}
         autoFocus={autoFocus}
-        className="w-full text-body py-1.5 pl-8 pr-7 rounded-[3px] bg-[#14110f] border border-[#6b5335]/70 text-[#efe2c9] placeholder:text-[#8c785c] focus:outline-none focus:border-[#c59b5f] transition-all min-h-9"
+        className={`w-full min-h-11 text-body py-1.5 pl-8 rounded-control bg-bg border border-line text-ink placeholder:text-ink-muted transition-colors ${onClear ? 'pr-12' : 'pr-3'}`}
       />
       {value && onClear && (
-        <button
-          type="button"
+        <IconButton
+          icon={X}
           onClick={onClear}
-          aria-label="Xóa tìm kiếm"
-          className="absolute right-2 text-[#a89070] hover:text-[#efe2c9] cursor-pointer hit-44"
-        >
-          <X className="w-3.5 h-3.5" aria-hidden="true" />
-        </button>
+          label="Xóa tìm kiếm"
+          size="sm"
+          className="absolute right-0"
+        />
       )}
     </div>
   );

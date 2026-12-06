@@ -3061,25 +3061,28 @@ export default function App() {
 
   return (
     <div className="grimoire-app min-h-screen w-full max-w-full text-ink flex flex-col font-sans selection:bg-[#4a1016] selection:text-ink relative" data-phase={isDayTime ? 'day' : 'night'}>
+      <a href="#ban-choi" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-60 focus:px-4 focus:py-3 focus:bg-surface-2 focus:text-ink">
+        Đến bàn chơi
+      </a>
       {/* Top Navigation Bar - Occult Grimoire */}
       <header className="grimoire-masthead sticky top-0 z-40 px-2 sm:px-4 py-1.5 sm:py-2 ios-safe-top">
-        <div className="grimoire-masthead-row max-w-7xl mx-auto flex items-center justify-between gap-x-2 gap-y-1">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-1 sm:gap-2">
           {/* Brand & Mini Status */}
-          <div className="flex items-center gap-2 min-w-0">
-            <div className="grimoire-crest w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center shrink-0">
-              <WolfIcon className="w-5 h-5 sm:w-6 sm:h-6" alt="" />
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+            <div className="grimoire-crest hidden min-[24rem]:flex size-8 sm:size-10 items-center justify-center shrink-0">
+              <WolfIcon className="size-5 sm:size-6" alt="" />
             </div>
             <div className="min-w-0">
               <h1 className="grimoire-wordmark font-display font-bold whitespace-nowrap leading-tight">
-                <span className="hidden sm:inline">Quản Trò </span>Ma Sói
+                <span className="hidden md:inline">Quản Trò </span>Ma Sói
               </h1>
             </div>
           </div>
 
           {/* Quick Actions & Modals Triggers */}
-          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          <div className="flex items-center gap-0.5 min-[24rem]:gap-1 sm:gap-1.5 shrink-0">
             {/* RESET GAME BUTTON */}
-            <div className="mr-0.5 sm:mr-1 pr-1 sm:pr-1.5 border-r border-[#2d2629]">
+            <div className="sm:mr-1 sm:pr-1.5 sm:border-r sm:border-[#2d2629]">
               <GothicButton
                 type="button"
                 variant="danger"
@@ -3088,14 +3091,14 @@ export default function App() {
                 icon={RefreshCw}
                 aria-label="Ván mới"
                 title="Ván mới"
-                className="px-2 sm:px-2.5"
+                className="min-w-11 px-2 sm:px-2.5"
               >
-                <span className="hidden sm:inline">Ván Mới</span>
+                <span className="hidden md:inline">Ván Mới</span>
               </GothicButton>
             </div>
 
             {/* Unified Setup Group */}
-            <div className="grimoire-toolbar flex items-center gap-0.5 p-0.5 shrink-0">
+            <div className="grimoire-toolbar flex items-center sm:gap-0.5 sm:p-0.5 shrink-0">
               <GothicButton
                 type="button"
                 variant="primary"
@@ -3105,15 +3108,16 @@ export default function App() {
                   setIsSetupOpen(true);
                 }}
                 icon={SlidersHorizontal}
+                aria-label="Thiết lập ván"
                 title="Thiết lập ván"
-                className="px-2 sm:px-2.5"
+                className="min-w-11 px-2 sm:px-2.5"
               >
-                <span className="hidden sm:inline">Thiết Lập Ván</span>
-                <span className="sm:hidden text-caption">Thiết Lập</span>
+                <span className="hidden md:inline">Thiết Lập Ván</span>
+                <span className="hidden min-[27rem]:inline md:hidden">Thiết Lập</span>
               </GothicButton>
 
               {/* Quick shortcut to Rosters */}
-              <span className="hidden sm:inline-flex">
+              <span className="hidden md:inline-flex">
                 <IconButton
                   icon={Users}
                   label="Quản lý danh sách nhóm người chơi"
@@ -3126,7 +3130,7 @@ export default function App() {
               </span>
 
               {/* Quick shortcut to Templates */}
-              <span className="hidden sm:inline-flex">
+              <span className="hidden md:inline-flex">
                 <IconButton
                   icon={Layers}
                   label="Quản lý bộ bài mẫu"
@@ -3140,13 +3144,14 @@ export default function App() {
             </div>
 
             {/* Tools Group: Cài Đặt, Lịch Sử, Thư Viện */}
-            <div className="grimoire-toolbar flex items-center gap-0.5 p-0.5 shrink-0">
+            <div className="grimoire-toolbar flex items-center sm:gap-0.5 sm:p-0.5 shrink-0">
               {/* Test Mode Badge Alert */}
               {isTestMode && (
                 <button
                   type="button"
                   onClick={() => setIsSettingsOpen(true)}
-                  className="h-8 px-2 rounded-control bg-amber-950/90 border border-amber-500 text-amber-200 text-caption font-bold flex items-center gap-1 shrink-0 animate-pulse cursor-pointer shadow-sm mr-0.5 hit-44"
+                  data-button-variant="gold"
+                  className="grimoire-button hidden md:inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-2 shrink-0"
                   title="Chế độ Thử Nghiệm đang BẬT: Trận này không lưu lịch sử đấu"
                 >
                   <FlaskConical className="w-3.5 h-3.5 text-amber-400" />
@@ -3157,9 +3162,10 @@ export default function App() {
               {/* Cài Đặt Luật Chơi */}
               <IconButton
                 icon={Settings}
-                label="Cài đặt hệ thống & luật chơi"
+                label={isTestMode ? 'Cài đặt hệ thống & luật chơi, đang bật thử nghiệm' : 'Cài đặt hệ thống & luật chơi'}
                 onClick={() => setIsSettingsOpen(true)}
                 size="sm"
+                className={isTestMode ? 'relative max-md:after:absolute max-md:after:top-2 max-md:after:right-2 max-md:after:size-1.5 max-md:after:rounded-full max-md:after:bg-village' : ''}
               />
 
               {/* Lịch Sử */}
@@ -3190,7 +3196,7 @@ export default function App() {
               type="button"
               onClick={() => handleTabSwitch(isNight ? 'night' : 'day')}
               aria-pressed={activeTab === 'night' || activeTab === 'day'}
-              className="grimoire-tab flex items-center gap-1.5 px-2 sm:px-3 text-xs font-bold cursor-pointer"
+              className="grimoire-choice inline-flex items-center justify-center gap-1.5 text-caption font-semibold grimoire-tab px-2 sm:px-3"
             >
               {isNight ? <Moon className="w-3.5 h-3.5 text-[#c59b5f] shrink-0" /> : <Sun className="w-3.5 h-3.5 text-[#c59b5f] shrink-0" />}
               <span>
@@ -3203,7 +3209,7 @@ export default function App() {
               type="button"
               onClick={() => handleTabSwitch('table')}
               aria-pressed={activeTab === 'table'}
-              className="grimoire-tab flex items-center gap-1.5 px-2 sm:px-3 text-xs font-bold cursor-pointer"
+              className="grimoire-choice inline-flex items-center justify-center gap-1.5 text-caption font-semibold grimoire-tab px-2 sm:px-3"
             >
               <Users className="w-3.5 h-3.5 text-[#c59b5f] shrink-0" />
               <span>
@@ -3238,7 +3244,8 @@ export default function App() {
             <button
               type="button"
               onClick={() => setIsCemeteryOpen(true)}
-              className="min-h-9 px-2 sm:px-2.5 rounded-[4px] bg-[#161314] hover:bg-[#221c1e] border border-[#4a3f44] hover:border-[#8a6d43] text-[#cfc6ba] text-xs font-bold flex items-center gap-1 cursor-pointer transition-all shrink-0"
+              data-button-variant="secondary"
+              className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-2 sm:px-2.5 shrink-0"
               aria-label={`Nghĩa trang (${players.length - alivePlayers.length})`}
               title={`Nghĩa trang (${players.length - alivePlayers.length} người đã chết)`}
             >
@@ -3252,7 +3259,7 @@ export default function App() {
       </header>
 
       {/* Main View Area */}
-      <main className="grimoire-workspace relative z-10 flex-1 max-w-7xl w-full mx-auto px-2 sm:px-4 md:px-6">
+      <main id="ban-choi" tabIndex={-1} className="grimoire-workspace relative z-10 flex-1 max-w-7xl w-full mx-auto px-2 sm:px-4 md:px-6">
         <div className="grimoire-chapter">
           <div className="grimoire-chapter-title">
             <span className="grimoire-chapter-round">{isDayTime ? 'Ngày' : 'Đêm'} {roundNumber}</span>

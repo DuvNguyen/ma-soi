@@ -68,22 +68,16 @@ export default function ScapegoatDecreeModalContent({
           <button
             type="button"
             onClick={() => setDecreeVariant('nomination')}
-            className={`hit-44 text-[10px] px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
-              decreeVariant === 'nomination'
-                ? 'bg-amber-950 text-amber-300 border border-amber-600 shadow-sm'
-                : 'text-slate-400 hover:text-white'
-            }`}
+            aria-pressed={decreeVariant === 'nomination'}
+            className="grimoire-choice inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-2.5"
           >
             Lên Giàn Treo
           </button>
           <button
             type="button"
             onClick={() => setDecreeVariant('voters')}
-            className={`hit-44 text-[10px] px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
-              decreeVariant === 'voters'
-                ? 'bg-amber-950 text-amber-300 border border-amber-600 shadow-sm'
-                : 'text-slate-400 hover:text-white'
-            }`}
+            aria-pressed={decreeVariant === 'voters'}
+            className="grimoire-choice inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-2.5"
           >
             Biểu Quyết Riêng
           </button>
@@ -99,21 +93,24 @@ export default function ScapegoatDecreeModalContent({
             <button
               type="button"
               onClick={handleSetNoneBanned}
-              className="hit-44 text-[10px] px-2 py-0.5 rounded-lg bg-[#1a1410] border border-slate-700 text-slate-300 hover:text-white cursor-pointer"
+              data-button-variant="secondary"
+              className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-2"
             >
               Cho phép hết
             </button>
             <button
               type="button"
               onClick={handleSetAllBanned}
-              className="hit-44 text-[10px] px-2 py-0.5 rounded-lg bg-rose-950/60 border border-rose-700 text-rose-300 hover:text-white cursor-pointer"
+              data-button-variant="danger"
+              className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-2"
             >
               Cấm hết
             </button>
             <button
               type="button"
               onClick={handleInvert}
-              className="hit-44 text-[10px] px-2 py-0.5 rounded-lg bg-amber-950/60 border border-amber-700 text-amber-300 hover:text-white cursor-pointer"
+              data-button-variant="gold"
+              className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-2"
             >
               Đảo
             </button>
@@ -132,7 +129,7 @@ export default function ScapegoatDecreeModalContent({
                 key={p.id}
                 type="button"
                 onClick={() => setNominatedId(prev => (prev === p.id ? null : p.id))}
-                className={`w-full flex items-center justify-between p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                className={`grimoire-picker w-full flex items-center justify-between p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                   isNominated
                     ? 'bg-gradient-to-r from-rose-950 via-[#3a080c] to-rose-950 border-rose-500 text-white shadow-[0_0_15px_rgba(225,29,72,0.6)] ring-1 ring-rose-400'
                     : 'bg-[#161311] border-slate-800 hover:border-amber-600/60 text-slate-300'
@@ -173,7 +170,7 @@ export default function ScapegoatDecreeModalContent({
               key={p.id}
               type="button"
               onClick={() => togglePlayerBan(p.id)}
-              className={`w-full flex items-center justify-between p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+              className={`grimoire-picker w-full flex items-center justify-between p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                 isBanned
                   ? 'bg-rose-950/60 border-rose-600 text-rose-100 shadow-[0_0_12px_rgba(225,29,72,0.3)]'
                   : 'bg-[#161311] border-slate-800 hover:border-amber-600/60 text-slate-300'

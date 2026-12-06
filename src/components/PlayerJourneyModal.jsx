@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { History, X, Clock, ArrowRight, Sparkles, Heart, Shield, Skull, Star, CheckCircle2, User, Workflow, GitFork, ArrowDown } from 'lucide-react';
 import GothicModalContainer from './ui/GothicModalContainer';
 import GothicButton from './ui/GothicButton';
@@ -111,7 +112,7 @@ export default function PlayerJourneyModal({ isOpen, onClose, player: initialPla
 
   const { nodes, edges } = buildGraphData();
 
-  return (
+  return createPortal(
     <GothicModalContainer
       isOpen={isOpen}
       onClose={onClose}
@@ -135,11 +136,8 @@ export default function PlayerJourneyModal({ isOpen, onClose, player: initialPla
                   key={p.id}
                   type="button"
                   onClick={() => setSelectedPlayerId(p.id)}
-                  className={`px-2.5 py-1 rounded-xl text-xs font-bold border transition-all shrink-0 cursor-pointer flex items-center gap-1.5 ${
-                    isSelected
-                      ? 'bg-[#2a2016] border-[#c59b5f] text-[#efe2c9] shadow-md ring-1 ring-[#c59b5f]'
-                      : 'bg-black/40 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
-                  }`}
+                  aria-pressed={selectedPlayerId === p.id}
+                  className="grimoire-choice inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-2.5 shrink-0"
                 >
                   <span className={`w-2 h-2 rounded-full ${pWolf ? 'bg-rose-500' : 'bg-emerald-400'}`}></span>
                   <span>#{p.id} {p.name}</span>
@@ -191,29 +189,23 @@ export default function PlayerJourneyModal({ isOpen, onClose, player: initialPla
           </div>
 
           {/* Toggle View Mode: Sơ Đồ Đồ Thị vs Dòng Thời Gian */}
-          <div className="flex items-center gap-1 bg-black/60 p-1 rounded-xl border border-slate-800 self-end sm:self-auto shrink-0">
+          <div className="grid grid-cols-2 gap-1 bg-black/60 p-1 rounded-xl border border-slate-800 sm:flex sm:shrink-0">
             <button
               type="button"
               onClick={() => setViewMode('graph')}
-              className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
-                viewMode === 'graph'
-                  ? 'bg-[#332412] border border-[#c59b5f] text-[#efe2c9] shadow-sm'
-                  : 'text-slate-400 hover:text-slate-200 border border-transparent'
-              }`}
+              aria-pressed={viewMode === 'graph'}
+              className="grimoire-choice inline-flex min-w-0 items-center justify-center gap-1.5 px-2 text-caption font-semibold"
             >
-              <Workflow className="w-3.5 h-3.5" />
+              <Workflow className="size-3.5 shrink-0" aria-hidden="true" />
               <span>Sơ Đồ Chuỗi</span>
             </button>
             <button
               type="button"
               onClick={() => setViewMode('timeline')}
-              className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
-                viewMode === 'timeline'
-                  ? 'bg-[#332412] border border-[#c59b5f] text-[#efe2c9] shadow-sm'
-                  : 'text-slate-400 hover:text-slate-200 border border-transparent'
-              }`}
+              aria-pressed={viewMode === 'timeline'}
+              className="grimoire-choice inline-flex min-w-0 items-center justify-center gap-1.5 px-2 text-caption font-semibold"
             >
-              <Clock className="w-3.5 h-3.5" />
+              <Clock className="size-3.5 shrink-0" aria-hidden="true" />
               <span>Dòng Thời Gian ({history.length})</span>
             </button>
           </div>
@@ -407,6 +399,7 @@ export default function PlayerJourneyModal({ isOpen, onClose, player: initialPla
           </GothicButton>
         </div>
       </div>
-    </GothicModalContainer>
+    </GothicModalContainer>,
+    document.body
   );
 }

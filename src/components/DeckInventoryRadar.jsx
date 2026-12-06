@@ -107,7 +107,8 @@ export default function DeckInventoryRadar({
           <button
             type="button"
             onClick={() => setIsExpanded(!isExpanded)}
-            className="text-[11px] sm:text-xs font-bold px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-xl border border-slate-800 bg-[#141628] hover:bg-[#1e2038] text-slate-300 transition-all flex items-center gap-1 cursor-pointer"
+            aria-expanded={isExpanded}
+            className="grimoire-choice inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-2.5"
           >
             <span>{isExpanded ? 'Thu Gọn' : 'Xem Thẻ Còn Lại'}</span>
             {isExpanded ? <ChevronUp className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> : <ChevronDown className="w-3 h-3 sm:w-3.5 sm:h-3.5" />}

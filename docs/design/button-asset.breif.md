@@ -4,6 +4,17 @@
 > Phần mô tả bằng tiếng Việt, **prompt bằng tiếng Anh** (Gemini cho kết quả tốt hơn).
 > Dùng cho ứng dụng mobile-first của quản trò board game Ma Sói, thường dùng trong **phòng tối**, nên mọi thứ phải đọc được nhanh.
 
+## Bộ nút đang dùng
+
+[Sáp đỏ](../../public/ui/btn/wax.webp), [sắt đen](../../public/ui/btn/iron.webp) và [đỏ sẫm](../../public/ui/btn/blood.webp) là ba ảnh WebP nền trong suốt được tạo bằng ImageGen. Giao diện chia viền ảnh thành chín vùng để giữ nguyên góc nút khi chiều rộng thay đổi. Chữ, biểu tượng, trạng thái nhấn và trạng thái vô hiệu được hiển thị bằng HTML và CSS.
+
+<details>
+<summary>Prompt ImageGen</summary>
+
+Generate a production raster sprite sheet, wide landscape, isolated transparent background, orthographic straight-on close-up of three separate wide Japanese/European hand engraved gothic woodcut UI button plates for a vintage Vietnamese werewolf grimoire. Place them centered in THREE equidistant vertical rows, identical dimensions and identical silhouettes, wide low horizontal rectangles with very slightly clipped corners, each aligned horizontally and with generous transparent gutters on all sides. Top is matte oxblood red wax with deep wine edge, middle is dark charcoal forged iron with antiqued muted bronze edge, bottom is deeper near-black red scorched wax with dark scarlet edge. Fine tactile paper/linocut grain and thin double-ruled engraved edges, four TINY corner rivets or engraved corner diamonds within the rectangular bounds, subtle handwork and selective antique highlights. Extremely quiet mostly flat dark uniform centers with no markings or engravings since high contrast Vietnamese button label will be composed in HTML. Edge decoration is tiny, all within bounds, designed for CSS 9 slicing so all four edges are straight and their horizontal centers uniform, no thick fancy frame, no floating ornaments, no outer shadow. Color palette parchment gold, old brass, deep maroon, soot. NO labels, text, icons, numbers, letters, logos, watermarks, scene, perspective, white lights, gloss, bleed, checkerboard, background. Silhouette aspect ratio of each individual plate around 5:1. Transparent pixels between all three plates. Intent is stylized illustration asset.
+
+</details>
+
 ---
 
 ## 0. Đọc trước khi tạo (quan trọng)

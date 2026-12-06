@@ -645,9 +645,8 @@ export default function DeckTemplateModal({
                               type="button"
                               disabled={settingDefaultId === tpl.id || tpl.isDefault}
                               onClick={(e) => handleSetDefaultTemplate(tpl.id, e)}
-                              className={`hit-44 text-xs flex items-center gap-1 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
-                                tpl.isDefault ? 'text-amber-400 font-semibold' : 'text-slate-500 hover:text-amber-300'
-                              }`}
+                              data-button-variant="gold"
+                              className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-2"
                               title={tpl.isDefault ? 'Bộ bài mặc định' : 'Đặt làm bộ bài mặc định'}
                             >
                               <Star className={`w-3.5 h-3.5 ${tpl.isDefault ? 'fill-amber-400 text-amber-400' : ''}`} />

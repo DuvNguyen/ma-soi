@@ -1,11 +1,12 @@
 import React, { useState, useMemo } from 'react';
 import { ROLES } from '../data/roles';
 import { 
-  BookOpen, Search, X, Shield, Eye, Skull, ChevronLeft, ChevronRight, 
+  BookOpen, X, Shield, Eye, Skull, ChevronLeft, ChevronRight,
   LayoutGrid, List, Sparkles, Sun, Moon, ArrowLeft, Info
 } from 'lucide-react';
 import WolfIcon from './ui/WolfIcon';
 import IconButton from './ui/IconButton';
+import SearchInput from './ui/SearchInput';
 import { matchesSearch } from '../utils/roleUtils';
 
 export default function RoleLibraryModal({ isOpen, onClose }) {
@@ -62,8 +63,8 @@ export default function RoleLibraryModal({ isOpen, onClose }) {
   }), []);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6 bg-black/65 backdrop-blur-sm animate-fade-in touch-manipulation">
-      <div className="bg-[#161311] border border-[#4a392a] rounded-2xl sm:rounded-3xl w-full max-w-5xl shadow-[0_0_50px_rgba(0,0,0,0.95)] backdrop-blur-md flex flex-col h-[94vh] max-h-[94vh] overflow-hidden text-slate-100">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6 modal-safe-overlay bg-black/65 backdrop-blur-sm animate-fade-in">
+      <div className="grimoire-book w-full max-w-5xl flex flex-col h-[94dvh] overflow-hidden text-ink" role="dialog" aria-modal="true" aria-label="Thư viện vai trò">
         
         {/* ================= MODAL TOP HEADER ================= */}
         <div className="p-3 sm:p-4 border-b border-[#4a392a] bg-[#161311] flex items-center justify-between gap-3 shrink-0">
@@ -74,7 +75,8 @@ export default function RoleLibraryModal({ isOpen, onClose }) {
                 <button
                   type="button"
                   onClick={() => setMobileView('grid')}
-                  className="h-9 px-2.5 rounded-xl bg-[#2a2016] border border-[#8a6d43]/80 hover:border-[#c59b5f] text-[#efe2c9] text-xs font-bold flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer shadow-sm"
+                  data-button-variant="secondary"
+                  className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-2.5 shrink-0"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>Bộ Sưu Tập</span>
@@ -92,12 +94,9 @@ export default function RoleLibraryModal({ isOpen, onClose }) {
             </div>
 
             <div className="min-w-0">
-              <h2 className="font-cinzel font-black text-sm sm:text-base md:text-lg text-slate-100 tracking-wide truncate">
-                THƯ VIỆN {ROLES.length} VAI TRÒ
+              <h2 className={`font-display font-bold text-base sm:text-lg md:text-xl text-ink leading-tight ${mobileView === 'detail' ? 'hidden md:block' : ''}`}>
+                Thư Viện Vai Trò
               </h2>
-              <p className="text-[10px] sm:text-xs text-[#c59b5f] truncate hidden sm:block">
-                Bách khoa toàn thư kỹ năng, thứ tự gọi đêm và khẩu lệnh Quản trò
-              </p>
             </div>
           </div>
 
@@ -109,9 +108,8 @@ export default function RoleLibraryModal({ isOpen, onClose }) {
                 onClick={() => { setDisplayMode('grid'); setMobileView('grid'); }}
                 title="Dạng lưới thẻ bài"
                 aria-label="Chuyển chế độ xem dạng lưới thẻ bài"
-                className={`hit-44 p-1.5 rounded-lg transition-colors cursor-pointer ${
-                  displayMode === 'grid' && mobileView === 'grid' ? 'bg-[#332412] text-white' : 'text-slate-400'
-                }`}
+                aria-pressed={displayMode === 'grid'}
+                className="grimoire-choice inline-flex items-center justify-center gap-1.5 text-caption font-semibold min-w-11"
               >
                 <LayoutGrid className="w-4 h-4" />
               </button>
@@ -120,9 +118,8 @@ export default function RoleLibraryModal({ isOpen, onClose }) {
                 onClick={() => { setDisplayMode('list'); setMobileView('grid'); }}
                 title="Dạng danh sách"
                 aria-label="Chuyển chế độ xem dạng danh sách"
-                className={`hit-44 p-1.5 rounded-lg transition-colors cursor-pointer ${
-                  displayMode === 'list' && mobileView === 'grid' ? 'bg-[#332412] text-white' : 'text-slate-400'
-                }`}
+                aria-pressed={displayMode === 'list'}
+                className="grimoire-choice inline-flex items-center justify-center gap-1.5 text-caption font-semibold min-w-11"
               >
                 <List className="w-4 h-4" />
               </button>
@@ -143,26 +140,13 @@ export default function RoleLibraryModal({ isOpen, onClose }) {
         }`}>
           <div className="flex flex-col sm:flex-row items-center gap-2">
             {/* Search Input */}
-            <div className="relative flex-1 w-full">
-              <Search className="w-4 h-4 text-[#c59b5f] absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                placeholder="Tìm theo tên vai trò, tiếng Anh hoặc kỹ năng..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full bg-[#161311] border border-[#4a392a] rounded-xl pl-9 pr-8 py-2 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-[#c59b5f] transition-colors"
-              />
-              {searchTerm && (
-                <button
-                  type="button"
-                  onClick={() => setSearchTerm('')}
-                  aria-label="Xóa nội dung tìm kiếm"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1 cursor-pointer"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              )}
-            </div>
+            <SearchInput
+              className="flex-1 w-full min-w-0"
+              placeholder="Tìm vai trò…"
+              value={searchTerm}
+              onChange={e => setSearchTerm(e.target.value)}
+              onClear={() => setSearchTerm('')}
+            />
 
             {/* Faction Filter Pills */}
             <div className="flex items-center gap-1.5 w-full sm:w-auto overflow-x-auto pb-0.5 scrollbar-none shrink-0">
@@ -179,17 +163,8 @@ export default function RoleLibraryModal({ isOpen, onClose }) {
                     key={f.id}
                     type="button"
                     onClick={() => setSelectedTeam(f.id)}
-                    className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer active:scale-95 border ${
-                      isSelected
-                        ? f.id === 'W'
-                          ? 'bg-rose-950 text-rose-200 border-rose-600 shadow-[0_0_12px_rgba(225,29,72,0.4)]'
-                          : f.id === '3'
-                          ? 'bg-amber-950 text-amber-200 border-amber-600 shadow-[0_0_12px_rgba(245,158,11,0.4)]'
-                          : f.id === '?'
-                          ? 'bg-emerald-950 text-emerald-200 border-emerald-600 shadow-[0_0_12px_rgba(16,185,129,0.4)]'
-                          : 'bg-[#2a2016] text-[#efe2c9] border-[#c59b5f] shadow-md'
-                        : 'bg-[#161311] border-[#4a392a] text-slate-400 hover:text-slate-200 hover:border-[#8a6d43]'
-                    }`}
+                    aria-pressed={selectedTeam === f.id}
+                    className="grimoire-choice inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-2.5 whitespace-nowrap"
                   >
                     {f.label}
                   </button>
@@ -225,7 +200,7 @@ export default function RoleLibraryModal({ isOpen, onClose }) {
                       key={r.id}
                       type="button"
                       onClick={() => handleSelectRole(r)}
-                      className={`group relative rounded-xl border p-1.5 transition-all flex flex-col items-center justify-between text-center cursor-pointer active:scale-95 ${
+                      className={`grimoire-picker group relative rounded-xl border p-1.5 transition-all flex flex-col items-center justify-between text-center cursor-pointer active:scale-95 ${
                         isActive
                           ? isWolf
                             ? 'bg-gradient-to-b from-[#38090f] to-[#1c0407] border-rose-500 shadow-[0_0_18px_rgba(225,29,72,0.6)] ring-1 ring-rose-400'
@@ -303,7 +278,7 @@ export default function RoleLibraryModal({ isOpen, onClose }) {
                       key={r.id}
                       type="button"
                       onClick={() => handleSelectRole(r)}
-                      className={`w-full p-2.5 rounded-xl text-left transition-all flex items-center justify-between border cursor-pointer active:scale-95 ${
+                      className={`grimoire-picker w-full p-2.5 rounded-xl text-left transition-all flex items-center justify-between border cursor-pointer active:scale-95 ${
                         isActive
                           ? isWolf
                             ? 'bg-gradient-to-r from-rose-950 to-[#280509] border-rose-500 text-white shadow-md'
@@ -371,7 +346,8 @@ export default function RoleLibraryModal({ isOpen, onClose }) {
                   <button
                     type="button"
                     onClick={handlePrevRole}
-                    className="hit-44 h-8 px-2.5 rounded-lg bg-[#2a2016] hover:bg-[#332412] border border-[#6b5335] text-[#efe2c9] text-xs font-bold flex items-center gap-1 transition-all active:scale-95 cursor-pointer"
+                    data-button-variant="secondary"
+                    className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-2.5"
                   >
                     <ChevronLeft className="w-4 h-4" />
                     <span>Trước</span>
@@ -386,7 +362,8 @@ export default function RoleLibraryModal({ isOpen, onClose }) {
                   <button
                     type="button"
                     onClick={handleNextRole}
-                    className="hit-44 h-8 px-2.5 rounded-lg bg-[#2a2016] hover:bg-[#332412] border border-[#6b5335] text-[#efe2c9] text-xs font-bold flex items-center gap-1 transition-all active:scale-95 cursor-pointer"
+                    data-button-variant="secondary"
+                    className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-2.5"
                   >
                     <span>Sau</span>
                     <ChevronRight className="w-4 h-4" />

@@ -37,14 +37,16 @@ export default function DayAvengerBanner({
         <button
           type="button"
           onClick={onOpenAvengerModal}
-          className="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs shadow-md transition-all cursor-pointer active:scale-95 flex items-center justify-center gap-1.5"
+          data-button-variant="danger"
+          className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold flex-1 sm:flex-none px-4"
         >
           <span>Chỉ Điểm Báo Thù 🗡️</span>
         </button>
         <button
           type="button"
           onClick={onSkipAvengerShot}
-          className="px-3 py-2 rounded-xl bg-black/60 hover:bg-black/80 text-rose-400 hover:text-white border border-rose-800 text-xs font-semibold transition-all cursor-pointer"
+          data-button-variant="secondary"
+          className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-3"
         >
           Bỏ Qua
         </button>

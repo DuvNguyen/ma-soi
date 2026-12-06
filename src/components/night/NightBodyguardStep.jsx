@@ -93,7 +93,7 @@ export default function NightBodyguardStep({
         <button
           type="button"
           onClick={() => onSaveAction('protect', null, { protectSkipped: true })}
-          className={`text-xs px-3 py-1.5 rounded-[3px] border transition-all font-bold cursor-pointer ${
+          className={`grimoire-picker text-xs px-3 py-1.5 rounded-[3px] border transition-all font-bold cursor-pointer ${
             nightState.protectSkipped
               ? 'bg-[#332412] border-[#c59b5f] text-[#f0d6ab] shadow-sm'
               : 'bg-[#1a1410] hover:bg-[#2a2016] border-[#6b5335] text-[#d6c4a8]'

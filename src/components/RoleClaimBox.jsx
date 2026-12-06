@@ -123,7 +123,7 @@ export default function RoleClaimBox({
           type="button"
           disabled={isDisabled && !isCurrentSelected && !isAlreadyAssignedRole}
           onClick={() => toggleMultiSelection(p.id)}
-          className={`p-2 rounded-[3px] border text-left transition-all duration-75 select-none touch-manipulation active:scale-95 cursor-pointer flex flex-col justify-between min-h-[64px] sm:min-h-[72px] relative overflow-hidden ${
+          className={`grimoire-picker p-2 rounded-[3px] border text-left transition-all duration-75 select-none touch-manipulation active:scale-95 cursor-pointer flex flex-col justify-between min-h-[64px] sm:min-h-[72px] relative overflow-hidden ${
             isCurrentSelected || isAlreadyAssignedRole
               ? isWolfStep
                 ? isFirstSelectedWolf
@@ -222,7 +222,7 @@ export default function RoleClaimBox({
         type="button"
         disabled={isHoldingOther}
         onClick={() => handleSingleAssign(p.id)}
-        className={`p-2 rounded-[3px] border text-left transition-all duration-75 select-none touch-manipulation active:scale-95 cursor-pointer flex flex-col justify-between min-h-[64px] sm:min-h-[72px] relative overflow-hidden ${
+        className={`grimoire-picker p-2 rounded-[3px] border text-left transition-all duration-75 select-none touch-manipulation active:scale-95 cursor-pointer flex flex-col justify-between min-h-[64px] sm:min-h-[72px] relative overflow-hidden ${
           isHoldingCurrent
             ? 'bg-[#2a2016] border-[#c59b5f] text-[#efe2c9] ring-1 ring-[#c59b5f]'
             : isHoldingOther
@@ -302,7 +302,8 @@ export default function RoleClaimBox({
               <button
                 type="button"
                 onClick={() => onSkipRole(currentRole.id)}
-                className="text-xs px-2.5 py-1 rounded-[3px] border border-[#6b5335] bg-[#1a1410] hover:bg-[#2a2016] text-[#d6c4a8] hover:text-[#efe2c9] transition-all flex items-center gap-1 cursor-pointer"
+                data-button-variant="secondary"
+                className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-3"
                 title="Bỏ qua nếu vai này không có trong làng hoặc không ai giơ tay"
               >
                 <SkipForward className="w-3 h-3" />
@@ -411,22 +412,16 @@ export default function RoleClaimBox({
           <button
             type="button"
             onClick={() => setViewMode('matrix')}
-            className={`hit-44 px-2.5 py-1 rounded text-caption font-bold transition-all cursor-pointer ${
-              viewMode === 'matrix'
-                ? isWolfStep ? 'bg-[#7c1d23] border border-[#c59b5f] text-[#efe2c9]' : 'bg-[#2a2016] border border-[#c59b5f] text-[#efe2c9]'
-                : 'text-[#a89070] hover:text-[#efe2c9]'
-            }`}
+            aria-pressed={viewMode === 'matrix'}
+            className="grimoire-choice inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-3"
           >
             Ma Trận Ghế
           </button>
           <button
             type="button"
             onClick={() => setViewMode('slider')}
-            className={`hit-44 px-2.5 py-1 rounded text-caption font-bold transition-all cursor-pointer ${
-              viewMode === 'slider'
-                ? isWolfStep ? 'bg-[#7c1d23] border border-[#c59b5f] text-[#efe2c9]' : 'bg-[#2a2016] border border-[#c59b5f] text-[#efe2c9]'
-                : 'text-[#a89070] hover:text-[#efe2c9]'
-            }`}
+            aria-pressed={viewMode === 'slider'}
+            className="grimoire-choice inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-3"
           >
             Thanh Trượt (Slider)
           </button>
@@ -454,7 +449,8 @@ export default function RoleClaimBox({
               type="button"
               disabled={slidePage === 0}
               onClick={() => scrollSlider('prev')}
-              className="hit-44 px-3 py-1.5 rounded-lg bg-black/50 border border-slate-800 disabled:opacity-30 text-slate-300 flex items-center gap-1 cursor-pointer"
+              data-button-variant="secondary"
+              className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-3"
             >
               <ChevronLeft className="w-3.5 h-3.5" /> Trước
             </button>
@@ -465,7 +461,8 @@ export default function RoleClaimBox({
               type="button"
               disabled={slidePage >= totalPages - 1}
               onClick={() => scrollSlider('next')}
-              className="hit-44 px-3 py-1.5 rounded-lg bg-black/50 border border-slate-800 disabled:opacity-30 text-slate-300 flex items-center gap-1 cursor-pointer"
+              data-button-variant="secondary"
+              className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-3"
             >
               Sau <ChevronRight className="w-3.5 h-3.5" />
             </button>
