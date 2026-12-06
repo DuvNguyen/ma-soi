@@ -4,7 +4,25 @@
 > **Handover Reading Rule (Token-Saving)**:
 > When starting a new session and reading this handover, **only read the first ~60–100 lines** (the latest section at the top) first. Only read further lines in small chunks if you need older historical context or detect that the relevant logic/context is cut off.
 
-## 0. Phiên Mới Nhất (Branch `fix/role-conflicts-and-ux`) — Vá Xung Đột Role & Chuẩn Hóa Triết Lý GM Assistant
+## 0. Phiên Mới Nhất (2026-12-06, Commit `d47bab8` trên `main`) — Sửa Lỗi Già Làng, Ảnh Tử → Tarzan, Tab Sơ Đồ GM Overrides & Clean Code Refactor
+- **Sửa Lỗi Già Làng (`gia-lang`) & Sói Nguyền (`isCursedInfect`)**:
+  - Sửa `elderLives || 2` thành `elderLives ?? 2` trong [gameLogic.js](file:///projects/werewolf/src/utils/gameLogic.js) và gom logic trừ mạng vào `consumeElderLifeInPlace`.
+  - Chặn Sói Nguyền lây nhiễm Già Làng ở mạng thứ nhất (chỉ trừ 1 mạng, ghi `ELDER_LOST_LIFE`, không hóa Sói và không kích hoạt `isVillageCursed`). Già Làng chết do Sói cắn ở mạng 2 không kích hoạt lời nguyền phong ấn phe Dân.
+- **Sửa Chuỗi Kế Thừa Ảnh Tử (`anh-tu`) / Người Hầu (`nguoi-day-to-tan-tuy`) → Tarzan (`dua-tre-hoang-da`) & Các Vai Liên Quan**:
+  - Khi Ảnh Tử hoặc Người Hầu kế thừa `dua-tre-hoang-da` (hoặc `ke-bao-thu`, `cho-soi-soi-lai`, `anh-tu`), các liên kết chủ thể cũ (`idolId`, `avengerFaction`, `wolfdogFaction`, `shadowHostId`) được reset về `null`, đồng thời xóa `nightState.wildChildIdolId` để Mẹ của Tarzan cũ chết không làm Tarzan mới hóa Sói nhầm.
+  - Bổ sung `inheritedFromHostId` vào [Player.js](file:///projects/werewolf/src/domain/models/Player.js) và sửa `undoLynch` trong [WerewolfGame.js](file:///projects/werewolf/src/domain/models/WerewolfGame.js) để hoàn tác chuẩn xác cả trường hợp Tarzan kế thừa từ `anh-tu` / `nguoi-day-to-tan-tuy` hóa Sói.
+  - Tự động gọi dậy lại ở đêm tiếp theo trong [NightPhaseView.jsx](file:///projects/werewolf/src/components/NightPhaseView.jsx) cho các vai mới kế thừa chưa chọn mục tiêu/phe (`dua-tre-hoang-da`, `ke-bao-thu`, `cho-soi-soi-lai`, `anh-tu`, `cupid`, `an-trom`).
+  - Ghi nhận đầy đủ `roleHistory` cho mọi mốc (`SHADOW_CHOSE_HOST`, `SHADOW_INHERIT`, `WILD_CHILD_CHOSE_IDOL`, `WILD_CHILD_TRANSFORM`, `CURSED_WOLF_INFECT`, `WOLFDOG_CHOSE_FACTION`, `GM_ROLE_OVERRIDE`, `GM_REVIVE`, `GM_MANUAL_KILL`).
+- **Audit Tương Tác Đa Vai**:
+  - Sửa `handleHunterShot` ([App.jsx](file:///projects/werewolf/src/App.jsx)) giữ nguyên `Player` instance (tránh lỗi `p.clone is not a function`), hỗ trợ Sói Anh cuồng nộ, hiển thị cảnh báo Ảnh Tử kế thừa, và gọi `evaluateGameEnd` khi bấm Bỏ Qua (`skip_hunter`, `skip_avenger`).
+  - Mở rộng `isPowerBurnedRole` (Sói Lửa) chặn Bảo Vệ, Phù Thủy, Dược Sĩ, Người Múa Rối, Thầy Thôi Miên, Kẻ Đốt Nhà, Hiệp Sĩ Kiếm Gỉ, Kẻ Báo Thù.
+  - Bổ sung cascade `loverPartnerDied` cho `avengerRetaliate`, tách action `wolfdog_allegiance` cho Chó Sói (`cho-soi-soi-lai`), và lọc `p.isAlive` cho `bigBadWolfPlayer`.
+- **Tab Sơ Đồ GM Overrides & Clean Code Refactor**:
+  - Cho phép Quản trò trong [AssignRoleModalContent.jsx](file:///projects/werewolf/src/components/modals/AssignRoleModalContent.jsx) gán/chuyển bất kỳ vai nào có trong bộ bài (`forceOverride: true`), hồi sinh (tự gỡ lời nguyền Già Làng & tính lại `checkGameEnd`), hoặc báo tử thủ công.
+  - Thiết lập quy chuẩn [clean-code-rule.md](file:///projects/werewolf/docs/clean-code-rule.md) và tham chiếu bắt buộc trong [AGENTS.md](file:///projects/werewolf/AGENTS.md); tách [playerHelpers.js](file:///projects/werewolf/src/utils/playerHelpers.js), [storage.js](file:///projects/werewolf/src/utils/storage.js), [AssignRoleModalContent.jsx](file:///projects/werewolf/src/components/modals/AssignRoleModalContent.jsx), [ScapegoatDecreeModalContent.jsx](file:///projects/werewolf/src/components/modals/ScapegoatDecreeModalContent.jsx), và rút gọn [ActionModal.jsx](file:///projects/werewolf/src/components/ActionModal.jsx) (1.959 → 907 dòng).
+- **Kiểm Thử**: `npm test -- --run` (**79/79** domain tests gồm Test 75–79 mới + E2E simulation + 6/6 idempotency tests) & `npm run build` **PASS 100%**, đã re-index GitNexus (2.219 nodes, 143 flows) và push `main` (`d47bab8`).
+
+## 0.1. Phiên Trước (Branch `fix/role-conflicts-and-ux`) — Vá Xung Đột Role & Chuẩn Hóa Triết Lý GM Assistant
 - **Quyết Định Thiết Kế & Phạm Vi**:
   - **Loại bỏ `canh-sat-characters` (`Cảnh Sát`)** khỏi [roles.js](file:///projects/werewolf/src/data/roles.js) vì trùng lặp với `canh-sat-truong` (`Cảnh Sát Trưởng`).
   - **Giữ nguyên UI `cao` (`Cáo`)** với 2 nút thủ công `SOI RA SÓI` / `KHÔNG RA SÓI` (không tự tính 2 người ngồi cạnh vì bàn chơi thực tế ngồi lộn xộn; app đóng vai trò hỗ trợ Quản trò ghi nhận sự kiện, không thay thế Quản trò).
