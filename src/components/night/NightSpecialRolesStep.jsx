@@ -23,9 +23,14 @@ export default function NightSpecialRolesStep({
   const [roleActionSearch, setRoleActionSearch] = useState('');
   // 1. ĐỨA TRẺ HOANG DÃ (TARZAN / CON HOANG)
   if (currentRole.id === 'dua-tre-hoang-da') {
-    const wildChildHolders = players.filter(p => (p.currentRoleId || p.roleId) === 'dua-tre-hoang-da' || p.originalRoleId === 'dua-tre-hoang-da');
+    const livingWildChildHolders = players.filter(p => p.isAlive && (p.currentRoleId || p.roleId) === 'dua-tre-hoang-da');
+    const wildChildHolders = livingWildChildHolders.length > 0
+      ? livingWildChildHolders
+      : players.filter(p => (p.currentRoleId || p.roleId) === 'dua-tre-hoang-da' || p.originalRoleId === 'dua-tre-hoang-da');
     const wildChildPlayer = wildChildHolders[0] || null;
-    const selectedIdolId = nightState.wildChildIdolId || wildChildPlayer?.idolId;
+    const selectedIdolId = wildChildPlayer
+      ? (wildChildPlayer.idolId ?? (!wildChildPlayer.originalRoleId ? nightState.wildChildIdolId : null))
+      : nightState.wildChildIdolId;
     const selectedIdolPlayer = players.find(p => p.id === selectedIdolId);
 
     return (
@@ -160,9 +165,14 @@ export default function NightSpecialRolesStep({
 
   // 2. ẢNH TỬ (SHADOW / DOPPELGANGER)
   if (currentRole.id === 'anh-tu') {
-    const shadowHolders = players.filter(p => (p.currentRoleId || p.roleId) === 'anh-tu' || p.originalRoleId === 'anh-tu');
+    const livingShadowHolders = players.filter(p => p.isAlive && (p.currentRoleId || p.roleId) === 'anh-tu');
+    const shadowHolders = livingShadowHolders.length > 0
+      ? livingShadowHolders
+      : players.filter(p => (p.currentRoleId || p.roleId) === 'anh-tu' || p.originalRoleId === 'anh-tu');
     const shadowPlayer = shadowHolders[0] || null;
-    const selectedHostId = nightState.shadowHostId || shadowPlayer?.shadowHostId;
+    const selectedHostId = shadowPlayer
+      ? (shadowPlayer.shadowHostId ?? (!shadowPlayer.originalRoleId ? nightState.shadowHostId : null))
+      : nightState.shadowHostId;
     const selectedHostPlayer = players.find(p => p.id === selectedHostId);
 
     return (
@@ -1036,7 +1046,10 @@ export default function NightSpecialRolesStep({
 
   // 12. CHÓ SÓI / SÓI LAI (WOLF-DOG - ĐÊM 1 TỰ CHỌN PHE)
   if (currentRole.id === 'cho-soi-soi-lai') {
-    const dogHolders = players.filter(p => (p.currentRoleId || p.roleId) === 'cho-soi-soi-lai' || p.originalRoleId === 'cho-soi-soi-lai');
+    const livingDogHolders = players.filter(p => p.isAlive && ((p.currentRoleId || p.roleId) === 'cho-soi-soi-lai' || p.originalRoleId === 'cho-soi-soi-lai'));
+    const dogHolders = livingDogHolders.length > 0
+      ? livingDogHolders
+      : players.filter(p => (p.currentRoleId || p.roleId) === 'cho-soi-soi-lai' || p.originalRoleId === 'cho-soi-soi-lai');
     return (
       <div className="p-4 rounded-2xl bg-[#161311] border border-amber-500/30 text-amber-100 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1054,18 +1067,23 @@ export default function NightSpecialRolesStep({
           <div className="flex flex-wrap items-center gap-2">
             {dogHolders.length > 0 ? (
               dogHolders.map(d => {
-                const isWolf = isWolfPlayer(d);
+                const isWolf = d.wolfdogFaction === 'W' || isWolfPlayer(d);
+                const isVillager = d.wolfdogFaction === 'V' || ((d.currentRoleId || d.roleId) === 'dan-lang');
                 return (
                   <div key={d.id} className="flex items-center gap-2 bg-[#14110f] p-1.5 px-2.5 rounded-xl border border-[#4a392a]">
                     <span className="text-xs font-bold text-white">#{d.id} {d.name}:</span>
                     <button
                       type="button"
                       onClick={() => {
-                        if (typeof onAssignRole === 'function') onAssignRole(d.id, 'dan-lang');
+                        if (typeof onSaveAction === 'function') {
+                          onSaveAction('wolfdog_allegiance', 'V');
+                        } else if (typeof onAssignRole === 'function') {
+                          onAssignRole(d.id, 'dan-lang');
+                        }
                       }}
                       className={`text-xs px-2.5 py-1 rounded-lg border font-bold cursor-pointer transition-all ${
-                        !isWolf
-                          ? 'bg-emerald-950 border-emerald-500 text-emerald-200 shadow-sm'
+                        isVillager && !isWolf
+                          ? 'bg-[#2a2016] border-[#c59b5f] text-[#efe2c9] shadow-sm'
                           : 'bg-[#1a1410] border-[#4a392a] text-slate-400 hover:text-white'
                       }`}
                     >
@@ -1074,7 +1092,11 @@ export default function NightSpecialRolesStep({
                     <button
                       type="button"
                       onClick={() => {
-                        if (typeof onAssignRole === 'function') onAssignRole(d.id, 'soi-thuong');
+                        if (typeof onSaveAction === 'function') {
+                          onSaveAction('wolfdog_allegiance', 'W');
+                        } else if (typeof onAssignRole === 'function') {
+                          onAssignRole(d.id, 'soi-thuong');
+                        }
                       }}
                       className={`text-xs px-2.5 py-1 rounded-lg border font-bold cursor-pointer transition-all ${
                         isWolf

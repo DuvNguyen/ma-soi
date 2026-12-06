@@ -81,6 +81,31 @@ export default function NightPhaseView({
 
     const activeRoles = rolesInGame.filter(r => {
       if (['cupid', 'dua-tre-hoang-da', 'anh-tu', 'an-trom', 'ke-bao-thu', 'soi-lai', 'cho-soi-soi-lai', 'ba-anh-em', 'hai-chi-em', 'tham-phan-lap-bap', 'tho-san', 'anh-em-soi', 'ki-si', 'thanh-vien-giao-phai', 'gia-lang', 'hiep-si-kiem-gi', 'nguoi-thuan-phuc-gau', 'nguoi-day-to-tan-tuy'].includes(r.id) && roundNumber > 1) {
+        // Nếu vai trò vừa được kế thừa (Ảnh Tử / Người Đầy Tớ) và chủ thể mới còn sống nhưng chưa chọn mục tiêu/phe -> gọi lại ở đêm sau
+        if (r.id === 'dua-tre-hoang-da') {
+          const livingWC = players.find(p => p.isAlive && (p.currentRoleId || p.roleId) === 'dua-tre-hoang-da');
+          if (livingWC && !livingWC.idolId) return true;
+        }
+        if (r.id === 'ke-bao-thu') {
+          const livingAvenger = players.find(p => p.isAlive && (p.currentRoleId || p.roleId) === 'ke-bao-thu');
+          if (livingAvenger && !livingAvenger.avengerFaction) return true;
+        }
+        if (r.id === 'soi-lai' || r.id === 'cho-soi-soi-lai') {
+          const livingWolfdog = players.find(p => p.isAlive && (p.currentRoleId || p.roleId) === r.id);
+          if (livingWolfdog && !livingWolfdog.wolfdogFaction) return true;
+        }
+        if (r.id === 'anh-tu') {
+          const livingShadow = players.find(p => p.isAlive && (p.currentRoleId || p.roleId) === 'anh-tu');
+          if (livingShadow && !livingShadow.shadowHostId) return true;
+        }
+        if (r.id === 'cupid') {
+          const livingCupid = players.find(p => p.isAlive && (p.currentRoleId || p.roleId) === 'cupid');
+          if (livingCupid && (!nightState?.cupidChosenIds || nightState.cupidChosenIds.length < 2)) return true;
+        }
+        if (r.id === 'an-trom') {
+          const livingThief = players.find(p => p.isAlive && (p.currentRoleId || p.roleId) === 'an-trom');
+          if (livingThief && !nightState?.thiefChosenRoleId) return true;
+        }
         return false;
       }
       if (r.id === 'dien-vien' && roundNumber > 3) {
@@ -531,7 +556,9 @@ export default function NightPhaseView({
       }
 
       case 'dua-tre-hoang-da': {
-        const wildChildHolder = players.find(p => (p.currentRoleId || p.roleId) === 'dua-tre-hoang-da' || p.originalRoleId === 'dua-tre-hoang-da' || getPlayerRole(p)?.id === 'dua-tre-hoang-da');
+        const wildChildHolder =
+          players.find(p => p.isAlive && (p.currentRoleId || p.roleId) === 'dua-tre-hoang-da') ||
+          players.find(p => (p.currentRoleId || p.roleId) === 'dua-tre-hoang-da' || p.originalRoleId === 'dua-tre-hoang-da' || getPlayerRole(p)?.id === 'dua-tre-hoang-da');
         if (!wildChildHolder) {
           return {
             isValid: false,
@@ -539,7 +566,8 @@ export default function NightPhaseView({
             shortMessage: 'Chưa gán Con Hoang'
           };
         }
-        if (!nightState.wildChildIdolId) {
+        const effectiveIdolId = wildChildHolder.idolId ?? (!wildChildHolder.originalRoleId ? nightState.wildChildIdolId : null);
+        if (!effectiveIdolId) {
           return { 
             isValid: false, 
             message: 'Đứa Trẻ Hoang Dã phải chọn 1 Thần Tượng (Idol)',
@@ -554,7 +582,9 @@ export default function NightPhaseView({
       }
 
       case 'anh-tu': {
-        const shadowHolder = players.find(p => (p.currentRoleId || p.roleId) === 'anh-tu' || p.originalRoleId === 'anh-tu' || getPlayerRole(p)?.id === 'anh-tu');
+        const shadowHolder =
+          players.find(p => p.isAlive && (p.currentRoleId || p.roleId) === 'anh-tu') ||
+          players.find(p => (p.currentRoleId || p.roleId) === 'anh-tu' || p.originalRoleId === 'anh-tu' || getPlayerRole(p)?.id === 'anh-tu');
         if (!shadowHolder) {
           return {
             isValid: false,
@@ -562,7 +592,8 @@ export default function NightPhaseView({
             shortMessage: 'Chưa gán vai Ảnh Tử'
           };
         }
-        if (!nightState.shadowHostId) {
+        const effectiveShadowHostId = shadowHolder.shadowHostId ?? (!shadowHolder.originalRoleId ? nightState.shadowHostId : null);
+        if (!effectiveShadowHostId) {
           return { 
             isValid: false, 
             message: 'Ảnh Tử phải chọn 1 Bản Thể liên kết',

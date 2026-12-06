@@ -3,6 +3,21 @@
  */
 
 import { getRole, getPlayerRole, getPlayerOriginalRole, isWolfPlayer, getPlayerFactionType, isHostileThirdParty, FACTION_TYPES } from './roleUtils.js';
+import { transformToCursedWolfInPlace } from './playerHelpers.js';
+
+function consumeElderLifeInPlace(target, roundNumber, attackerLabel) {
+  target.elderLives = (target.elderLives ?? 2) - 1;
+  target.roleHistory = Array.isArray(target.roleHistory) ? target.roleHistory : [];
+  target.roleHistory.push({
+    phase: `Đêm ${roundNumber}`,
+    timestamp: Date.now(),
+    type: 'ELDER_LOST_LIFE',
+    title: 'Già Làng Mất 1 Mạng 🛡️',
+    detail: `Bị ${attackerLabel} trong Đêm ${roundNumber}. Nhờ có 2 sinh mệnh nên kiên cường sống sót (còn 1 mạng).`,
+    fromRole: 'gia-lang',
+    toRole: 'gia-lang'
+  });
+}
 
 export function checkGameEnd(players, extraRules = {}, roundNumber = 1) {
   const alivePlayers = players.filter(p => p.isAlive);
@@ -220,6 +235,13 @@ export function resolveNightPhase(players, nightActions, roundNumber) {
       return Boolean(holder && holder.id === silencedPlayerId);
     };
 
+    const isPowerBurnedRole = (roleId) => {
+      const holder = updatedPlayers.find(p => p.isAlive && ((p.currentRoleId || p.roleId) === roleId || getPlayerRole(p)?.id === roleId));
+      return Boolean(holder && holder.isPowerBurned);
+    };
+
+    const isRoleBlocked = (roleId) => isSilencedByMoon(roleId) || isPowerBurnedRole(roleId);
+
   // 0. Process Immediate Cursed Wolf Infection if occurred in current round
   if (lastCursedVictimId) {
     const cursedTarget = updatedPlayers.find(p => p.id === lastCursedVictimId);
@@ -268,8 +290,8 @@ export function resolveNightPhase(players, nightActions, roundNumber) {
     const target = updatedPlayers.find(p => p.id === targetId);
     if (!target || !target.isAlive) return;
 
-    const isProtected = !isVillageCursed && protectedPlayerId === target.id;
-    const isWitchSilenced = isSilencedByMoon('phu-thuy');
+    const isProtected = !isVillageCursed && !isPowerBurnedRole('bao-ve') && protectedPlayerId === target.id;
+    const isWitchSilenced = isRoleBlocked('phu-thuy');
     const isSavedByWitch = !isVillageCursed && !isWitchSilenced && !isSecondTarget && witchSaved;
 
     // RULE CONFLICT FIX #3: Nếu cả Bảo Vệ và Phù Thủy cùng cứu 1 người, Bảo Vệ đỡ đòn thành công -> hoàn trả bình cứu cho Phù Thủy
@@ -285,25 +307,29 @@ export function resolveNightPhase(players, nightActions, roundNumber) {
       return;
     }
 
+    const targetRole = getPlayerRole(target);
+
     if (isCursedInfect && !isSecondTarget) {
+      // Già Làng có 2 mạng chống Sói: cú cắn đầu tiên chỉ mất 1 mạng, không bị lây nhiễm
+      if (targetRole?.id === 'gia-lang' && (target.elderLives ?? 2) > 1) {
+        consumeElderLifeInPlace(target, roundNumber, 'Sói Nguyền tấn công');
+        logs.push(`Già Làng ${target.name} bị Sói Nguyền tấn công nhưng đã kiên cường chống cự nhờ mạng sống thứ nhất (Còn 1 mạng)!`);
+        return;
+      }
+
       // SÓI NGUYỀN (NGƯỜI CHA CỦA SÓI) ĐỒNG HÓA LÂY NHIỄM
-      const oldRoleId = target.currentRoleId || target.roleId;
-      target.originalRoleId = target.originalRoleId || oldRoleId;
-      target.isCursedWolf = true;
-      target.curseNight = roundNumber;
-      target.currentRoleId = 'soi-thuong';
-      target.roleId = 'soi-thuong';
-      delete target.role;
-      delete target.originalRole;
+      transformToCursedWolfInPlace(target, roundNumber, {
+        type: 'CURSED_WOLF_INFECT',
+        title: 'Bị Sói Nguyền Lây Nhiễm 🔮',
+        detail: `Bị Sói Nguyền đồng hóa trong Đêm ${roundNumber}, chuyển hóa thành Ma Sói.`
+      });
       const origRole = getPlayerOriginalRole(target);
       logs.push(`🔮 SÓI NGUYỀN ĐÃ LÂY NHIỄM: ${target.name} (vốn giữ vai ${origRole?.name || 'Chưa lộ vai'}) không bị cắn chết mà đã được Sói Nguyền lây nhiễm, trở thành Ma Sói mới của làng!`);
       return;
     }
 
-    const targetRole = getPlayerRole(target);
-
     // THẦY THÔI MIÊN THẾ MẠNG: Nếu Thầy Thôi Miên bị cắn chết, bùa mê chuyển sang mục tiêu bị thôi miên chết thay
-    if ((targetRole?.id === 'thay-thoi-mien' || target.currentRoleId === 'thay-thoi-mien' || target.roleId === 'thay-thoi-mien') && !isVillageCursed && !isSilencedByMoon('thay-thoi-mien')) {
+    if ((targetRole?.id === 'thay-thoi-mien' || target.currentRoleId === 'thay-thoi-mien' || target.roleId === 'thay-thoi-mien') && !isVillageCursed && !isRoleBlocked('thay-thoi-mien')) {
       const scapegoat = hypnotistTargetId ? updatedPlayers.find(p => p.id === hypnotistTargetId && p.isAlive && p.id !== target.id) : null;
       if (scapegoat) {
         killedPlayerIds.add(scapegoat.id);
@@ -311,7 +337,7 @@ export function resolveNightPhase(players, nightActions, roundNumber) {
         logs.push(`🛡️ THẾ MẠNG THÔI MIÊN: Thầy Thôi Miên (${target.name} #${target.id}) bị Ma Sói cắn nhưng bùa mê đã chuyển hướng sang ${scapegoat.name} (#${scapegoat.id}) chết thay!`);
 
         const scapegoatRole = getPlayerRole(scapegoat);
-        if (scapegoatRole?.id === 'hiep-si-kiem-gi' && !isVillageCursed) {
+        if (scapegoatRole?.id === 'hiep-si-kiem-gi' && !isVillageCursed && !scapegoat.isPowerBurned) {
           rustySwordKnight = { id: scapegoat.id, name: scapegoat.name };
           logs.push(`🗡️ KIẾM GỈ KÍCH HOẠT: Hiệp Sĩ Kiếm Gỉ (${scapegoat.name} #${scapegoat.id}) chết thay cho Thầy Thôi Miên! Quản trò chọn con Sói gần nhất bên trái để nhiễm độc (chết vào đêm kế tiếp).`);
         }
@@ -320,38 +346,14 @@ export function resolveNightPhase(players, nightActions, roundNumber) {
     }
 
     // Check Elder (Già Làng - 2 lives against wolves)
-    if (targetRole?.id === 'gia-lang' && (target.elderLives || 2) > 1) {
-      target.elderLives = (target.elderLives || 2) - 1;
-      target.roleHistory = Array.isArray(target.roleHistory) ? target.roleHistory : [];
-      target.roleHistory.push({
-        phase: `Đêm ${roundNumber}`,
-        timestamp: Date.now(),
-        type: 'ELDER_LOST_LIFE',
-        title: 'Già Làng Mất 1 Mạng 🛡️',
-        detail: `Bị Ma Sói cắn trong Đêm ${roundNumber}. Nhờ có 2 sinh mệnh nên kiên cường sống sót (còn 1 mạng).`,
-        fromRole: 'gia-lang',
-        toRole: 'gia-lang'
-      });
+    if (targetRole?.id === 'gia-lang' && (target.elderLives ?? 2) > 1) {
+      consumeElderLifeInPlace(target, roundNumber, 'Ma Sói cắn');
       logs.push(`Già Làng ${target.name} bị Ma Sói cắn nhưng đã kiên cường sống sót nhờ mạng sống thứ nhất (Còn 1 mạng)!`);
     } else if (targetRole?.id === 'nua-nguoi-nua-soi' || target.currentRoleId === 'nua-nguoi-nua-soi' || target.roleId === 'nua-nguoi-nua-soi') {
-      // Nửa Người Nửa Sói turns into werewolf - preserve original role
-      const oldRoleId = target.currentRoleId || target.roleId;
-      target.originalRoleId = target.originalRoleId || oldRoleId;
-      target.isCursedWolf = true;
-      target.curseNight = roundNumber;
-      target.currentRoleId = 'soi-thuong';
-      target.roleId = 'soi-thuong';
-      delete target.role;
-      delete target.originalRole;
-      target.roleHistory = Array.isArray(target.roleHistory) ? target.roleHistory : [];
-      target.roleHistory.push({
-        phase: `Đêm ${roundNumber}`,
-        timestamp: Date.now(),
+      transformToCursedWolfInPlace(target, roundNumber, {
         type: 'HALF_WOLF_AWAKEN',
         title: 'Bán Sói Thức Tỉnh 🐺',
-        detail: `Bị bầy Ma Sói cắn trong Đêm ${roundNumber}. Vết cắn đánh thức dòng máu Sói ngủ sâu, không tử vong mà chính thức gia nhập bầy Ma Sói.`,
-        fromRole: oldRoleId || 'nua-nguoi-nua-soi',
-        toRole: 'soi-thuong'
+        detail: `Bị bầy Ma Sói cắn trong Đêm ${roundNumber}. Vết cắn đánh thức dòng máu Sói ngủ sâu, không tử vong mà chính thức gia nhập bầy Ma Sói.`
       });
       logs.push(`🐺 BÁN SÓI THỨC TỈNH: ${target.name} (Nửa Người Nửa Sói) bị Ma Sói cắn trong đêm không chết mà đã chính thức thức tỉnh gen Sói, gia nhập đàn Ma Sói của làng!`);
     } else {
@@ -362,7 +364,7 @@ export function resolveNightPhase(players, nightActions, roundNumber) {
         : 'Bị Ma Sói cắn chết trong đêm';
 
       // Hiệp Sĩ Kiếm Gỉ: Kích hoạt để Quản trò chọn thủ công con Ma Sói gần nhất bên trái
-      if (targetRole?.id === 'hiep-si-kiem-gi' && !isVillageCursed) {
+      if (targetRole?.id === 'hiep-si-kiem-gi' && !isVillageCursed && !target.isPowerBurned) {
         rustySwordKnight = { id: target.id, name: target.name };
         logs.push(`🗡️ KIẾM GỈ KÍCH HOẠT: Hiệp Sĩ Kiếm Gỉ (${target.name} #${target.id}) bị Sói cắn chết! Quản trò chọn con Sói gần nhất bên trái để nhiễm độc (chết vào đêm kế tiếp).`);
       }
@@ -370,8 +372,8 @@ export function resolveNightPhase(players, nightActions, roundNumber) {
   };
 
   // 1. Process Primary Werewolf Kill (có tính đến sự thao túng của Người Múa Rối)
-  const effectiveWolfTargetId = (!isVillageCursed && !isSilencedByMoon('nguoi-mua-roi') && nightActions.puppeteerTargetId) || wolfTargetId;
-  if (!isVillageCursed && !isSilencedByMoon('nguoi-mua-roi') && nightActions.puppeteerTargetId) {
+  const effectiveWolfTargetId = (!isVillageCursed && !isRoleBlocked('nguoi-mua-roi') && nightActions.puppeteerTargetId) || wolfTargetId;
+  if (!isVillageCursed && !isRoleBlocked('nguoi-mua-roi') && nightActions.puppeteerTargetId) {
     logs.push(`🎭 RỐI THAO TÚNG: Người Múa Rối đã điều khiển tâm trí, buộc bầy Sói phải chuyển mục tiêu săn mồi!`);
   }
   if (effectiveWolfTargetId) {
@@ -384,19 +386,19 @@ export function resolveNightPhase(players, nightActions, roundNumber) {
   }
 
   // 1.2 Process Big Bad Wolf (Sói Lớn Xấu Xa) Extra Bite
-  const bigBadWolfPlayer = updatedPlayers.find(p => (p.currentRoleId || p.roleId) === 'soi-lon-xau-xa');
+  const bigBadWolfPlayer = updatedPlayers.find(p => p.isAlive && (p.currentRoleId || p.roleId) === 'soi-lon-xau-xa');
   const deadWolves = updatedPlayers.filter(p => !p.isAlive && isWolfPlayer(p));
   const canBigBadWolfBite = Boolean(bigBadWolfPlayer && bigBadWolfPlayer.isAlive && deadWolves.length === 0);
 
   if (canBigBadWolfBite && !isSilencedByMoon('soi-lon-xau-xa') && bigBadWolfTargetId && bigBadWolfTargetId !== effectiveWolfTargetId && bigBadWolfTargetId !== wolfTargetId2) {
     const bbTarget = updatedPlayers.find(p => p.id === bigBadWolfTargetId);
     if (bbTarget && bbTarget.isAlive) {
-      const isProtected = !isVillageCursed && protectedPlayerId === bbTarget.id;
+      const isProtected = !isVillageCursed && !isPowerBurnedRole('bao-ve') && protectedPlayerId === bbTarget.id;
       if (isProtected) {
         logs.push(`🛡️ ${bbTarget.name} bị Sói Lớn Xấu Xa cắn thêm nhưng đã được BẢO VỆ che chở an toàn!`);
       } else {
         const targetRole = getPlayerRole(bbTarget);
-        const scapegoat = ((targetRole?.id === 'thay-thoi-mien' || bbTarget.currentRoleId === 'thay-thoi-mien' || bbTarget.roleId === 'thay-thoi-mien') && !isVillageCursed && hypnotistTargetId)
+        const scapegoat = ((targetRole?.id === 'thay-thoi-mien' || bbTarget.currentRoleId === 'thay-thoi-mien' || bbTarget.roleId === 'thay-thoi-mien') && !isVillageCursed && !isRoleBlocked('thay-thoi-mien') && hypnotistTargetId)
           ? updatedPlayers.find(p => p.id === hypnotistTargetId && p.isAlive && p.id !== bbTarget.id)
           : null;
 
@@ -404,18 +406,15 @@ export function resolveNightPhase(players, nightActions, roundNumber) {
           killedPlayerIds.add(scapegoat.id);
           deathReasons[scapegoat.id] = `Chết thay cho Thầy Thôi Miên (${bbTarget.name}) do bị trúng thuật thôi miên`;
           logs.push(`🛡️ THẾ MẠNG THÔI MIÊN: Thầy Thôi Miên (${bbTarget.name} #${bbTarget.id}) bị Sói Lớn Xấu Xa cắn nhưng bùa mê đã chuyển hướng sang ${scapegoat.name} (#${scapegoat.id}) chết thay!`);
-        } else if (targetRole?.id === 'gia-lang' && (bbTarget.elderLives || 2) > 1) {
-          bbTarget.elderLives = (bbTarget.elderLives || 2) - 1;
+        } else if (targetRole?.id === 'gia-lang' && (bbTarget.elderLives ?? 2) > 1) {
+          consumeElderLifeInPlace(bbTarget, roundNumber, 'Sói Lớn Xấu Xa cắn');
           logs.push(`Già Làng ${bbTarget.name} bị Sói Lớn Xấu Xa cắn nhưng sống sót nhờ mạng sống thứ nhất (Còn 1 mạng)!`);
         } else if (targetRole?.id === 'nua-nguoi-nua-soi' || bbTarget.currentRoleId === 'nua-nguoi-nua-soi' || bbTarget.roleId === 'nua-nguoi-nua-soi') {
-          const oldRoleId = bbTarget.currentRoleId || bbTarget.roleId;
-          bbTarget.originalRoleId = bbTarget.originalRoleId || oldRoleId;
-          bbTarget.isCursedWolf = true;
-          bbTarget.curseNight = roundNumber;
-          bbTarget.currentRoleId = 'soi-thuong';
-          bbTarget.roleId = 'soi-thuong';
-          delete bbTarget.role;
-          delete bbTarget.originalRole;
+          transformToCursedWolfInPlace(bbTarget, roundNumber, {
+            type: 'HALF_WOLF_AWAKEN',
+            title: 'Bán Sói Thức Tỉnh 🐺',
+            detail: `Bị Sói Lớn Xấu Xa cắn trong Đêm ${roundNumber}, thức tỉnh gen Sói và gia nhập phe Sói.`
+          });
           logs.push(`🐺 BÁN SÓI THỨC TỈNH: ${bbTarget.name} bị Sói Lớn Xấu Xa cắn và đã thức tỉnh gen Sói, gia nhập phe Sói!`);
         } else {
           killedPlayerIds.add(bbTarget.id);
@@ -428,7 +427,7 @@ export function resolveNightPhase(players, nightActions, roundNumber) {
   }
 
   // 2. Process Witch Poison
-  if (witchPoisonTargetId && !isVillageCursed && !isSilencedByMoon('phu-thuy')) {
+  if (witchPoisonTargetId && !isVillageCursed && !isRoleBlocked('phu-thuy')) {
     const poisonTarget = updatedPlayers.find(p => p.id === witchPoisonTargetId);
     if (poisonTarget && poisonTarget.isAlive) {
       killedPlayerIds.add(poisonTarget.id);
@@ -459,7 +458,7 @@ export function resolveNightPhase(players, nightActions, roundNumber) {
   if (assassinTargetId && !assassinSkipped && !isSilencedByMoon('sat-thu')) {
     const assassinTarget = updatedPlayers.find(p => p.id === assassinTargetId);
     if (assassinTarget && assassinTarget.isAlive) {
-      const isProtected = !isVillageCursed && protectedPlayerId === assassinTarget.id;
+      const isProtected = !isVillageCursed && !isPowerBurnedRole('bao-ve') && protectedPlayerId === assassinTarget.id;
       if (isProtected) {
         logs.push(`🛡️ ${assassinTarget.name} bị Sát Thủ ám sát nhưng đã được BẢO VỆ che chắn an toàn!`);
       } else {
@@ -473,7 +472,7 @@ export function resolveNightPhase(players, nightActions, roundNumber) {
 
   // 2.3 Process Pyromaniac (Kẻ Đốt Nhà) Counter-burn on Werewolves
   const { pyroTargetId, pyroSkipped } = nightActions;
-  if (pyroTargetId && !pyroSkipped && !isVillageCursed && !isSilencedByMoon('ke-dot-nha')) {
+  if (pyroTargetId && !pyroSkipped && !isVillageCursed && !isRoleBlocked('ke-dot-nha')) {
     const pyroTarget = updatedPlayers.find(p => p.id === pyroTargetId);
     if (pyroTarget) {
       logs.push(`🔥 HỎA HOẠN: Ngôi nhà của ${pyroTarget.name} (#${pyroTarget.id}) đã bị Kẻ Đốt Nhà tẩm dầu phóng hỏa!`);
@@ -517,7 +516,7 @@ export function resolveNightPhase(players, nightActions, roundNumber) {
 
   // 2.4 Process Apothecary (Dược Sĩ)
   const { apothecarySleepTargetId, apothecaryCurePoison } = nightActions;
-  if (apothecaryCurePoison && witchPoisonTargetId && !isVillageCursed && !isSilencedByMoon('duoc-si')) {
+  if (apothecaryCurePoison && witchPoisonTargetId && !isVillageCursed && !isRoleBlocked('duoc-si')) {
     const alsoKilledByWolfOrOther = killedByWolfIds.has(witchPoisonTargetId) || killedByOtherIds.has(witchPoisonTargetId);
     if (!alsoKilledByWolfOrOther) {
       killedPlayerIds.delete(witchPoisonTargetId);
@@ -531,7 +530,7 @@ export function resolveNightPhase(players, nightActions, roundNumber) {
       ? `🧪 DƯỢC SĨ GIẢI ĐỘC: Dược Sĩ đã giải độc Phù Thủy cho ${curedP?.name || `#${witchPoisonTargetId}`}, nhưng nạn nhân vẫn tử vong do bị thế lực khác sát hại trong đêm!`
       : `🧪 DƯỢC SĨ GIẢI ĐỘC: Dược Sĩ đã kịp thời dùng Bình Hồi Phục giải độc cho ${curedP?.name || `#${witchPoisonTargetId}`} thoát chết khỏi độc dược Phù Thủy!`);
   }
-  if (apothecarySleepTargetId && !isVillageCursed && !isSilencedByMoon('duoc-si')) {
+  if (apothecarySleepTargetId && !isVillageCursed && !isRoleBlocked('duoc-si')) {
     const sleepTarget = updatedPlayers.find(p => p.id === apothecarySleepTargetId);
     if (sleepTarget && sleepTarget.isAlive) {
       sleepTarget.isAsleepByApothecary = true;
@@ -582,18 +581,16 @@ export function resolveNightPhase(players, nightActions, roundNumber) {
   let transformedWildChildren = [];
   const globalWildChildIdolId = nightActions?.wildChildIdolId;
   updatedPlayers.forEach(p => {
-    const idolId = p.idolId || globalWildChildIdolId;
+    const isInheritedWildChild = p.originalRoleId === 'anh-tu' || p.originalRoleId === 'nguoi-day-to-tan-tuy';
+    const idolId = p.idolId ?? (!isInheritedWildChild ? globalWildChildIdolId : null);
     if (p.isAlive && (p.currentRoleId === 'dua-tre-hoang-da' || p.roleId === 'dua-tre-hoang-da' || getPlayerRole(p)?.id === 'dua-tre-hoang-da') && idolId) {
       const idol = updatedPlayers.find(x => x.id === idolId);
       if (idol && !idol.isAlive) {
-        const oldRoleId = p.currentRoleId || p.roleId;
-        p.originalRoleId = p.originalRoleId || oldRoleId;
-        p.isCursedWolf = true;
-        p.curseNight = roundNumber;
-        p.currentRoleId = 'soi-thuong';
-        p.roleId = 'soi-thuong';
-        delete p.role;
-        delete p.originalRole;
+        transformToCursedWolfInPlace(p, roundNumber, {
+          type: 'WILD_CHILD_TRANSFORM',
+          title: 'Con Hoang Hóa Sói 🐺',
+          detail: `Mẹ / Thần tượng (#${idol.id} ${idol.name}) đã qua đời trong Đêm ${roundNumber}. Nỗi đau mất đi người bảo hộ đánh thức bản năng thú dữ, chính thức hóa thành Ma Sói.`
+        });
         transformedWildChildren.push({
           wildChild: p,
           idol
@@ -605,20 +602,43 @@ export function resolveNightPhase(players, nightActions, roundNumber) {
 
   // 6. Check Shadow (Ảnh Tử) host death
   let transformedShadows = [];
+  let clearWildChildIdol = false;
+  killedPlayerIds.forEach(id => {
+    const deadP = updatedPlayers.find(x => x.id === id);
+    if (deadP && (deadP.currentRoleId === 'dua-tre-hoang-da' || deadP.roleId === 'dua-tre-hoang-da')) {
+      clearWildChildIdol = true;
+    }
+  });
   updatedPlayers.forEach(p => {
     if (p.isAlive && (p.currentRoleId === 'anh-tu' || p.roleId === 'anh-tu' || getPlayerRole(p)?.id === 'anh-tu') && p.shadowHostId) {
       if (killedPlayerIds.has(p.shadowHostId)) {
         const host = updatedPlayers.find(x => x.id === p.shadowHostId);
         if (host) {
           const inheritRoleId = host.currentRoleId || host.roleId || host.originalRoleId || 'dan-lang';
-          const isWolf = isWolfPlayer(host);
           p.originalRoleId = 'anh-tu';
           p.currentRoleId = inheritRoleId;
           p.roleId = inheritRoleId;
+          p.shadowHostId = null;
+          p.inheritedFromHostId = host.id;
+          // Reset vai trò phụ thuộc chủ thể cũ để Ảnh Tử chọn lại từ đầu (Tarzan chọn Mẹ mới, Kẻ Báo Thù chọn phe mới...)
+          p.idolId = null;
+          p.avengerFaction = null;
+          p.wolfdogFaction = null;
           if (inheritRoleId === 'gia-lang') p.elderLives = 2;
+          if (inheritRoleId === 'dua-tre-hoang-da') clearWildChildIdol = true;
           delete p.role;
           delete p.originalRole;
           const newRole = getRole(inheritRoleId);
+          p.roleHistory = Array.isArray(p.roleHistory) ? p.roleHistory : [];
+          p.roleHistory.push({
+            phase: `Đêm ${roundNumber}`,
+            timestamp: Date.now(),
+            type: 'SHADOW_INHERIT',
+            title: `Ảnh Tử Kế Thừa: ${newRole?.name || inheritRoleId} 👻`,
+            detail: `Bản thể liên kết (#${host.id} ${host.name}) đã qua đời trong Đêm ${roundNumber}. Ảnh Tử hấp thu linh hồn và trở thành ${newRole?.name || inheritRoleId}${inheritRoleId === 'dua-tre-hoang-da' ? ' (đêm sau sẽ chọn Mẹ mới)' : ''}.`,
+            fromRole: 'anh-tu',
+            toRole: inheritRoleId
+          });
           transformedShadows.push({
             shadow: p,
             host,
@@ -653,6 +673,7 @@ export function resolveNightPhase(players, nightActions, roundNumber) {
     rustySwordKnight,
     transformedShadows,
     transformedWildChildren,
+    clearWildChildIdol,
     logs
   };
 }

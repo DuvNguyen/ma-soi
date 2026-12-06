@@ -1445,10 +1445,12 @@ console.log('🧪 Starting Phase 1 Domain Model & Strategy Tests...\n');
 
     // --- TEST 69: Doppelganger / Wild Child Re-assignment from Seating Diagram & ActionModal ---
     const actionModalContent = fs.readFileSync('src/components/ActionModal.jsx', 'utf8');
-    assert.ok(actionModalContent.includes('BẢN THỂ LIÊN KẾT (ẢNH TỬ)'), 'ActionModal must have dedicated Doppelganger host management section');
-    assert.ok(actionModalContent.includes("onSaveAction('shadowHost'"), 'ActionModal must support reassigning shadowHostId');
-    assert.ok(actionModalContent.includes('MẸ / THẦN TƯỢNG (ĐỨA TRẺ HOANG DÃ)'), 'ActionModal must support Wild Child idol management');
-    assert.ok(actionModalContent.includes("onSaveAction('wildChild'"), 'ActionModal must support reassigning wildChildIdolId');
+    const assignRoleModalContent = fs.readFileSync('src/components/modals/AssignRoleModalContent.jsx', 'utf8');
+    assert.ok(actionModalContent.includes('<AssignRoleModalContent'), 'ActionModal must delegate assign_role to AssignRoleModalContent');
+    assert.ok(assignRoleModalContent.includes('BẢN THỂ LIÊN KẾT (ẢNH TỬ)'), 'AssignRoleModalContent must have dedicated Doppelganger host management section');
+    assert.ok(assignRoleModalContent.includes("onSaveAction('shadowHost'"), 'AssignRoleModalContent must support reassigning shadowHostId');
+    assert.ok(assignRoleModalContent.includes('MẸ / THẦN TƯỢNG (ĐỨA TRẺ HOANG DÃ)'), 'AssignRoleModalContent must support Wild Child idol management');
+    assert.ok(assignRoleModalContent.includes("onSaveAction('wildChild'"), 'AssignRoleModalContent must support reassigning wildChildIdolId');
 
     const gridViewContent = fs.readFileSync('src/components/PlayersGridView.jsx', 'utf8');
     assert.ok(gridViewContent.includes('Chưa gán bản thể'), 'PlayersGridView must display missing shadow host indicator');
@@ -1465,11 +1467,11 @@ console.log('🧪 Starting Phase 1 Domain Model & Strategy Tests...\n');
     assert.ok(appAuditContent.includes('handleManualKillPlayer'), 'App.jsx must provide handleManualKillPlayer for manual corrections');
     assert.ok(appAuditContent.includes('handleToggleHypnotized'), 'App.jsx must provide handleToggleHypnotized');
 
-    const modalAuditContent = fs.readFileSync('src/components/ActionModal.jsx', 'utf8');
-    assert.ok(modalAuditContent.includes('HỒI SINH NGƯỜI CHƠI'), 'ActionModal must prompt confirmation before reviving dead player');
-    assert.ok(modalAuditContent.includes('ĐÁNH DẤU HY SINH'), 'ActionModal must prompt confirmation before manual kill');
-    assert.ok(modalAuditContent.includes('CẶP ĐÔI TÌNH NHÂN (CUPID)'), 'ActionModal must provide Cupid lovers re-linking section');
-    assert.ok(modalAuditContent.includes('HỦY CẶP ĐÔI YÊU NHAU'), 'ActionModal must support unlinking lovers');
+    const modalAuditContent = fs.readFileSync('src/components/modals/AssignRoleModalContent.jsx', 'utf8');
+    assert.ok(modalAuditContent.includes('HỒI SINH NGƯỜI CHƠI'), 'AssignRoleModalContent must prompt confirmation before reviving dead player');
+    assert.ok(modalAuditContent.includes('ĐÁNH DẤU HY SINH'), 'AssignRoleModalContent must prompt confirmation before manual kill');
+    assert.ok(modalAuditContent.includes('CẶP ĐÔI TÌNH NHÂN (CUPID)'), 'AssignRoleModalContent must provide Cupid lovers re-linking section');
+    assert.ok(modalAuditContent.includes('HỦY CẶP ĐÔI YÊU NHAU'), 'AssignRoleModalContent must support unlinking lovers');
 
     const dayNightContent = fs.readFileSync('src/components/day/DayNightTransition.jsx', 'utf8');
     assert.ok(dayNightContent.includes('HÔM NAY CHƯA TREO CỔ AI!'), 'DayNightTransition must warn if ending day without lynching anyone');
@@ -1681,6 +1683,229 @@ console.log('🧪 Starting Phase 1 Domain Model & Strategy Tests...\n');
       console.log('✅ Test 74: Configurable Wolves Win & Hunter Lover Heartbreak rules verified.');
     }
 
-    console.log('\n🎉 ALL 74 DOMAIN ENGINE TESTS PASSED PERFECTLY!\n');
+    // 75. Test Già Làng (Elder) bị Sói cắn (kể cả Sói Nguyền ở mạng 1 và cắn chết ở mạng 2) không kích hoạt Lời Nguyền Già Làng
+    {
+      const pWolf = new Player({ id: 751, name: 'Sói Nguyền', roleId: 'soi-nguyen', isAlive: true });
+      const pElder = new Player({ id: 752, name: 'Già Làng', roleId: 'gia-lang', isAlive: true, elderLives: 2 });
+      const pSeer = new Player({ id: 753, name: 'Tiên Tri', roleId: 'tien-tri', isAlive: true });
+      const pVill = new Player({ id: 754, name: 'Dân Làng', roleId: 'dan-lang', isAlive: true });
+
+      const gameElderBite = new WerewolfGame({
+        roundNumber: 1,
+        isNight: true,
+        players: [pWolf, pElder, pSeer, pVill],
+        rolesInGameIds: ['soi-nguyen', 'gia-lang', 'tien-tri', 'dan-lang']
+      });
+
+      // Đêm 1: Sói Nguyền cắn + lây nhiễm Già Làng ở mạng 1 -> Già Làng chỉ mất 1 mạng, không hóa Sói, không phong ấn làng
+      const resN1 = gameElderBite.resolveNight({ wolfTargetId: 752, isCursedInfect: true });
+      const elderAfterN1 = resN1.game.getPlayer(752);
+      assert.strictEqual(elderAfterN1.isAlive, true, 'Elder must survive 1st wolf/cursed bite');
+      assert.strictEqual(elderAfterN1.elderLives, 1, 'Elder must have 1 life remaining');
+      assert.strictEqual(elderAfterN1.isCursedWolf, false, 'Elder must NOT be infected on 1st life');
+      assert.strictEqual(resN1.game.isVillageCursed, false, 'Village must NOT be cursed by wolf bite');
+
+      // Đêm 2: Sói cắn Già Làng lần 2 -> Già Làng chết, nhưng Lời Nguyền Già Làng KHÔNG kích hoạt
+      const resN2 = resN1.game.clone({ roundNumber: 2, isNight: true }).resolveNight({ wolfTargetId: 752 });
+      const elderAfterN2 = resN2.game.getPlayer(752);
+      assert.strictEqual(elderAfterN2.isAlive, false, 'Elder must die on 2nd wolf bite');
+      assert.strictEqual(resN2.elderKilledByWitch, false, 'elderKilledByWitch must remain false on wolf kill');
+      assert.strictEqual(resN2.game.isVillageCursed, false, 'Village must NOT be cursed when Elder is killed by wolves');
+
+      console.log('✅ Test 75: Elder wolf bite (1st life vs Cursed + 2nd life death without Village Curse) verified.');
+    }
+
+    // 76. Test Ảnh Tử -> Tarzan: Tarzan chết trước khi hóa sói -> Ảnh Tử thành Tarzan mới (reset idolId), Mẹ cũ chết không hóa sói, Mẹ mới chết mới hóa sói + lưu lịch sử
+    {
+      const pShadow = new Player({ id: 761, name: 'Ảnh Tử', roleId: 'anh-tu', isAlive: true, shadowHostId: 762 });
+      const pTarzan = new Player({ id: 762, name: 'Tarzan Cũ', roleId: 'dua-tre-hoang-da', isAlive: true, idolId: 763 });
+      const pOldMom = new Player({ id: 763, name: 'Mẹ Cũ', roleId: 'dan-lang', isAlive: true });
+      const pNewMom = new Player({ id: 764, name: 'Mẹ Mới', roleId: 'dan-lang', isAlive: true });
+      const pVill1 = new Player({ id: 765, name: 'Dân 1', roleId: 'dan-lang', isAlive: true });
+      const pVill2 = new Player({ id: 766, name: 'Dân 2', roleId: 'dan-lang', isAlive: true });
+      const pWolf = new Player({ id: 767, name: 'Sói', roleId: 'soi-thuong', isAlive: true });
+
+      const gameST = new WerewolfGame({
+        roundNumber: 1,
+        isNight: true,
+        players: [pShadow, pTarzan, pOldMom, pNewMom, pVill1, pVill2, pWolf],
+        rolesInGameIds: ['anh-tu', 'dua-tre-hoang-da', 'dan-lang', 'soi-thuong'],
+        nightState: { shadowHostId: 762, wildChildIdolId: 763 }
+      });
+
+      // Đêm 1: Sói cắn chết Tarzan Cũ (#762) trước khi hóa sói -> Ảnh Tử (#761) kế thừa thành Tarzan mới với idolId = null
+      const resN1 = gameST.resolveNight({ wolfTargetId: 762 });
+      const newTarzan = resN1.game.getPlayer(761);
+      assert.strictEqual(newTarzan.currentRoleId, 'dua-tre-hoang-da', 'Shadow must inherit dua-tre-hoang-da');
+      assert.strictEqual(newTarzan.originalRoleId, 'anh-tu', 'originalRoleId must be anh-tu');
+      assert.strictEqual(newTarzan.idolId, null, 'New Tarzan idolId must be reset to null');
+      assert.strictEqual(resN1.game.nightState.wildChildIdolId, null, 'nightState.wildChildIdolId must be cleared');
+      assert.ok(newTarzan.roleHistory.some(h => h.type === 'SHADOW_INHERIT'), 'SHADOW_INHERIT must be recorded in roleHistory');
+
+      // Đêm 2: Mẹ Cũ (#763) của Tarzan Cũ bị Sói cắn chết -> Tarzan mới (#761) KHÔNG hóa Sói, Sói KHÔNG win
+      const resN2 = resN1.game.clone({ roundNumber: 2, isNight: true }).resolveNight({ wolfTargetId: 763 });
+      const tarzanAfterOldMom = resN2.game.getPlayer(761);
+      assert.strictEqual(tarzanAfterOldMom.currentRoleId, 'dua-tre-hoang-da', 'New Tarzan must NOT turn into wolf when old Tarzan idol dies');
+      assert.strictEqual(tarzanAfterOldMom.isCursedWolf, false);
+      assert.strictEqual(resN2.game.gameEndResult, null, 'Game must NOT falsely end with Wolves win');
+
+      // Tarzan mới (#761) chọn Mẹ Mới (#764), rồi Đêm 3 Mẹ Mới (#764) bị Sói cắn chết -> Tarzan mới hóa Sói + lưu lịch sử
+      const playersWithNewMom = resN2.game.players.map(p => p.id === 761 ? p.clone({ idolId: 764 }) : p);
+      const resN3 = resN2.game.clone({ roundNumber: 3, isNight: true, players: playersWithNewMom }).resolveNight({ wolfTargetId: 764 });
+      const transformedTarzan = resN3.game.getPlayer(761);
+      assert.strictEqual(transformedTarzan.currentRoleId, 'soi-thuong', 'New Tarzan must turn into wolf when their own new idol dies');
+      assert.strictEqual(transformedTarzan.isCursedWolf, true);
+      assert.ok(transformedTarzan.roleHistory.some(h => h.type === 'WILD_CHILD_TRANSFORM'), 'WILD_CHILD_TRANSFORM must be recorded in roleHistory');
+
+      console.log('✅ Test 76: Shadow -> Tarzan inheritance reset, old idol death safety, and roleHistory verified.');
+    }
+
+    // 77. Test Sói Lửa (isPowerBurned) vô hiệu hóa Bảo Vệ, Phù Thủy, Dược Sĩ, Kẻ Báo Thù, Hiệp Sĩ Kiếm Gỉ
+    {
+      const pFireWolf = new Player({ id: 771, name: 'Sói Lửa', roleId: 'soi-lua', isAlive: true });
+      const pGuard = new Player({ id: 772, name: 'Bảo Vệ', roleId: 'bao-ve', isAlive: true });
+      const pWitch = new Player({ id: 773, name: 'Phù Thủy', roleId: 'phu-thuy', isAlive: true });
+      const pVill = new Player({ id: 774, name: 'Dân', roleId: 'dan-lang', isAlive: true });
+      const pAvenger = new Player({ id: 775, name: 'Kẻ Báo Thù', roleId: 'ke-bao-thu', isAlive: true, avengerFaction: 'V', isPowerBurned: true });
+
+      const gameBurn = new WerewolfGame({
+        roundNumber: 2,
+        isNight: true,
+        players: [pFireWolf, pGuard, pWitch, pVill, pAvenger],
+        rolesInGameIds: ['soi-lua', 'bao-ve', 'phu-thuy', 'dan-lang', 'ke-bao-thu']
+      });
+
+      // Sói Lửa thiêu rụi Bảo Vệ (#772) trong đêm -> Bảo Vệ mất khiên ngay trong đêm đó -> Dân (#774) chết dù được Bảo Vệ chọn
+      // Đồng thời Kẻ Báo Thù (#775) đã bị thiêu rụi -> chết không kích hoạt avengerTrigger
+      const resBurn = gameBurn.resolveNight({
+        fireWolfTargetId: 772,
+        protectedPlayerId: 774,
+        wolfTargetId: 774
+      });
+      assert.strictEqual(resBurn.game.getPlayer(774).isAlive, false, 'Protected target must die when Bodyguard is burned by Fire Wolf');
+      assert.strictEqual(resBurn.game.getPlayer(772).isPowerBurned, true, 'Bodyguard must be marked isPowerBurned');
+
+      const lynchBurnedAvenger = resBurn.game.clone({ isNight: false }).lynchPlayer(775);
+      assert.strictEqual(lynchBurnedAvenger.avengerTrigger, null, 'Burned Avenger must NOT trigger retaliation');
+
+      console.log('✅ Test 77: Fire Wolf isPowerBurned blocks Bodyguard & Avenger verified.');
+    }
+
+    // 78. Test avengerRetaliate lover cascade (Shadow + Wild Child) & Devoted Servant inheriting Tarzan resets idolId
+    {
+      const pAvenger = new Player({ id: 781, name: 'Kẻ Báo Thù', roleId: 'ke-bao-thu', isAlive: false, avengerFaction: 'V' });
+      const pWolf = new Player({ id: 782, name: 'Sói', roleId: 'soi-thuong', isAlive: true, loverId: 783 });
+      const pIdol = new Player({ id: 783, name: 'Mẹ Tarzan', roleId: 'dan-lang', isAlive: true, loverId: 782 });
+      const pTarzan = new Player({ id: 784, name: 'Tarzan', roleId: 'dua-tre-hoang-da', isAlive: true, idolId: 783 });
+      const pServant = new Player({ id: 785, name: 'Người Hầu', roleId: 'nguoi-day-to-tan-tuy', isAlive: true });
+      const pVill = new Player({ id: 786, name: 'Dân', roleId: 'dan-lang', isAlive: true });
+
+      const gameAvengerCascade = new WerewolfGame({
+        roundNumber: 2,
+        isNight: false,
+        players: [pAvenger, pWolf, pIdol, pTarzan, pServant, pVill],
+        rolesInGameIds: ['ke-bao-thu', 'soi-thuong', 'dan-lang', 'dua-tre-hoang-da', 'nguoi-day-to-tan-tuy'],
+        nightState: { wildChildIdolId: 783 }
+      });
+
+      // Kẻ Báo Thù trả thù Sói (#782) -> người yêu (#783 Mẹ Tarzan) chết theo -> Tarzan (#784) hóa Sói
+      const retRes = gameAvengerCascade.avengerRetaliate(781, 782);
+      assert.strictEqual(retRes.success, true);
+      assert.strictEqual(retRes.loverPartnerDied.id, 783);
+      assert.strictEqual(retRes.transformedWildChildren.length, 1, 'Wild Child must transform when idol dies as lover in avengerRetaliate');
+      assert.strictEqual(retRes.game.getPlayer(784).currentRoleId, 'soi-thuong');
+
+      // Người Hầu (#785) thừa kế lá bài Tarzan -> idolId phải là null và nightState.wildChildIdolId phải bị xóa
+      const servantInheritWC = gameAvengerCascade.inheritServantRole(785, 'dua-tre-hoang-da', { skipWinCheck: true });
+      assert.strictEqual(servantInheritWC.servant.currentRoleId, 'dua-tre-hoang-da');
+      assert.strictEqual(servantInheritWC.servant.idolId, null, 'Devoted Servant inheriting Tarzan must have idolId reset to null');
+      assert.strictEqual(servantInheritWC.game.nightState.wildChildIdolId, null, 'nightState.wildChildIdolId must be cleared on Servant inheritance');
+
+      console.log('✅ Test 78: Avenger lover cascade & Servant -> Tarzan reset verified.');
+    }
+
+    // 79. Stress Test Tình Huống Cực Phức Tạp: Ảnh Tử -> Tarzan + Già Làng (2 mạng + Sói Nguyền + Cupid Lover Thợ Săn) + Người Hầu cướp lá Sói Con + Bán Sói thức tỉnh + UndoLynch
+    {
+      const p1 = new Player({ id: 791, name: 'Ảnh Tử', roleId: 'anh-tu', isAlive: true, shadowHostId: 792 });
+      const p2 = new Player({ id: 792, name: 'Tarzan Cũ', roleId: 'dua-tre-hoang-da', isAlive: true, idolId: 793 });
+      const p3 = new Player({ id: 793, name: 'Già Làng', roleId: 'gia-lang', isAlive: true, elderLives: 2, loverId: 794 });
+      const p4 = new Player({ id: 794, name: 'Thợ Săn', roleId: 'tho-san', isAlive: true, loverId: 793 });
+      const p5 = new Player({ id: 795, name: 'Người Hầu', roleId: 'nguoi-day-to-tan-tuy', isAlive: true });
+      const p6 = new Player({ id: 796, name: 'Bán Sói', roleId: 'nua-nguoi-nua-soi', isAlive: true });
+      const p7 = new Player({ id: 797, name: 'Sói Nguyền', roleId: 'soi-nguyen', isAlive: true });
+      const p8 = new Player({ id: 798, name: 'Sói Con', roleId: 'soi-con', isAlive: true });
+      const p9 = new Player({ id: 799, name: 'Phù Thủy', roleId: 'phu-thuy', isAlive: true });
+      const p10 = new Player({ id: 800, name: 'Bảo Vệ', roleId: 'bao-ve', isAlive: true });
+      const p11 = new Player({ id: 801, name: 'Dân 1', roleId: 'dan-lang', isAlive: true });
+      const p12 = new Player({ id: 802, name: 'Dân 2', roleId: 'dan-lang', isAlive: true });
+
+      const gameComplex = new WerewolfGame({
+        roundNumber: 1,
+        isNight: true,
+        players: [p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12],
+        rolesInGameIds: ['anh-tu', 'dua-tre-hoang-da', 'gia-lang', 'tho-san', 'nguoi-day-to-tan-tuy', 'nua-nguoi-nua-soi', 'soi-nguyen', 'soi-con', 'phu-thuy', 'bao-ve', 'dan-lang'],
+        nightState: { shadowHostId: 792, wildChildIdolId: 793, witchHasHeal: true, witchHasPoison: true },
+        hunterShootOnLoverDeath: true
+      });
+
+      // ĐÊM 1: Sói Nguyền cắn + lây nhiễm Già Làng (#793) ở mạng 1; Phù Thủy đầu độc Tarzan Cũ (#792)
+      const resN1 = gameComplex.resolveNight({
+        wolfTargetId: 793,
+        isCursedInfect: true,
+        witchPoisonTargetId: 792,
+        protectedPlayerId: 794
+      });
+      assert.strictEqual(resN1.game.getPlayer(793).isAlive, true, 'Già Làng survives 1st Cursed Wolf bite');
+      assert.strictEqual(resN1.game.getPlayer(793).elderLives, 1);
+      assert.strictEqual(resN1.game.getPlayer(793).isCursedWolf, false);
+      assert.strictEqual(resN1.game.isVillageCursed, false);
+
+      assert.strictEqual(resN1.game.getPlayer(792).isAlive, false, 'Old Tarzan dies from Witch poison');
+      const newTarzanN1 = resN1.game.getPlayer(791);
+      assert.strictEqual(newTarzanN1.currentRoleId, 'dua-tre-hoang-da', 'Ảnh Tử inherits Tarzan');
+      assert.strictEqual(newTarzanN1.originalRoleId, 'anh-tu');
+      assert.strictEqual(newTarzanN1.idolId, null, 'New Tarzan idolId must be reset to null');
+      assert.strictEqual(resN1.game.nightState.wildChildIdolId, null, 'Global wildChildIdolId must be cleared');
+
+      // NGÀY 1: Người Hầu (#795) lấy lá Sói Con (#798) trước khi #798 bị treo cổ
+      const stealRes = resN1.game.clone({ isNight: false }).inheritServantRole(795, 'soi-con', { skipWinCheck: true });
+      const lynchD1 = stealRes.game.lynchPlayer(798, { cardStolenByServant: true });
+      assert.strictEqual(lynchD1.wolfPupKilled, false, 'Stolen Sói Con card must NOT trigger wolfPupKilled on victim');
+      assert.strictEqual(lynchD1.game.getPlayer(795).currentRoleId, 'soi-con');
+      assert.strictEqual(lynchD1.game.getPlayer(795).isWolf(), true);
+
+      // ĐÊM 2: Sói cắn Già Làng (#793) lần 2 -> Già Làng chết, Lover Thợ Săn (#794) chết theo & NỔ SÚNG (vì làng KHÔNG bị nguyền!),
+      // và Tarzan mới (#791) KHÔNG hóa Sói dù #793 là Mẹ của Tarzan Cũ!
+      const resN2 = lynchD1.game.clone({ roundNumber: 2, isNight: true }).resolveNight({ wolfTargetId: 793 });
+      assert.strictEqual(resN2.game.getPlayer(793).isAlive, false, 'Già Làng dies on 2nd wolf bite');
+      assert.strictEqual(resN2.game.isVillageCursed, false, 'Village must NOT be cursed by wolf kill on Già Làng');
+      assert.strictEqual(resN2.game.getPlayer(794).isAlive, false, 'Hunter lover dies of heartbreak');
+      assert.ok(resN2.hunterTrigger && resN2.hunterTrigger.id === 794, 'Hunter must still trigger shot because Village is NOT cursed');
+      assert.strictEqual(resN2.game.getPlayer(791).currentRoleId, 'dua-tre-hoang-da', 'New Tarzan must NOT transform when old Tarzan idol dies');
+
+      // ĐÊM 3: Tarzan mới (#791) chọn Bán Sói (#796) làm Mẹ mới; Sói cắn Bán Sói (#796) -> Bán Sói thức tỉnh thành Sói (không chết) -> #791 chưa hóa Sói
+      const playersWithNewMom = resN2.game.players.map(p => p.id === 791 ? p.clone({ idolId: 796 }) : p);
+      const resN3 = resN2.game.clone({ roundNumber: 3, isNight: true, players: playersWithNewMom }).resolveNight({ wolfTargetId: 796 });
+      assert.strictEqual(resN3.game.getPlayer(796).isAlive, true, 'Bán Sói awakens instead of dying');
+      assert.strictEqual(resN3.game.getPlayer(796).currentRoleId, 'soi-thuong');
+      assert.strictEqual(resN3.game.getPlayer(791).currentRoleId, 'dua-tre-hoang-da', 'New Tarzan stays human while new idol is alive');
+
+      // NGÀY 3: Làng treo cổ Bán Sói (#796) -> Tarzan mới (#791) hóa Sói + lưu lịch sử -> UndoLynch khôi phục cả #796 lẫn #791
+      const lynchD3 = resN3.game.clone({ isNight: false }).lynchPlayer(796);
+      const transformedP1 = lynchD3.game.getPlayer(791);
+      assert.strictEqual(transformedP1.currentRoleId, 'soi-thuong', 'New Tarzan transforms into Wolf when new idol (#796) is lynched');
+      assert.strictEqual(transformedP1.isCursedWolf, true);
+      assert.ok(transformedP1.roleHistory.some(h => h.type === 'SHADOW_INHERIT'), 'History has SHADOW_INHERIT');
+      assert.ok(transformedP1.roleHistory.some(h => h.type === 'WILD_CHILD_TRANSFORM'), 'History has WILD_CHILD_TRANSFORM');
+
+      const undoneD3 = lynchD3.game.undoLynch(796);
+      assert.strictEqual(undoneD3.getPlayer(796).isAlive, true, 'UndoLynch restores #796');
+      assert.strictEqual(undoneD3.getPlayer(791).currentRoleId, 'dua-tre-hoang-da', 'UndoLynch reverts #791 back to dua-tre-hoang-da');
+      assert.strictEqual(undoneD3.getPlayer(791).isCursedWolf, false);
+
+      console.log('✅ Test 79: Multi-round complex cascade stress test passed.');
+    }
+
+    console.log('\n🎉 ALL 79 DOMAIN ENGINE TESTS PASSED PERFECTLY!\n');
   });
 }

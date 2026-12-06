@@ -52,6 +52,10 @@ This project is indexed by GitNexus as **ma-soi** (939 symbols, 1957 relationshi
 
 # Project Core Rules
 
+## Clean Code Standard (Mandatory)
+
+- **Read `docs/clean-code-rule.md` before writing or refactoring any code.** Follow its naming, cohesion, error-handling, side-effect containment, and testing checklist while respecting existing repository conventions.
+
 ## Core Product Philosophy: Real-Life GM Assistant (Mandatory)
 
 - **Purpose**: This app is a **GM Assistant & Memory Tool** to help the Game Master (Quản trò) track and remember real-life Werewolf game details easily — **NOT** a player-facing game or strict rule enforcer.

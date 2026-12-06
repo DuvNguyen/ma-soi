@@ -5,6 +5,8 @@ import { getRole, getPlayerRole, getPlayerOriginalRole, isWolfPlayer, WOLF_ROLE_
 import { DEFAULT_PLAYER_NAMES, getDefaultPlayerNames } from './data/defaultPlayers';
 import { useGothicDialog } from './context/GothicDialogContext';
 import { checkGameEnd, resolveNightPhase } from './utils/gameLogic';
+import { safeGetStorageItem, safeSetStorageItem, safeRemoveStorageItem, safeReadJsonStorage, safeWriteJsonStorage } from './utils/storage';
+import { updatePlayerState } from './utils/playerHelpers';
 import { Player } from './domain/models/Player.js';
 import { WerewolfGame } from './domain/models/WerewolfGame.js';
 import triggerHaptic from './utils/haptics';
@@ -215,66 +217,47 @@ export default function App() {
   const [preLynchSnapshot, setPreLynchSnapshot] = useState(() => savedInitial?.preLynchSnapshot || null);
   const [selectedTemplateId, setSelectedTemplateId] = useState(() => savedInitial?.selectedTemplateId || null);
   const [canWolvesKillTeammates, setCanWolvesKillTeammates] = useState(() => {
-    try {
-      const saved = localStorage.getItem('werewolf_rule_wolves_can_kill_teammates');
-      if (saved !== null) return JSON.parse(saved);
-    } catch (e) {}
-    return savedInitial?.canWolvesKillTeammates || false;
+    const saved = safeReadJsonStorage('werewolf_rule_wolves_can_kill_teammates', null);
+    return saved !== null ? saved : (savedInitial?.canWolvesKillTeammates || false);
   });
   const [wolvesWinByEliminatingAllVillagers, setWolvesWinByEliminatingAllVillagers] = useState(() => {
-    try {
-      const saved = localStorage.getItem('werewolf_rule_wolves_win_all_villagers');
-      if (saved !== null) return JSON.parse(saved);
-    } catch (e) {}
-    return savedInitial?.wolvesWinByEliminatingAllVillagers || false;
+    const saved = safeReadJsonStorage('werewolf_rule_wolves_win_all_villagers', null);
+    return saved !== null ? saved : (savedInitial?.wolvesWinByEliminatingAllVillagers || false);
   });
   const [hunterShootOnLoverDeath, setHunterShootOnLoverDeath] = useState(() => {
-    try {
-      const saved = localStorage.getItem('werewolf_rule_hunter_shoot_on_lover');
-      if (saved !== null) return JSON.parse(saved);
-    } catch (e) {}
+    const saved = safeReadJsonStorage('werewolf_rule_hunter_shoot_on_lover', null);
+    if (saved !== null) return saved;
     return savedInitial?.hunterShootOnLoverDeath !== undefined ? savedInitial.hunterShootOnLoverDeath : true;
   });
 
   const handleToggleWolvesWinMode = (nextVal) => {
     setWolvesWinByEliminatingAllVillagers(nextVal);
-    try {
-      localStorage.setItem('werewolf_rule_wolves_win_all_villagers', JSON.stringify(nextVal));
-    } catch (e) {}
+    safeWriteJsonStorage('werewolf_rule_wolves_win_all_villagers', nextVal);
   };
 
   const handleToggleHunterShootOnLoverDeath = (nextVal) => {
     setHunterShootOnLoverDeath(nextVal);
-    try {
-      localStorage.setItem('werewolf_rule_hunter_shoot_on_lover', JSON.stringify(nextVal));
-    } catch (e) {}
+    safeWriteJsonStorage('werewolf_rule_hunter_shoot_on_lover', nextVal);
   };
   const [isTestMode, setIsTestMode] = useState(() => {
-    try {
-      const saved = localStorage.getItem('werewolf_test_mode');
-      if (saved !== null) return JSON.parse(saved);
-    } catch (e) {}
-    return false;
+    const saved = safeReadJsonStorage('werewolf_test_mode', null);
+    return saved !== null ? saved : false;
   });
 
   const handleToggleTestMode = (nextVal) => {
     setIsTestMode(nextVal);
-    try {
-      localStorage.setItem('werewolf_test_mode', JSON.stringify(nextVal));
-    } catch (e) {}
+    safeWriteJsonStorage('werewolf_test_mode', nextVal);
   };
 
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
   // Persistence of current night step (survival across F5 / reload)
   const [currentNightStepIdx, setCurrentNightStepIdx] = useState(() => {
-    try {
-      const savedStep = localStorage.getItem('werewolf_current_night_step');
-      if (savedStep !== null) {
-        const parsed = parseInt(savedStep, 10);
-        if (!isNaN(parsed) && parsed >= 0) return parsed;
-      }
-    } catch (e) {}
+    const savedStep = safeGetStorageItem('werewolf_current_night_step', null);
+    if (savedStep !== null) {
+      const parsed = parseInt(savedStep, 10);
+      if (!isNaN(parsed) && parsed >= 0) return parsed;
+    }
     return savedInitial?.currentNightStepIdx || 0;
   });
 
@@ -416,10 +399,32 @@ export default function App() {
 
   const handleToggleWolvesKillTeammates = (nextVal) => {
     setCanWolvesKillTeammates(nextVal);
-    try {
-      localStorage.setItem('werewolf_rule_wolves_can_kill_teammates', JSON.stringify(nextVal));
-    } catch (e) {}
+    safeWriteJsonStorage('werewolf_rule_wolves_can_kill_teammates', nextVal);
     handleResetGame();
+  };
+
+  const resetRoundAndPhaseState = () => {
+    setRoundNumber(1);
+    setIsNight(true);
+    tabScrollPositions.current['night'] = 0;
+    setActiveTab('night');
+    setNightLogs([]);
+    setGameDiary([]);
+    setGameEndResult(null);
+    savedMatchIdRef.current = null;
+    setLynchedTodayPlayerId(null);
+    setPendingHunterShot(null);
+    setPendingAvengerShot(null);
+    setScapegoatBannedVoterIds([]);
+    setScapegoatBannedRound(null);
+    setScapegoatNominatedId(null);
+    setScapegoatNominatedRound(null);
+    setPreLynchSnapshot(null);
+    setIsVillageCursed(false);
+    setWolfCanKillDouble(false);
+    setCurrentNightStepIdx(0);
+    safeRemoveStorageItem('werewolf_current_night_step');
+    setNightState({ ...DEFAULT_NIGHT_STATE });
   };
 
   const initDefaultGame = () => {
@@ -429,7 +434,7 @@ export default function App() {
       "dan-lang", "dan-lang", "dan-lang", "dan-lang"
     ];
     setDeckRoleIds(defaultRoleIds);
-    
+
     // MẶC ĐỊNH BẮT ĐẦU: 14 NGƯỜI CHƠI VỚI TÊN THỰC TẾ, ROLE = NULL (CHƯA CÓ ROLE NGAY TỪ ĐẦU)
     // QUẢN TRÒ BẮT ĐẦU GỌI TỪNG VAI TRONG ĐÊM 1 ĐỂ GÁN DẦN TỪNG NGƯỜI
     const initialPlayers = Array.from({ length: 14 }, (_, i) => Player.fromJSON({
@@ -442,29 +447,7 @@ export default function App() {
       .map(id => ROLES.find(r => r.id === id))
       .filter(Boolean);
     setRolesInGame(uniqueRoles);
-
-    setRoundNumber(1);
-    setIsNight(true);
-    tabScrollPositions.current['night'] = 0;
-    setActiveTab('night');
-    setNightLogs([]);
-    setGameDiary([]);
-    setGameEndResult(null);
-    savedMatchIdRef.current = null;
-    setLynchedTodayPlayerId(null);
-    setPendingHunterShot(null);
-    setScapegoatBannedVoterIds([]);
-    setScapegoatBannedRound(null);
-    setScapegoatNominatedId(null);
-    setScapegoatNominatedRound(null);
-    setPreLynchSnapshot(null);
-    setIsVillageCursed(false);
-    setWolfCanKillDouble(false);
-    setCurrentNightStepIdx(0);
-    try {
-      localStorage.removeItem('werewolf_current_night_step');
-    } catch (e) {}
-    setNightState({ ...DEFAULT_NIGHT_STATE });
+    resetRoundAndPhaseState();
   };
 
   // THỰC THI RESET GAME VỀ 0
@@ -552,28 +535,7 @@ export default function App() {
     }));
 
     setPlayers(newPlayers);
-    setRoundNumber(1);
-    setIsNight(true);
-    tabScrollPositions.current['night'] = 0;
-    setActiveTab('night');
-    setNightLogs([]);
-    setGameDiary([]);
-    setGameEndResult(null);
-    savedMatchIdRef.current = null;
-    setLynchedTodayPlayerId(null);
-    setPendingHunterShot(null);
-    setScapegoatBannedVoterIds([]);
-    setScapegoatBannedRound(null);
-    setScapegoatNominatedId(null);
-    setScapegoatNominatedRound(null);
-    setPreLynchSnapshot(null);
-    setIsVillageCursed(false);
-    setWolfCanKillDouble(false);
-    setCurrentNightStepIdx(0);
-    try {
-      localStorage.removeItem('werewolf_current_night_step');
-    } catch (e) {}
-    setNightState({ ...DEFAULT_NIGHT_STATE });
+    resetRoundAndPhaseState();
   };
 
   const handleApplyGameSetup = ({ playerNames, roleIds, templateId }) => {
@@ -598,28 +560,7 @@ export default function App() {
     });
 
     setPlayers(newPlayers);
-    setRoundNumber(1);
-    setIsNight(true);
-    tabScrollPositions.current['night'] = 0;
-    setActiveTab('night');
-    setNightLogs([]);
-    setGameDiary([]);
-    setGameEndResult(null);
-    savedMatchIdRef.current = null;
-    setLynchedTodayPlayerId(null);
-    setPendingHunterShot(null);
-    setScapegoatBannedVoterIds([]);
-    setScapegoatBannedRound(null);
-    setScapegoatNominatedId(null);
-    setScapegoatNominatedRound(null);
-    setPreLynchSnapshot(null);
-    setIsVillageCursed(false);
-    setWolfCanKillDouble(false);
-    setCurrentNightStepIdx(0);
-    try {
-      localStorage.removeItem('werewolf_current_night_step');
-    } catch (e) {}
-    setNightState({ ...DEFAULT_NIGHT_STATE });
+    resetRoundAndPhaseState();
   };
 
   const handleApplyTemplate = (template) => {
@@ -643,28 +584,7 @@ export default function App() {
     });
 
     setPlayers(newPlayers);
-    setRoundNumber(1);
-    setIsNight(true);
-    tabScrollPositions.current['night'] = 0;
-    setActiveTab('night');
-    setNightLogs([]);
-    setGameDiary([]);
-    setGameEndResult(null);
-    savedMatchIdRef.current = null;
-    setLynchedTodayPlayerId(null);
-    setPendingHunterShot(null);
-    setScapegoatBannedVoterIds([]);
-    setScapegoatBannedRound(null);
-    setScapegoatNominatedId(null);
-    setScapegoatNominatedRound(null);
-    setPreLynchSnapshot(null);
-    setIsVillageCursed(false);
-    setWolfCanKillDouble(false);
-    setCurrentNightStepIdx(0);
-    try {
-      localStorage.removeItem('werewolf_current_night_step');
-    } catch (e) {}
-    setNightState({ ...DEFAULT_NIGHT_STATE });
+    resetRoundAndPhaseState();
   };
 
   const handleApplyRoster = (roster) => {
@@ -982,20 +902,56 @@ export default function App() {
         }));
       } else if (type === 'wildChild') {
         next.wildChildIdolId = payload;
-        setPlayers(current => current.map(p => {
-          if ((p.currentRoleId || p.roleId) === 'dua-tre-hoang-da' || getPlayerRole(p)?.id === 'dua-tre-hoang-da' || p.originalRoleId === 'dua-tre-hoang-da') {
-            return p instanceof Player ? p.clone({ idolId: payload }) : { ...p, idolId: payload };
-          }
-          return p;
-        }));
+        setPlayers(current => {
+          const idolP = payload ? current.find(x => x.id === payload) : null;
+          return current.map(p => {
+            if (p.isAlive && ((p.currentRoleId || p.roleId) === 'dua-tre-hoang-da' || getPlayerRole(p)?.id === 'dua-tre-hoang-da')) {
+              const updated = p instanceof Player ? p.clone({ idolId: payload }) : { ...p, idolId: payload };
+              if (payload && idolP) {
+                const histEntry = {
+                  phase: isNight ? `Đêm ${roundNumber}` : `Ngày ${roundNumber}`,
+                  timestamp: Date.now(),
+                  type: 'WILD_CHILD_CHOSE_IDOL',
+                  title: 'Con Hoang Chọn Mẹ ★',
+                  detail: `Chọn #${idolP.id} ${idolP.name} làm Mẹ (Thần tượng).`,
+                  fromRole: 'dua-tre-hoang-da',
+                  toRole: 'dua-tre-hoang-da'
+                };
+                return updated instanceof Player
+                  ? updated.recordHistory(histEntry)
+                  : { ...updated, roleHistory: [...(updated.roleHistory || []), histEntry] };
+              }
+              return updated;
+            }
+            return p;
+          });
+        });
       } else if (type === 'shadowHost') {
         next.shadowHostId = payload;
-        setPlayers(current => current.map(p => {
-          if ((p.currentRoleId || p.roleId) === 'anh-tu' || getPlayerRole(p)?.id === 'anh-tu' || p.originalRoleId === 'anh-tu') {
-            return p instanceof Player ? p.clone({ shadowHostId: payload }) : { ...p, shadowHostId: payload };
-          }
-          return p;
-        }));
+        setPlayers(current => {
+          const hostP = payload ? current.find(x => x.id === payload) : null;
+          return current.map(p => {
+            if (p.isAlive && ((p.currentRoleId || p.roleId) === 'anh-tu' || getPlayerRole(p)?.id === 'anh-tu')) {
+              const updated = p instanceof Player ? p.clone({ shadowHostId: payload }) : { ...p, shadowHostId: payload };
+              if (payload && hostP) {
+                const histEntry = {
+                  phase: isNight ? `Đêm ${roundNumber}` : `Ngày ${roundNumber}`,
+                  timestamp: Date.now(),
+                  type: 'SHADOW_CHOSE_HOST',
+                  title: 'Ảnh Tử Chọn Bản Thể 👻',
+                  detail: `Liên kết linh hồn với #${hostP.id} ${hostP.name}.`,
+                  fromRole: 'anh-tu',
+                  toRole: 'anh-tu'
+                };
+                return updated instanceof Player
+                  ? updated.recordHistory(histEntry)
+                  : { ...updated, roleHistory: [...(updated.roleHistory || []), histEntry] };
+              }
+              return updated;
+            }
+            return p;
+          });
+        });
       } else if (type === 'piper') {
         next.piperChosenIds = payload;
         setPlayers(current => current.map(p => {
@@ -1032,8 +988,11 @@ export default function App() {
         const targetRoleId = payload;
         const targetRoleObj = ROLES.find(r => r.id === targetRoleId) || { id: targetRoleId, name: targetRoleId };
         next.thiefChosenRoleId = targetRoleId;
+        if (targetRoleObj && !rolesInGame.some(r => r.id === targetRoleObj.id)) {
+          setRolesInGame(currRoles => [...currRoles, targetRoleObj]);
+        }
         setPlayers(current => current.map(p => {
-          if ((p.currentRoleId || p.roleId) === 'an-trom' || p.originalRoleId === 'an-trom') {
+          if (p.isAlive && ((p.currentRoleId || p.roleId) === 'an-trom' || p.originalRoleId === 'an-trom')) {
             const history = Array.isArray(p.roleHistory) ? [...p.roleHistory] : [];
             history.push({
               phase: `Đêm ${roundNumber}`,
@@ -1044,24 +1003,24 @@ export default function App() {
               fromRole: 'an-trom',
               toRole: targetRoleId
             });
-            const isWolf = targetRoleObj.teamCode === 'W' || (WOLF_ROLE_IDS && WOLF_ROLE_IDS.includes(targetRoleId));
-            if (p instanceof Player) {
-              return p.clone({
-                originalRoleId: p.originalRoleId || 'an-trom',
-                currentRoleId: targetRoleId,
-                roleId: targetRoleId,
-                elderLives: targetRoleId === 'gia-lang' ? 2 : p.elderLives,
-                roleHistory: history
-              });
-            }
-            return {
-              ...p,
+            const swapProps = {
               originalRoleId: p.originalRoleId || 'an-trom',
               currentRoleId: targetRoleId,
               roleId: targetRoleId,
-              role: null,
-              elderLives: targetRoleId === 'gia-lang' ? 2 : p.elderLives,
+              idolId: null,
+              avengerFaction: null,
+              wolfdogFaction: null,
+              shadowHostId: null,
+              elderLives: targetRoleId === 'gia-lang' ? 2 : undefined,
               roleHistory: history
+            };
+            if (p instanceof Player) {
+              return p.clone(swapProps);
+            }
+            return {
+              ...p,
+              ...swapProps,
+              role: null
             };
           }
           return p;
@@ -1070,8 +1029,11 @@ export default function App() {
         const targetRoleId = payload;
         const targetRoleObj = ROLES.find(r => r.id === targetRoleId) || { id: targetRoleId, name: targetRoleId };
         next.actorChosenRoleId = targetRoleId;
+        if (targetRoleObj && !rolesInGame.some(r => r.id === targetRoleObj.id)) {
+          setRolesInGame(currRoles => [...currRoles, targetRoleObj]);
+        }
         setPlayers(current => current.map(p => {
-          if ((p.currentRoleId || p.roleId) === 'dien-vien' || p.originalRoleId === 'dien-vien') {
+          if (p.isAlive && ((p.currentRoleId || p.roleId) === 'dien-vien' || p.originalRoleId === 'dien-vien')) {
             const history = Array.isArray(p.roleHistory) ? [...p.roleHistory] : [];
             history.push({
               phase: `Đêm ${roundNumber}`,
@@ -1082,24 +1044,24 @@ export default function App() {
               fromRole: 'dien-vien',
               toRole: targetRoleId
             });
-            const isWolf = targetRoleObj.teamCode === 'W' || (WOLF_ROLE_IDS && WOLF_ROLE_IDS.includes(targetRoleId));
-            if (p instanceof Player) {
-              return p.clone({
-                originalRoleId: p.originalRoleId || 'dien-vien',
-                currentRoleId: targetRoleId,
-                roleId: targetRoleId,
-                elderLives: targetRoleId === 'gia-lang' ? 2 : p.elderLives,
-                roleHistory: history
-              });
-            }
-            return {
-              ...p,
+            const swapProps = {
               originalRoleId: p.originalRoleId || 'dien-vien',
               currentRoleId: targetRoleId,
               roleId: targetRoleId,
-              role: null,
-              elderLives: targetRoleId === 'gia-lang' ? 2 : p.elderLives,
+              idolId: null,
+              avengerFaction: null,
+              wolfdogFaction: null,
+              shadowHostId: null,
+              elderLives: targetRoleId === 'gia-lang' ? 2 : undefined,
               roleHistory: history
+            };
+            if (p instanceof Player) {
+              return p.clone(swapProps);
+            }
+            return {
+              ...p,
+              ...swapProps,
+              role: null
             };
           }
           return p;
@@ -1122,8 +1084,44 @@ export default function App() {
       } else if (type === 'avenger_allegiance') {
         next.avengerChosenFaction = payload;
         setPlayers(current => current.map(p => {
-          if ((p.currentRoleId || p.roleId) === 'ke-bao-thu' || p.originalRoleId === 'ke-bao-thu') {
+          if (p.isAlive && ((p.currentRoleId || p.roleId) === 'ke-bao-thu' || p.originalRoleId === 'ke-bao-thu')) {
             return p instanceof Player ? p.clone({ avengerFaction: payload }) : { ...p, avengerFaction: payload };
+          }
+          return p;
+        }));
+      } else if (type === 'wolfdog_allegiance') {
+        const targetFaction = payload; // 'V' or 'W'
+        const targetRoleId = targetFaction === 'W' ? 'soi-thuong' : 'dan-lang';
+        const targetRoleName = targetFaction === 'W' ? 'Phe Sói (Ma Sói)' : 'Phe Dân (Dân Làng)';
+        setPlayers(current => current.map(p => {
+          if (p.isAlive && ((p.currentRoleId || p.roleId) === 'cho-soi-soi-lai' || p.originalRoleId === 'cho-soi-soi-lai')) {
+            const updated = p instanceof Player
+              ? p.clone({
+                  originalRoleId: p.originalRoleId || 'cho-soi-soi-lai',
+                  currentRoleId: targetRoleId,
+                  roleId: targetRoleId,
+                  wolfdogFaction: targetFaction
+                })
+              : {
+                  ...p,
+                  originalRoleId: p.originalRoleId || 'cho-soi-soi-lai',
+                  currentRoleId: targetRoleId,
+                  roleId: targetRoleId,
+                  role: null,
+                  wolfdogFaction: targetFaction
+                };
+            const histEntry = {
+              phase: isNight ? `Đêm ${roundNumber}` : `Ngày ${roundNumber}`,
+              timestamp: Date.now(),
+              type: 'WOLFDOG_CHOSE_FACTION',
+              title: `Chó Sói Chọn ${targetRoleName} 🐺`,
+              detail: `Chó Sói / Sói Lai chọn đứng về ${targetRoleName}.`,
+              fromRole: 'cho-soi-soi-lai',
+              toRole: targetRoleId
+            };
+            return updated instanceof Player
+              ? updated.recordHistory(histEntry)
+              : { ...updated, roleHistory: [...(updated.roleHistory || []), histEntry] };
           }
           return p;
         }));
@@ -1176,8 +1174,12 @@ export default function App() {
 
         triggerHaptic('shot');
 
-        // Kiểm tra Sói Con bị Thợ Săn bắn chết
-        if (shotRole?.id === 'soi-con' || (shotLover && getPlayerRole(shotLover)?.id === 'soi-con')) {
+        // Kiểm tra Sói Con hoặc Sói Anh bị Thợ Săn bắn chết
+        if (
+          shotRole?.id === 'soi-con' ||
+          (shotRole?.id === 'anh-em-soi' && !shotPlayer?.isLittleBrother) ||
+          (shotLover && (getPlayerRole(shotLover)?.id === 'soi-con' || (getPlayerRole(shotLover)?.id === 'anh-em-soi' && !shotLover?.isLittleBrother)))
+        ) {
           setWolfCanKillDouble(true);
         }
 
@@ -1202,42 +1204,58 @@ export default function App() {
 
         const deadSheriff = (shotPlayer?.isSheriff ? shotPlayer : null) || (shotLover?.isAlive && shotLover?.isSheriff ? shotLover : null);
 
+        const phaseText = isNight ? `Đêm ${roundNumber}` : `Ngày ${roundNumber}`;
+        let transformedShadowsFromShot = [];
+        let transformedWildChildrenFromShot = [];
+        const shouldClearWCIdolFromShot =
+          shotRole?.id === 'dua-tre-hoang-da' ||
+          (shotLover && getPlayerRole(shotLover)?.id === 'dua-tre-hoang-da');
+
         setPlayers(current => {
           let updated = current.map(p => {
             if (p.id === payload) {
-              return {
-                ...p,
-                isAlive: false,
-                deathReason: 'Bị Thợ Săn nổ súng bắn chết',
-                deathPhase: isNight ? `Đêm ${roundNumber}` : `Ngày ${roundNumber}`
-              };
+              return p instanceof Player
+                ? p.kill('Bị Thợ Săn nổ súng bắn chết', phaseText)
+                : { ...p, isAlive: false, deathReason: 'Bị Thợ Săn nổ súng bắn chết', deathPhase: phaseText };
             }
             if (shotLover && p.id === shotLover.id && p.isAlive) {
-              return {
-                ...p,
-                isAlive: false,
-                deathReason: `Chết vì quá đau buồn khi người yêu (${shotPlayer.name}) bị Thợ Săn bắn chết`,
-                deathPhase: isNight ? `Đêm ${roundNumber}` : `Ngày ${roundNumber}`
-              };
+              const loverReason = `Chết vì quá đau buồn khi người yêu (${shotPlayer.name}) bị Thợ Săn bắn chết`;
+              return p instanceof Player
+                ? p.kill(loverReason, phaseText)
+                : { ...p, isAlive: false, deathReason: loverReason, deathPhase: phaseText };
             }
             return p;
           });
 
           // Kiểm tra Ảnh Tử kế thừa linh hồn & Đứa Trẻ Hoang Dã biến đổi khi thần tượng tử trận
-          let transformedWildChildrenFromShot = [];
+          const helperGame = new WerewolfGame({ players: updated, nightState: next, roundNumber, isNight });
           if (shotPlayer) {
-            const shadowRes1 = new WerewolfGame({ players: updated })._checkShadowInheritance(updated, shotPlayer);
+            const shadowRes1 = helperGame._checkShadowInheritance(updated, shotPlayer);
             updated = shadowRes1.updatedPlayers;
-            const wcRes1 = new WerewolfGame({ players: updated, roundNumber })._checkWildChildIdolDeath(updated, shotPlayer);
+            transformedShadowsFromShot.push(...shadowRes1.transformedShadows);
+            const wcRes1 = helperGame._checkWildChildIdolDeath(updated, shotPlayer);
             updated = wcRes1.updatedPlayers;
             transformedWildChildrenFromShot.push(...wcRes1.transformedWildChildren);
           }
           if (shotLover && shotLover.isAlive) {
-            const shadowRes2 = new WerewolfGame({ players: updated })._checkShadowInheritance(updated, shotLover);
+            const shadowRes2 = helperGame._checkShadowInheritance(updated, shotLover);
             updated = shadowRes2.updatedPlayers;
-            const wcRes2 = new WerewolfGame({ players: updated, roundNumber })._checkWildChildIdolDeath(updated, shotLover);
+            transformedShadowsFromShot.push(...shadowRes2.transformedShadows);
+            const wcRes2 = helperGame._checkWildChildIdolDeath(updated, shotLover);
             updated = wcRes2.updatedPlayers;
             transformedWildChildrenFromShot.push(...wcRes2.transformedWildChildren);
+          }
+
+          if (transformedShadowsFromShot.length > 0) {
+            transformedShadowsFromShot.forEach(({ shadow, host, inheritRoleId }) => {
+              const newRole = getRole(inheritRoleId);
+              triggerHaptic('confirm');
+              showAlert({
+                title: '👻 ẢNH TỬ KẾ THỪA LINH HỒN!',
+                message: `Chủ thể (${host.name} #${host.id}) đã tử trận!\n\nẢnh Tử (${shadow.name} #${shadow.id}) lập tức hấp thu linh hồn và trở thành: ${newRole?.name || inheritRoleId}!`,
+                variant: 'purple'
+              });
+            });
           }
 
           if (transformedWildChildrenFromShot.length > 0) {
@@ -1255,6 +1273,10 @@ export default function App() {
           return updated;
         });
 
+        if (shouldClearWCIdolFromShot) {
+          next.wildChildIdolId = null;
+        }
+
         if (deadSheriff) {
           handleOpenSheriffModal(deadSheriff, false);
         }
@@ -1262,6 +1284,7 @@ export default function App() {
         setPendingHunterShot(null);
       } else if (type === 'skip_hunter') {
         setPendingHunterShot(null);
+        evaluateGameEnd(players);
         showAlert({
           title: 'THỢ SĂN BỎ QUA',
           message: 'Thợ Săn không sử dụng phát súng cuối cùng.',
@@ -1290,6 +1313,7 @@ export default function App() {
           const retRes = game.avengerRetaliate(avengerId, payload);
           if (retRes.success) {
             setPlayers(retRes.game.players);
+            setNightState(retRes.game.nightState);
             if (retRes.logs && retRes.logs.length > 0) {
               setNightLogs(prev => [...(prev || []), ...retRes.logs]);
             }
@@ -1336,6 +1360,7 @@ export default function App() {
         setPendingAvengerShot(null);
       } else if (type === 'skip_avenger') {
         setPendingAvengerShot(null);
+        evaluateGameEnd(players);
         showAlert({
           title: 'KẺ BÁO THÙ BỎ QUA',
           message: 'Kẻ Báo Thù không thực hiện quyền năng báo thù.',
@@ -1421,7 +1446,8 @@ export default function App() {
     });
   };
 
-  const handleAssignRole = (playerId, roleInput) => {
+  const handleAssignRole = (playerId, roleInput, options = {}) => {
+    const { forceOverride = false } = options;
     if (!roleInput) {
       setPlayers(prev => prev.map(p => {
         if (p.id === playerId) {
@@ -1452,39 +1478,41 @@ export default function App() {
       gameEndResult
     });
 
-    // Rule: Nếu vai này là vai độc bản/chức năng và đã có người giữ làm vai gốc (kể cả đã bị cắn/biến đổi thành Sói)
-    if (role.id !== 'dan-lang' && role.id !== 'dan-thuong') {
-      const originalHolder = players.find(p => p.id !== playerId && p.originalRoleId === role.id);
-      if (originalHolder) {
+    if (!forceOverride) {
+      // Rule: Nếu vai này là vai độc bản/chức năng và đã có người giữ làm vai gốc (kể cả đã bị cắn/biến đổi thành Sói)
+      if (role.id !== 'dan-lang' && role.id !== 'dan-thuong') {
+        const originalHolder = players.find(p => p.id !== playerId && p.originalRoleId === role.id);
+        if (originalHolder) {
+          showAlert({
+            title: 'VAI TRÒ ĐÃ CÓ CHỦ!',
+            message: `Vai trò "${role.name}" thuộc về ${originalHolder.name} (#${originalHolder.id}) (lá bài gốc thuộc về người này kể cả khi đã biến đổi chức năng hoặc bị cắn). Theo luật chơi, lá bài này không được gán cho người khác!`,
+            variant: 'warning'
+          });
+          return;
+        }
+      }
+
+      // Rule: Nếu vai này đã có người giữ và người đó bị Sói Nguyền lây nhiễm thành Sói -> vai đã bị loại khỏi làng, không gán cho người khác
+      const transformedHolder = players.find(p => p.id !== playerId && p.originalRoleId === role.id && (p.currentRoleId !== role.id || p.roleId !== role.id));
+      if (transformedHolder) {
         showAlert({
-          title: 'VAI TRÒ ĐÃ CÓ CHỦ!',
-          message: `Vai trò "${role.name}" thuộc về ${originalHolder.name} (#${originalHolder.id}) (lá bài gốc thuộc về người này kể cả khi đã biến đổi chức năng hoặc bị cắn). Theo luật chơi, lá bài này không được gán cho người khác!`,
+          title: 'VAI TRÒ ĐÃ BỊ LOẠI!',
+          message: `Vai trò "${role.name}" đã bị loại khỏi làng vì người giữ vai ban đầu (${transformedHolder.name} #${transformedHolder.id}) đã bị đồng hóa hoặc biến đổi. Theo luật chơi, lá bài này không được gán cho người khác!`,
           variant: 'warning'
         });
         return;
       }
-    }
 
-    // Rule: Nếu vai này đã có người giữ và người đó bị Sói Nguyền lây nhiễm thành Sói -> vai đã bị loại khỏi làng, không gán cho người khác
-    const transformedHolder = players.find(p => p.id !== playerId && p.originalRoleId === role.id && (p.currentRoleId !== role.id || p.roleId !== role.id));
-    if (transformedHolder) {
-      showAlert({
-        title: 'VAI TRÒ ĐÃ BỊ LOẠI!',
-        message: `Vai trò "${role.name}" đã bị loại khỏi làng vì người giữ vai ban đầu (${transformedHolder.name} #${transformedHolder.id}) đã bị đồng hóa hoặc biến đổi. Theo luật chơi, lá bài này không được gán cho người khác!`,
-        variant: 'warning'
-      });
-      return;
-    }
-
-    // Rule: Nếu tất cả người giữ vai này trước đó đã chết -> vai đã mất, không gán cho người khác (ngoại trừ Dân Làng)
-    if (role.id !== 'dan-lang' && !game.canRoleBeReassigned(role.id, playerId)) {
-      const deadHolders = players.filter(p => (p.currentRoleId || p.roleId) === role.id && !p.isAlive);
-      showAlert({
-        title: 'NGƯỜI GIỮ VAI ĐÃ HY SINH!',
-        message: `Vai trò "${role.name}" đã bị mất vì người giữ vai (${deadHolders.map(p => `#${p.id} ${p.name}`).join(', ')}) đã qua đời. Theo luật chơi, vai này không được gán lại cho người khác!`,
-        variant: 'warning'
-      });
-      return;
+      // Rule: Nếu tất cả người giữ vai này trước đó đã chết -> vai đã mất, không gán cho người khác (ngoại trừ Dân Làng)
+      if (role.id !== 'dan-lang' && !game.canRoleBeReassigned(role.id, playerId)) {
+        const deadHolders = players.filter(p => (p.currentRoleId || p.roleId) === role.id && !p.isAlive);
+        showAlert({
+          title: 'NGƯỜI GIỮ VAI ĐÃ HY SINH!',
+          message: `Vai trò "${role.name}" đã bị mất vì người giữ vai (${deadHolders.map(p => `#${p.id} ${p.name}`).join(', ')}) đã qua đời. Theo luật chơi, vai này không được gán lại cho người khác!`,
+          variant: 'warning'
+        });
+        return;
+      }
     }
 
     const capacity = getRoleCapacity(role.id, deckRoleIds);
@@ -1497,8 +1525,55 @@ export default function App() {
       const targetCurrentId = targetPlayer.currentRoleId || targetPlayer.roleId;
 
       // Toggle unassign if clicking current holder
-      if (isTargetHoldingOriginal || (!targetPlayer.isCursedWolf && targetCurrentId === role.id)) {
+      if ((!forceOverride && isTargetHoldingOriginal) || (!targetPlayer.isCursedWolf && targetCurrentId === role.id)) {
         return prev.map(p => p.id === playerId ? (p instanceof Player ? p.unassignRole() : { ...p, currentRoleId: null, roleId: null, originalRoleId: null, role: null, elderLives: undefined }) : p);
+      }
+
+      // If GM explicitly overrides from Tab Sơ đồ, cleanly set the new role (resetting cursed/inherited flags if changed)
+      if (forceOverride) {
+        const phaseText = isNight ? `Đêm ${roundNumber}` : `Ngày ${roundNumber}`;
+        const nextPlayers = prev.map(p => {
+          if (p.id === playerId) {
+            const oldRoleId = p.currentRoleId || p.roleId;
+            const overrideProps = {
+              currentRoleId: role.id,
+              roleId: role.id,
+              originalRoleId: null,
+              isCursedWolf: false,
+              curseNight: null,
+              elderLives: role.id === 'gia-lang' ? 2 : undefined,
+              idolId: role.id === 'dua-tre-hoang-da' ? p.idolId : null,
+              shadowHostId: role.id === 'anh-tu' ? p.shadowHostId : null,
+              avengerFaction: role.id === 'ke-bao-thu' ? p.avengerFaction : null,
+              wolfdogFaction: role.id === 'cho-soi-soi-lai' ? p.wolfdogFaction : null
+            };
+            const updated = p instanceof Player ? p.clone(overrideProps) : { ...p, ...overrideProps, role: null };
+            const histEntry = {
+              phase: phaseText,
+              timestamp: Date.now(),
+              type: 'GM_ROLE_OVERRIDE',
+              title: `Quản Trò Đổi Vai: ${role.name} ✏️`,
+              detail: `Quản trò điều chỉnh vai trò từ ${getRole(oldRoleId)?.name || oldRoleId || 'Chưa gán'} sang ${role.name}.`,
+              fromRole: oldRoleId || null,
+              toRole: role.id
+            };
+            return updated instanceof Player
+              ? updated.recordHistory(histEntry)
+              : { ...updated, roleHistory: [...(updated.roleHistory || []), histEntry] };
+          }
+          // If capacity === 1, remove this role from any other holder
+          const pCurrentId = p.currentRoleId || p.roleId;
+          if (capacity === 1 && (pCurrentId === role.id || p.originalRoleId === role.id)) {
+            if (pCurrentId === role.id) {
+              return p instanceof Player ? p.unassignRole() : { ...p, currentRoleId: null, roleId: null, originalRoleId: null, role: null, elderLives: undefined };
+            }
+            return p instanceof Player ? p.clone({ originalRoleId: null }) : { ...p, originalRoleId: null };
+          }
+          return p;
+        });
+        const winRes = checkGameEnd(nextPlayers, { wolvesWinByEliminatingAllVillagers });
+        setGameEndResult(winRes.isEnded ? winRes : null);
+        return nextPlayers;
       }
 
       // If player was infected by Cursed Wolf prior to assigning their functional role:
@@ -1740,14 +1815,40 @@ export default function App() {
   };
 
   const handleRevivePlayer = (playerId) => {
-    setPlayers(prev => prev.map(p => {
-      if (p.id === playerId) {
-        return p instanceof Player 
-          ? p.clone({ isAlive: true, deathReason: null, deathPhase: null })
-          : { ...p, isAlive: true, deathReason: null, deathPhase: null };
+    const phaseText = isNight ? `Đêm ${roundNumber}` : `Ngày ${roundNumber}`;
+    let revivedTarget = null;
+    setPlayers(prev => {
+      const nextPlayers = prev.map(p => {
+        if (p.id === playerId) {
+          revivedTarget = p;
+          const revived = p instanceof Player
+            ? p.clone({ isAlive: true, deathReason: null, deathPhase: null })
+            : { ...p, isAlive: true, deathReason: null, deathPhase: null };
+          const histEntry = {
+            phase: phaseText,
+            timestamp: Date.now(),
+            type: 'GM_REVIVE',
+            title: 'Quản Trò Hồi Sinh ✨',
+            detail: `Quản trò khôi phục #${p.id} ${p.name} về trạng thái còn sống.`,
+            fromRole: p.currentRoleId || p.roleId || null,
+            toRole: p.currentRoleId || p.roleId || null
+          };
+          return revived instanceof Player
+            ? revived.recordHistory(histEntry)
+            : { ...revived, roleHistory: [...(revived.roleHistory || []), histEntry] };
+        }
+        return p;
+      });
+      // Nếu hồi sinh Già Làng và không còn Già Làng nào khác đã chết -> gỡ lời nguyền Già Làng
+      const revivedRole = revivedTarget ? getPlayerRole(revivedTarget)?.id : null;
+      if (revivedRole === 'gia-lang') {
+        const otherDeadElder = nextPlayers.some(p => p.id !== playerId && !p.isAlive && getPlayerRole(p)?.id === 'gia-lang');
+        if (!otherDeadElder) setIsVillageCursed(false);
       }
-      return p;
-    }));
+      const winRes = checkGameEnd(nextPlayers, { wolvesWinByEliminatingAllVillagers });
+      setGameEndResult(winRes.isEnded ? winRes : null);
+      return nextPlayers;
+    });
     if (lynchedTodayPlayerId === playerId) {
       setLynchedTodayPlayerId(null);
     }
@@ -1758,11 +1859,23 @@ export default function App() {
     const phaseText = isNight ? `Đêm ${roundNumber}` : `Ngày ${roundNumber}`;
     setPlayers(prev => {
       const deadPlayer = prev.find(p => p.id === playerId);
-      return prev.map(p => {
+      const nextPlayers = prev.map(p => {
         if (p.id === playerId) {
-          return p instanceof Player
+          const killed = p instanceof Player
             ? p.clone({ isAlive: false, deathReason: reason, deathPhase: phaseText })
             : { ...p, isAlive: false, deathReason: reason, deathPhase: phaseText };
+          const histEntry = {
+            phase: phaseText,
+            timestamp: Date.now(),
+            type: 'GM_MANUAL_KILL',
+            title: 'Quản Trò Đánh Dấu Hy Sinh 💀',
+            detail: `Quản trò đánh dấu #${p.id} ${p.name} tử trận (${reason}).`,
+            fromRole: p.currentRoleId || p.roleId || null,
+            toRole: p.currentRoleId || p.roleId || null
+          };
+          return killed instanceof Player
+            ? killed.recordHistory(histEntry)
+            : { ...killed, roleHistory: [...(killed.roleHistory || []), histEntry] };
         }
         if (deadPlayer?.loverId && p.id === deadPlayer.loverId && p.isAlive) {
           const loverReason = `Chết theo người yêu (#${deadPlayer.id} ${deadPlayer.name})`;
@@ -1772,6 +1885,9 @@ export default function App() {
         }
         return p;
       });
+      const winRes = checkGameEnd(nextPlayers, { wolvesWinByEliminatingAllVillagers });
+      if (winRes.isEnded) setGameEndResult(winRes);
+      return nextPlayers;
     });
     triggerHaptic('error');
   };
@@ -2147,9 +2263,7 @@ export default function App() {
     };
     setGameDiary(prev => appendToDiary(prev, nightEntry));
 
-    try {
-      localStorage.removeItem('werewolf_current_night_step');
-    } catch (e) {}
+    safeRemoveStorageItem('werewolf_current_night_step');
 
     // Lời Nguyền Già Làng
     if (elderKilledByWitch) {
@@ -2286,6 +2400,7 @@ export default function App() {
     } = result;
 
     setPlayers(nextGame.players);
+    setNightState(nextGame.nightState);
     setLynchedTodayPlayerId(playerId);
 
     if (isAngelWin && endResult) {
@@ -2547,6 +2662,7 @@ export default function App() {
     }
 
     setPlayers(nextGame.players);
+    setNightState(nextGame.nightState);
     setNightLogs(prev => [...prev, ...logs]);
 
     // Ghi nhật ký sự kiện Kị Sĩ khiêu chiến vào biên niên sử
@@ -2842,15 +2958,12 @@ export default function App() {
     setActiveTab('night');
     setLynchedTodayPlayerId(null);
     setCurrentNightStepIdx(0);
-    try {
-      localStorage.removeItem('werewolf_current_night_step');
-    } catch (e) {}
+    safeRemoveStorageItem('werewolf_current_night_step');
 
     // Reset hiệu ứng Thuốc Mê Dược Sĩ (chỉ có hiệu lực 1 ngày)
-    setPlayers(prev => prev.map(p => {
-      if (!p.isAsleepByApothecary) return p;
-      return p instanceof Player ? p.clone({ isAsleepByApothecary: false }) : { ...p, isAsleepByApothecary: false };
-    }));
+    setPlayers(prev => prev.map(p => (
+      p.isAsleepByApothecary ? updatePlayerState(p, { isAsleepByApothecary: false }) : p
+    )));
 
     setNightState(prev => ({
       protectedPlayerId: null,
@@ -2869,8 +2982,14 @@ export default function App() {
       witchHasPoison: prev.witchHasPoison,
       seerCheckedId: null,
       cupidChosenIds: prev.cupidChosenIds,
-      wildChildIdolId: prev.wildChildIdolId,
-      shadowHostId: prev.shadowHostId,
+      wildChildIdolId: (() => {
+        const livingWC = players.find(p => p.isAlive && (p.currentRoleId || p.roleId) === 'dua-tre-hoang-da');
+        return livingWC ? (livingWC.idolId || null) : null;
+      })(),
+      shadowHostId: (() => {
+        const livingShadow = players.find(p => p.isAlive && (p.currentRoleId || p.roleId) === 'anh-tu');
+        return livingShadow ? (livingShadow.shadowHostId || null) : null;
+      })(),
       piperChosenIds: [],
       foxTargetId: null,
       foxCheckedThisNight: false,
@@ -3154,9 +3273,7 @@ export default function App() {
             currentStepIdx={currentNightStepIdx}
             onStepChange={(newIdx) => {
               setCurrentNightStepIdx(newIdx);
-              try {
-                localStorage.setItem('werewolf_current_night_step', String(newIdx));
-              } catch (e) {}
+              safeSetStorageItem('werewolf_current_night_step', String(newIdx));
             }}
             onSaveAction={handleSaveAction}
             onAssignRole={handleAssignRole}

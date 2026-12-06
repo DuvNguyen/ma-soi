@@ -18,10 +18,12 @@ export const DEFAULT_PLAYER_PROPS = {
   rustySwordPoisonRound: null,
   hasUsedKnightDuel: false,
   shadowHostId: null,
+  inheritedFromHostId: null,
   isHypnotized: false,
   idolId: null,
   isAsleepByApothecary: false,
   avengerFaction: null,
+  wolfdogFaction: null,
   cultGroup: null,
   isLittleBrother: false,
   isPowerBurned: false,
@@ -52,10 +54,12 @@ export class Player {
     this.rustySwordPoisonRound = data.rustySwordPoisonRound ?? null;
     this.hasUsedKnightDuel = Boolean(data.hasUsedKnightDuel);
     this.shadowHostId = data.shadowHostId ?? null;
+    this.inheritedFromHostId = data.inheritedFromHostId ?? null;
     this.isHypnotized = Boolean(data.isHypnotized);
     this.idolId = data.idolId ?? null;
     this.isAsleepByApothecary = Boolean(data.isAsleepByApothecary);
     this.avengerFaction = data.avengerFaction ?? null;
+    this.wolfdogFaction = data.wolfdogFaction ?? null;
     this.cultGroup = data.cultGroup ?? null;
     this.isLittleBrother = Boolean(data.isLittleBrother);
     this.isPowerBurned = Boolean(data.isPowerBurned);
@@ -337,10 +341,12 @@ export class Player {
       rustySwordPoisonRound: this.rustySwordPoisonRound,
       hasUsedKnightDuel: this.hasUsedKnightDuel,
       shadowHostId: this.shadowHostId,
+      inheritedFromHostId: this.inheritedFromHostId,
       isHypnotized: this.isHypnotized,
       idolId: this.idolId,
       isAsleepByApothecary: this.isAsleepByApothecary,
       avengerFaction: this.avengerFaction,
+      wolfdogFaction: this.wolfdogFaction,
       cultGroup: this.cultGroup,
       isLittleBrother: this.isLittleBrother,
       isPowerBurned: this.isPowerBurned,

@@ -131,6 +131,9 @@ export class WerewolfGame {
     let wolfCanKillDouble = false;
     let isVillageCursed = rawResult.elderKilledByWitch ? true : this.isVillageCursed;
     let nextNightState = { ...this.nightState };
+    if (rawResult.clearWildChildIdol) {
+      nextNightState.wildChildIdolId = null;
+    }
 
     // 1. Tiêu hao & hoàn trả bình Phù Thủy khi kết thúc đêm
     if (nightActions.witchSaved && !this.isVillageCursed) {
@@ -208,7 +211,7 @@ export class WerewolfGame {
     // 5.05 Kiểm tra Kẻ Báo Thù tử trận trong đêm
     let avengerTrigger = null;
     const deadAvenger = updatedPlayers.find(p => rawResult.killedPlayerIds.includes(p.id) && (p.currentRoleId === 'ke-bao-thu' || p.roleId === 'ke-bao-thu' || p.getRole()?.id === 'ke-bao-thu'));
-    if (deadAvenger && deadAvenger.avengerFaction) {
+    if (deadAvenger && deadAvenger.avengerFaction && !deadAvenger.isPowerBurned) {
       avengerTrigger = deadAvenger;
     }
 
@@ -233,7 +236,7 @@ export class WerewolfGame {
     }
 
     if (!gameEndResult) {
-      const winResult = checkGameEnd(updatedPlayers, { wolvesWinByEliminatingAllVillagers: this.wolvesWinByEliminatingAllVillagers });
+      const winResult = checkGameEnd(updatedPlayers, { wolvesWinByEliminatingAllVillagers: this.wolvesWinByEliminatingAllVillagers }, this.roundNumber);
       if (winResult.isEnded) gameEndResult = winResult;
     }
 
@@ -362,7 +365,7 @@ export class WerewolfGame {
       }
     }
 
-    if (targetRole?.id === 'ke-bao-thu' && deadTarget.avengerFaction) {
+    if (targetRole?.id === 'ke-bao-thu' && deadTarget.avengerFaction && !deadTarget.isPowerBurned) {
       avengerTrigger = deadTarget;
     }
 
@@ -406,14 +409,20 @@ export class WerewolfGame {
       transformedWildChildren.push(...wcRes2.transformedWildChildren);
     }
 
-    const winResult = checkGameEnd(updatedPlayers, { wolvesWinByEliminatingAllVillagers: this.wolvesWinByEliminatingAllVillagers });
+    const winResult = checkGameEnd(updatedPlayers, { wolvesWinByEliminatingAllVillagers: this.wolvesWinByEliminatingAllVillagers }, this.roundNumber);
     const gameEndResult = winResult.isEnded ? winResult : null;
+
+    const shouldClearWildChildIdol =
+      targetRole?.id === 'dua-tre-hoang-da' ||
+      loverPartnerDied?.getRole()?.id === 'dua-tre-hoang-da' ||
+      transformedShadows.some(s => s.inheritRoleId === 'dua-tre-hoang-da');
 
     const nextGame = this.clone({
       players: updatedPlayers,
       lynchedTodayPlayerId: playerId,
       isVillageCursed,
       wolfCanKillDouble,
+      nightState: shouldClearWildChildIdol ? { ...this.nightState, wildChildIdolId: null } : this.nightState,
       gameEndResult: cardStolenByServant ? gameEndResult : (gameEndResult || this.gameEndResult)
     });
 
@@ -457,6 +466,10 @@ export class WerewolfGame {
           originalRoleId: p.originalRoleId || 'nguoi-day-to-tan-tuy',
           currentRoleId: targetRoleId,
           roleId: targetRoleId,
+          idolId: null,
+          avengerFaction: null,
+          wolfdogFaction: null,
+          shadowHostId: null,
           elderLives: targetRoleId === 'gia-lang' ? 2 : p.elderLives
         });
         return updated.recordHistory ? updated.recordHistory({
@@ -474,8 +487,13 @@ export class WerewolfGame {
     const winResult = skipWinCheck ? { isEnded: false } : checkGameEnd(updatedPlayers, { wolvesWinByEliminatingAllVillagers: this.wolvesWinByEliminatingAllVillagers });
     const gameEndResult = winResult.isEnded ? winResult : null;
 
+    const nextNightState = targetRoleId === 'dua-tre-hoang-da'
+      ? { ...this.nightState, wildChildIdolId: null }
+      : this.nightState;
+
     const nextGame = this.clone({
       players: updatedPlayers,
+      nightState: nextNightState,
       gameEndResult
     });
 
@@ -540,16 +558,32 @@ export class WerewolfGame {
       const wcRes = this._checkWildChildIdolDeath(updatedPlayers, deadTarget);
       updatedPlayers = wcRes.updatedPlayers;
       transformedWildChildren.push(...wcRes.transformedWildChildren);
+
+      if (loverPartnerDied) {
+        const shadowResLover = this._checkShadowInheritance(updatedPlayers, loverPartnerDied);
+        updatedPlayers = shadowResLover.updatedPlayers;
+        transformedShadows.push(...shadowResLover.transformedShadows);
+
+        const wcResLover = this._checkWildChildIdolDeath(updatedPlayers, loverPartnerDied);
+        updatedPlayers = wcResLover.updatedPlayers;
+        transformedWildChildren.push(...wcResLover.transformedWildChildren);
+      }
     } else {
       logs.push(`🛡️ BÁO THÙ BẤT THÀNH: Kẻ Báo Thù (${avenger.name}) đã chỉ vào ${target.name} (#${target.id}), nhưng người này cùng phe tôn thờ nên được an toàn!`);
     }
 
-    const winResult = checkGameEnd(updatedPlayers, { wolvesWinByEliminatingAllVillagers: this.wolvesWinByEliminatingAllVillagers });
+    const winResult = checkGameEnd(updatedPlayers, { wolvesWinByEliminatingAllVillagers: this.wolvesWinByEliminatingAllVillagers }, this.roundNumber);
     const gameEndResult = winResult.isEnded ? winResult : null;
+
+    const shouldClearWildChildIdol =
+      deadTarget?.getRole()?.id === 'dua-tre-hoang-da' ||
+      loverPartnerDied?.getRole()?.id === 'dua-tre-hoang-da' ||
+      transformedShadows.some(s => s.inheritRoleId === 'dua-tre-hoang-da');
 
     const nextGame = this.clone({
       players: updatedPlayers,
       wolfCanKillDouble,
+      nightState: shouldClearWildChildIdol ? { ...this.nightState, wildChildIdolId: null } : this.nightState,
       gameEndResult: gameEndResult || this.gameEndResult
     });
 
@@ -585,13 +619,18 @@ export class WerewolfGame {
           originalRoleId: 'anh-tu',
           currentRoleId: inheritRoleId,
           roleId: inheritRoleId,
+          shadowHostId: null,
+          inheritedFromHostId: deadPlayer.id,
+          idolId: null,
+          avengerFaction: null,
+          wolfdogFaction: null,
           elderLives: inheritRoleId === 'gia-lang' ? 2 : p.elderLives
         });
         const recorded = updated.recordHistory ? updated.recordHistory({
           phase: this.isNight ? `Đêm ${this.roundNumber}` : `Ngày ${this.roundNumber}`,
           type: 'SHADOW_INHERIT',
           title: `Ảnh Tử Kế Thừa: ${roleObj?.name || inheritRoleId} 👻`,
-          detail: `Bản thể liên kết (#${deadPlayer.id} ${deadPlayer.name}) đã tử trận. Ảnh Tử kế thừa vai trò ${roleObj?.name || inheritRoleId}.`,
+          detail: `Bản thể liên kết (#${deadPlayer.id} ${deadPlayer.name}) đã tử trận. Ảnh Tử kế thừa vai trò ${roleObj?.name || inheritRoleId}${inheritRoleId === 'dua-tre-hoang-da' ? ' (đêm sau sẽ chọn Mẹ mới)' : ''}.`,
           fromRole: 'anh-tu',
           toRole: inheritRoleId
         }) : updated;
@@ -614,7 +653,8 @@ export class WerewolfGame {
     if (!deadPlayer) return { updatedPlayers: playerList, transformedWildChildren: [] };
     const transformedWildChildren = [];
     const updatedPlayers = playerList.map(p => {
-      const idolId = p.idolId || this.nightState?.wildChildIdolId;
+      const isInheritedWildChild = p.originalRoleId === 'anh-tu' || p.originalRoleId === 'nguoi-day-to-tan-tuy';
+      const idolId = p.idolId ?? (!isInheritedWildChild ? this.nightState?.wildChildIdolId : null);
       if (p.isAlive && (p.currentRoleId === 'dua-tre-hoang-da' || p.roleId === 'dua-tre-hoang-da' || p.getRole()?.id === 'dua-tre-hoang-da') && idolId === deadPlayer.id) {
         const transformed = p.clone({
           originalRoleId: p.originalRoleId || p.currentRoleId || 'dua-tre-hoang-da',
@@ -705,7 +745,7 @@ export class WerewolfGame {
       if (deadP.getRole()?.id === 'tho-san' && !this.isVillageCursed && !deadP.isPowerBurned && (!isLoverHeartbreak || this.hunterShootOnLoverDeath)) {
         hunterTrigger = deadP;
       }
-      if ((deadP.currentRoleId === 'ke-bao-thu' || deadP.roleId === 'ke-bao-thu' || deadP.getRole()?.id === 'ke-bao-thu') && deadP.avengerFaction) {
+      if ((deadP.currentRoleId === 'ke-bao-thu' || deadP.roleId === 'ke-bao-thu' || deadP.getRole()?.id === 'ke-bao-thu') && deadP.avengerFaction && !deadP.isPowerBurned) {
         avengerTrigger = deadP;
       }
       const shadowRes = this._checkShadowInheritance(updatedPlayers, deadP);
@@ -720,13 +760,18 @@ export class WerewolfGame {
       });
     });
 
-    const winResult = checkGameEnd(updatedPlayers, { wolvesWinByEliminatingAllVillagers: this.wolvesWinByEliminatingAllVillagers });
+    const winResult = checkGameEnd(updatedPlayers, { wolvesWinByEliminatingAllVillagers: this.wolvesWinByEliminatingAllVillagers }, this.roundNumber);
     const gameEndResult = winResult.isEnded ? winResult : null;
+
+    const shouldClearWildChildIdol =
+      casualties.some(c => c.getRole()?.id === 'dua-tre-hoang-da') ||
+      transformedShadows.some(s => s.inheritRoleId === 'dua-tre-hoang-da');
 
     const nextGame = this.clone({
       players: updatedPlayers,
       lynchedTodayPlayerId: isWolf ? targetId : this.lynchedTodayPlayerId,
       wolfCanKillDouble,
+      nightState: shouldClearWildChildIdol ? { ...this.nightState, wildChildIdolId: null } : this.nightState,
       gameEndResult: gameEndResult || this.gameEndResult
     });
 
@@ -770,18 +815,18 @@ export class WerewolfGame {
         return p.clone({ isAlive: true, deathReason: null, deathPhase: null });
       }
 
-      // 2. Nếu Đứa Trẻ Hoang Dã đã biến thành Sói do Thần Tượng bị treo cổ ngày hôm nay -> Phục hồi lại thành Đứa Trẻ
+      // 2. Nếu Đứa Trẻ Hoang Dã (kể cả kế thừa từ Ảnh Tử / Người Hầu) đã biến thành Sói do Thần Tượng bị treo cổ ngày hôm nay -> Phục hồi lại thành Đứa Trẻ
       if (
         p.isAlive &&
         p.idolId === playerId &&
         p.isCursedWolf &&
-        p.originalRoleId === 'dua-tre-hoang-da' &&
+        (p.originalRoleId === 'dua-tre-hoang-da' || p.originalRoleId === 'anh-tu' || p.originalRoleId === 'nguoi-day-to-tan-tuy') &&
         p.curseNight === this.roundNumber
       ) {
         return p.clone({
           currentRoleId: 'dua-tre-hoang-da',
           roleId: 'dua-tre-hoang-da',
-          originalRoleId: null,
+          originalRoleId: p.originalRoleId === 'dua-tre-hoang-da' ? null : p.originalRoleId,
           isCursedWolf: false,
           curseNight: null
         });
@@ -790,13 +835,15 @@ export class WerewolfGame {
       // 3. Nếu Ảnh Tử đã kế thừa linh hồn người bị treo ngày hôm nay -> Hoàn trả lại Ảnh Tử
       if (
         p.isAlive &&
-        p.shadowHostId === playerId &&
+        (p.shadowHostId === playerId || p.inheritedFromHostId === playerId) &&
         p.originalRoleId === 'anh-tu'
       ) {
         return p.clone({
           currentRoleId: 'anh-tu',
           roleId: 'anh-tu',
           originalRoleId: null,
+          shadowHostId: playerId,
+          inheritedFromHostId: null,
           elderLives: undefined
         });
       }
