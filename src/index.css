@@ -280,6 +280,54 @@ button, a, input, select, textarea, [role="button"] {
   animation: night-veil-drift 11s ease-in-out infinite alternate;
 }
 
+.night-bat-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 36;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.night-bat {
+  position: absolute;
+  width: clamp(3.5rem, 8vw, 6rem);
+  height: clamp(3.5rem, 8vw, 6rem);
+  object-fit: contain;
+  opacity: 0;
+  filter: brightness(2.7) contrast(1.25) sepia(.38) drop-shadow(0 0 5px #a8733b99) drop-shadow(0 2px 3px #000e);
+  will-change: transform, opacity;
+}
+
+.night-bat--first {
+  top: 19%;
+  animation: night-bat-cross 29s linear 8s infinite;
+}
+
+.night-bat--second {
+  top: 58%;
+  width: clamp(2.75rem, 6vw, 4.5rem);
+  height: clamp(2.75rem, 6vw, 4.5rem);
+  animation: night-bat-cross-reverse 37s linear 21s infinite;
+}
+
+@keyframes night-bat-cross {
+  0%, 8%, 100% { opacity: 0; transform: translate(-12vw, 0) scale(.78) rotate(-8deg); }
+  12% { opacity: .82; }
+  27% { opacity: .82; transform: translate(112vw, 4vh) scale(1) rotate(5deg); }
+  31% { opacity: 0; transform: translate(112vw, 4vh) scale(1) rotate(5deg); }
+}
+
+@keyframes night-bat-cross-reverse {
+  0%, 8%, 100% { opacity: 0; transform: translate(112vw, 0) scale(.7) rotate(8deg); }
+  12% { opacity: .7; }
+  28% { opacity: .7; transform: translate(-12vw, -3vh) scale(.92) rotate(-5deg); }
+  32% { opacity: 0; transform: translate(-12vw, -3vh) scale(.92) rotate(-5deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .night-bat-overlay { display: none; }
+}
+
 @keyframes night-veil-drift {
   from {
     opacity: 0.76;
@@ -756,6 +804,63 @@ button, a, input, select, textarea, [role="button"] {
   .grimoire-button { border-image: none; }
   .grimoire-choice:is([aria-pressed='true'], [aria-expanded='true'], [aria-current='step']),
   .grimoire-switch[aria-checked='true']::after { border-color: Highlight; }
+}
+
+.gothic-dialog-message {
+  background: linear-gradient(135deg, #211612ed, #100b09f5), url('/grimoire-leather.jpg') center / 300px;
+  border-color: #77563b;
+  box-shadow: inset 0 0 24px #080503b8, 0 0 0 1px #080604;
+  color: #ead8ba;
+  line-height: 1.65;
+}
+
+.gothic-dialog-actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+}
+
+.gothic-dialog-action {
+  min-height: 3.5rem;
+  padding: .55rem .8rem;
+  gap: .4rem;
+  font-family: var(--font-display);
+  font-size: .95rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: .015em;
+  text-align: center;
+  text-wrap: balance;
+  transition: filter 140ms ease, transform 120ms ease, box-shadow 140ms ease;
+}
+
+.gothic-dialog-action--cancel {
+  --button-plate: url('/ui/btn/iron.webp');
+  --button-fill: #17120f;
+  --button-edge: #816747;
+  --button-ink: #e0cfad;
+  box-shadow: inset 0 0 14px #08050388, 0 0 0 1px #100a07;
+}
+
+.gothic-dialog-action--confirm {
+  --button-plate: url('/ui/btn/wax.webp');
+  --button-fill: #501619;
+  --button-edge: #bd8050;
+  --button-ink: #ffe7c8;
+  box-shadow: inset 0 0 14px #1f0708a6, 0 0 0 1px #100a07, 0 0 14px #7b342d55;
+}
+
+.gothic-dialog-action--confirm:hover:enabled {
+  filter: brightness(1.12);
+  box-shadow: inset 0 0 14px #1f0708a6, 0 0 0 1px #100a07, 0 0 18px #a14e3d75;
+}
+
+.gothic-dialog-action:active:enabled {
+  transform: translateY(1px);
+}
+
+@media (max-width: 22rem) {
+  .gothic-dialog-actions { gap: .5rem; }
+  .gothic-dialog-action { padding-inline: .45rem; font-size: .85rem; }
 }
 
 .grimoire-progress {

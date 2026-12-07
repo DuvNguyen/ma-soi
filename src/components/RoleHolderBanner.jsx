@@ -139,11 +139,11 @@ export default function RoleHolderBanner({
               type="button"
               onClick={() => {
                 showConfirm({
-                  title: 'BỎ QUA VAI CHƯA GÁN?',
-                  message: `Vai trò "${currentRole.name}" chưa được gán cho bất kỳ người chơi nào trong làng.\n\nBạn có chắc chắn muốn bỏ qua bước này không?`,
+                  title: 'VAI CHƯA CÓ NGƯỜI GIỮ',
+                  message: `"${currentRole.name}" chưa có người chơi nào nhận vai.\n\nBỏ qua lượt gọi này?`,
                   variant: 'warning',
-                  confirmText: 'Bỏ Qua Vai Này',
-                  cancelText: 'Quay Lại Gán Vai',
+                  confirmText: 'Bỏ Qua',
+                  cancelText: 'Gán Vai',
                   onConfirm: () => onSkipRole(currentRole.id)
                 });
               }}

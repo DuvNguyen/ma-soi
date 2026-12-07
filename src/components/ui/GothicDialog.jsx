@@ -87,7 +87,7 @@ export default function GothicDialog({
     >
       <div className="space-y-5 relative">
         {/* Message Content with Internal Wolf Glow */}
-        <div className="relative p-4 rounded-[3px] bg-[#14110f] border border-[#6b5335]/60 text-sm leading-relaxed text-[#e6d5b8] whitespace-pre-line shadow-inner overflow-hidden">
+        <div className="gothic-dialog-message relative p-4 rounded-[3px] border text-sm leading-relaxed text-[#e6d5b8] whitespace-pre-line overflow-hidden">
           {/* Subtle Wolf Head Watermark behind text */}
           <div className="absolute -bottom-6 -right-6 opacity-[0.12] pointer-events-none select-none">
             <WolfHead size={140} eyeGlow={true} />
@@ -99,13 +99,13 @@ export default function GothicDialog({
         </div>
 
         {/* Action Buttons */}
-        <div className="flex items-stretch justify-end gap-3 pt-2">
+        <div className="gothic-dialog-actions grid grid-cols-2 items-stretch gap-3 pt-2">
           {type === 'confirm' && (
             <GothicButton
               variant="dark"
               size="md"
               onClick={handleCancel}
-              className="flex-1 sm:flex-initial"
+              className="gothic-dialog-action gothic-dialog-action--cancel"
             >
               <X className="w-4 h-4 mr-1 inline" />
               <span>{cancelText}</span>
@@ -116,11 +116,7 @@ export default function GothicDialog({
             variant={variant === 'blood' ? 'blood' : variant === 'tragedy' ? 'blood' : variant === 'cyan' ? 'cyan' : 'witch'}
             size="md"
             onClick={handleConfirm}
-            className={`flex-1 sm:flex-initial ${
-              variant === 'cyan'
-                ? 'shadow-[0_0_20px_rgba(6,182,212,0.6)]'
-                : 'shadow-[0_0_20px_rgba(225,29,72,0.6)]'
-            }`}
+            className="gothic-dialog-action gothic-dialog-action--confirm"
           >
             <Check className="w-4 h-4 mr-1 inline" />
             <span>{confirmText}</span>

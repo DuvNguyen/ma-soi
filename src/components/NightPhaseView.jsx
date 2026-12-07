@@ -948,6 +948,10 @@ export default function NightPhaseView({
       ref={topContainerRef}
       className="space-y-4 sm:space-y-5 max-w-5xl w-full mx-auto"
     >
+      <div className="night-bat-overlay" aria-hidden="true">
+        <img className="night-bat night-bat--first" src="/ui/night-bat.gif" alt="" />
+        <img className="night-bat night-bat--second" src="/ui/night-bat.gif" alt="" />
+      </div>
       <div className="grimoire-toolbar flex items-center justify-between gap-3 px-3 py-2">
         <div className="flex items-center gap-3 flex-1">
           <span className="shrink-0 text-caption font-bold text-[#edcf9d]">Bước {safeStepIdx + 1} / {nightSteps.length}</span>
