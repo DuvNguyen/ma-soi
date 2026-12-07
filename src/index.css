@@ -264,6 +264,24 @@ button, a, input, select, textarea, [role="button"] {
   background: var(--phase-wash), var(--phase-art) center 6.5rem / cover no-repeat;
 }
 
+.grimoire-app[data-phase='night']::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 46%, #08060526 76%, #0806058c 100%),
+    radial-gradient(ellipse at 50% 105%, #6f231b18, transparent 58%);
+  opacity: 0.72;
+  animation: night-veil-drift 13s ease-in-out infinite alternate;
+}
+
+@keyframes night-veil-drift {
+  from { opacity: 0.58; }
+  to { opacity: 0.82; }
+}
+
 .grimoire-masthead {
   background: linear-gradient(180deg, #251a14, #130e0b);
   border-bottom: 1px solid #765638;
@@ -399,6 +417,7 @@ button, a, input, select, textarea, [role="button"] {
   background-size: cover;
   border-color: #705235;
   box-shadow: inset 0 0 0 1px #120c08, inset 0 0 14px #080503a6, 0 2px 0 #080604;
+  transition: transform 160ms ease, border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
 }
 
 .grimoire-seat[data-seat-skin='night']:not(:disabled):hover {
@@ -408,21 +427,80 @@ button, a, input, select, textarea, [role="button"] {
 }
 
 .grimoire-seat[data-seat-skin='night'][aria-pressed='true'] {
-  background-image: linear-gradient(145deg, #5b1826f5, #281015f7);
+  color: #fff0dc;
+  background-image: radial-gradient(ellipse at 50% 0%, #f2d8a52b, transparent 64%), linear-gradient(145deg, #581d28f5, #241015f7);
   border-color: #e1b775;
-  box-shadow: inset 0 0 0 1px #f0d6ab40, inset 0 0 18px #120609a6, 0 0 0 1px #100a07, 0 0 14px #c59b5f45;
+  box-shadow: inset 0 0 0 1px #f0d6ab66, inset 0 0 0 3px #4a1d2340, inset 0 0 18px #120609a6, 0 0 0 1px #100a07, 0 0 14px #c59b5f45;
 }
 
 .grimoire-seat[data-seat-skin='night'][data-seat-variant='protect'][aria-pressed='true'] {
-  background-image: linear-gradient(145deg, #1c4b40f5, #10241ff7);
+  background-image: radial-gradient(ellipse at 50% 0%, #ddc88e24, transparent 64%), linear-gradient(145deg, #294236f5, #111b17f7);
+  border-color: #b6a06a;
 }
 
 .grimoire-seat[data-seat-skin='night'][data-seat-variant='wolf'][aria-pressed='true'] {
-  background-image: linear-gradient(145deg, #64151bf5, #280c10f7);
+  background-image: radial-gradient(ellipse at 50% 0%, #f2d8a52b, transparent 64%), linear-gradient(145deg, #64151bf5, #280c10f7);
+}
+
+.grimoire-seat[data-seat-skin='night']:not(:disabled):active {
+  transform: scale(0.97);
+  filter: brightness(1.12);
 }
 
 .grimoire-seat[data-seat-skin='night']:focus-visible {
   outline-color: #e0b56f;
+}
+
+.grimoire-app[data-phase='night'] .night-role-portrait {
+  border-color: #a9824c;
+  box-shadow: 0 0 0 1px #100a07, 0 0 0 3px #4d2020, 0 4px 14px #090504b8;
+}
+
+.grimoire-app[data-phase='night'] [class~='text-emerald-400'],
+.grimoire-app[data-phase='night'] [class~='text-emerald-200'],
+.grimoire-app[data-phase='night'] [class~='text-teal-300'],
+.grimoire-app[data-phase='night'] [class~='text-teal-200'],
+.grimoire-app[data-phase='night'] [class~='text-cyan-300'],
+.grimoire-app[data-phase='night'] [class~='text-cyan-200'] {
+  color: #c1a66d;
+}
+
+.grimoire-app[data-phase='night'] [class*='bg-emerald-'],
+.grimoire-app[data-phase='night'] [class*='bg-teal-'],
+.grimoire-app[data-phase='night'] [class*='bg-cyan-'] {
+  background-color: #292117;
+}
+
+.grimoire-app[data-phase='night'] [class~='bg-emerald-600'] {
+  background-color: #70552b;
+}
+
+.grimoire-app[data-phase='night'] [class*='border-emerald-'],
+.grimoire-app[data-phase='night'] [class*='border-teal-'],
+.grimoire-app[data-phase='night'] [class*='border-cyan-'] {
+  border-color: #786744;
+}
+
+.grimoire-app[data-phase='night'] [class*='fill-emerald-'],
+.grimoire-app[data-phase='night'] [class*='fill-teal-'],
+.grimoire-app[data-phase='night'] [class*='fill-cyan-'] {
+  fill: #b49b68;
+}
+
+.grimoire-app[data-phase='night'] [class~='text-teal-300'] svg,
+.grimoire-app[data-phase='night'] [class~='text-cyan-300'] svg {
+  color: #b49b68;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grimoire-app[data-phase='night']::after {
+    animation: none;
+    opacity: 0.68;
+  }
+
+  .grimoire-seat[data-seat-skin='night'] {
+    transition: none;
+  }
 }
 
 .role-faction-tab {

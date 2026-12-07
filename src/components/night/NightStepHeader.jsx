@@ -100,7 +100,7 @@ export default function NightStepHeader({
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0 flex-1">
             {/* Compact Card Thumbnail */}
-            <div ref={cardRef} className={`w-14 h-20 sm:w-20 sm:h-[7.25rem] rounded-[3px] overflow-hidden border-2 p-0.5 shadow-md flex items-center justify-center bg-[#1a1410] shrink-0 ${
+            <div ref={cardRef} className={`night-role-portrait w-14 h-20 sm:w-20 sm:h-[7.25rem] rounded-[3px] overflow-hidden border-2 p-0.5 shadow-md flex items-center justify-center bg-[#1a1410] shrink-0 ${
               isWolfStep ? 'border-[#7c1d23]' : 'border-[#1a1410]'
             }`}>
               {currentRole.image ? (
