@@ -506,8 +506,8 @@ export default function NightSpecialRolesStep({
             </div>
 
             <div className="pt-1 flex items-center justify-between border-t border-amber-950/60">
-              <span className="text-xs font-semibold text-emerald-400 flex items-center gap-1.5">
-                <Check className="w-4 h-4 text-emerald-400" />
+              <span className="text-xs font-semibold text-[#d2b779] flex items-center gap-1.5">
+                <Check className="w-4 h-4 text-[#c59b5f]" />
                 Đã sẵn sàng chuyển bước
               </span>
 
@@ -551,37 +551,31 @@ export default function NightSpecialRolesStep({
           <button
             type="button"
             onClick={() => onSaveAction('fox', null, { foxLostPower: false, foxSkipped: false, foxCheckedThisNight: true, foxFoundWolf: true })}
-            className={`grimoire-picker p-4 rounded-2xl border text-left transition-all duration-200 flex flex-col justify-between gap-2 cursor-pointer ${
-              isFoundWolf && !isSkipped
-                ? 'bg-gradient-to-r from-emerald-950/90 via-[#07271b] to-emerald-950/90 border-emerald-500 text-emerald-100 shadow-[0_0_25px_rgba(16,185,129,0.4)] ring-1 ring-emerald-400'
-                : 'bg-[#161311] hover:bg-[#241c15] border-emerald-900/60 hover:border-emerald-600/80 text-slate-200'
-            }`}
+            aria-pressed={isFoundWolf && !isSkipped}
+            data-fox-outcome="found"
+            className="grimoire-picker fox-outcome-card p-4 rounded-[4px] text-left transition-all duration-150 flex flex-col justify-between gap-2 cursor-pointer"
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-emerald-950 border border-emerald-600/60 flex items-center justify-center text-emerald-400 shrink-0">
-                  <WolfIcon className="w-4 h-4 text-emerald-300" />
+                <div className="fox-outcome-icon w-8 h-8 rounded-[4px] border flex items-center justify-center shrink-0">
+                  <WolfIcon className="w-4 h-4" />
                 </div>
-                <span className="font-black text-sm sm:text-base font-cinzel text-emerald-200">
+                <span className="fox-outcome-title font-bold text-sm sm:text-base">
                   SOI RA SÓI
                 </span>
               </div>
-              <span className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-md border ${
-                isFoundWolf && !isSkipped
-                  ? 'bg-emerald-900 text-emerald-200 border-emerald-400 shadow-sm'
-                  : 'bg-emerald-950/60 text-emerald-400 border-emerald-800'
-              }`}>
+              <span className="fox-outcome-badge text-[10px] font-bold uppercase px-2 py-1 rounded-[3px] border">
                 Giữ năng lực
               </span>
             </div>
 
-            <div className="text-xs text-emerald-300/80 mt-1">
+            <div className="fox-outcome-description text-xs mt-1">
               Có ít nhất 1 Ma Sói trong nhóm 3 người. Đêm sau Cáo vẫn đánh hơi bình thường.
             </div>
 
             {isFoundWolf && !isSkipped && (
-              <div className="text-xs font-bold text-emerald-400 flex items-center gap-1 mt-1 pt-1 border-t border-emerald-800/60">
-                <Check className="w-3.5 h-3.5 text-emerald-400" />
+              <div className="fox-outcome-selected text-xs font-bold flex items-center gap-1.5 mt-1 pt-2 border-t">
+                <Check className="w-3.5 h-3.5" />
                 <span>Đã chọn: Có Sói (Đêm sau soi tiếp)</span>
               </div>
             )}
@@ -591,37 +585,31 @@ export default function NightSpecialRolesStep({
           <button
             type="button"
             onClick={() => onSaveAction('fox', null, { foxLostPower: true, foxSkipped: false, foxCheckedThisNight: true, foxFoundWolf: false })}
-            className={`grimoire-picker p-4 rounded-2xl border text-left transition-all duration-200 flex flex-col justify-between gap-2 cursor-pointer ${
-              isNotFoundWolf && !isSkipped
-                ? 'bg-gradient-to-r from-rose-950/90 via-[#26080e] to-rose-950/90 border-rose-500 text-rose-100 shadow-[0_0_25px_rgba(244,63,94,0.4)] ring-1 ring-rose-400'
-                : 'bg-[#180e14] hover:bg-[#25121b] border-rose-900/60 hover:border-rose-600/80 text-slate-200'
-            }`}
+            aria-pressed={isNotFoundWolf && !isSkipped}
+            data-fox-outcome="lost"
+            className="grimoire-picker fox-outcome-card p-4 rounded-[4px] text-left transition-all duration-150 flex flex-col justify-between gap-2 cursor-pointer"
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-rose-950 border border-rose-600/60 flex items-center justify-center text-rose-400 shrink-0 font-bold text-sm">
+                <div className="fox-outcome-icon w-8 h-8 rounded-[4px] border flex items-center justify-center shrink-0 font-bold text-sm">
                   ✕
                 </div>
-                <span className="font-black text-sm sm:text-base font-cinzel text-rose-200">
+                <span className="fox-outcome-title font-bold text-sm sm:text-base">
                   KHÔNG RA SÓI
                 </span>
               </div>
-              <span className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-md border ${
-                isNotFoundWolf && !isSkipped
-                  ? 'bg-rose-900 text-rose-200 border-rose-400 shadow-sm'
-                  : 'bg-rose-950/60 text-rose-400 border-rose-800'
-              }`}>
+              <span className="fox-outcome-badge text-[10px] font-bold uppercase px-2 py-1 rounded-[3px] border">
                 Mất năng lực
               </span>
             </div>
 
-            <div className="text-xs text-rose-300/80 mt-1">
+            <div className="fox-outcome-description text-xs mt-1">
               Không có Ma Sói nào trong nhóm. Cáo mất phép vĩnh viễn (đêm sau gọi cho có).
             </div>
 
             {isNotFoundWolf && !isSkipped && (
-              <div className="text-xs font-bold text-rose-400 flex items-center gap-1 mt-1 pt-1 border-t border-rose-800/60">
-                <Check className="w-3.5 h-3.5 text-rose-400" />
+              <div className="fox-outcome-selected text-xs font-bold flex items-center gap-1.5 mt-1 pt-2 border-t">
+                <Check className="w-3.5 h-3.5" />
                 <span>Đã chọn: Không có Sói (Đêm sau gọi cho có)</span>
               </div>
             )}
@@ -630,9 +618,9 @@ export default function NightSpecialRolesStep({
 
         {/* Status bar */}
         {isSkipped && (
-          <div className="p-2.5 rounded-xl bg-amber-950/60 border border-amber-600/60 text-amber-200 text-xs flex items-center justify-between">
+          <div className="p-2.5 rounded-[4px] bg-[#241a10] border border-[#8a6842] text-[#e5cc98] text-xs flex items-center justify-between">
             <span>Đã chọn: Bỏ qua không đánh hơi trong đêm nay.</span>
-            <span className="text-[10px] font-mono text-amber-300">Đêm sau vẫn giữ năng lực</span>
+            <span className="text-[10px] font-mono text-[#c59b5f]">Đêm sau vẫn giữ năng lực</span>
           </div>
         )}
       </div>

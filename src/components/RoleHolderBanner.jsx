@@ -61,7 +61,7 @@ export default function RoleHolderBanner({
       {/* Compact 1-Row Responsive Bar */}
       <div className="flex items-center justify-between gap-2">
         {/* Left: Role identification info */}
-        <div className="flex items-center gap-2 min-w-0">
+        <div className="flex flex-1 items-center gap-2 min-w-0">
           <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-[4px] flex items-center justify-center font-bold text-xs shrink-0 border ${
             isRoleCursedOut || isOverCapacity || allDead
               ? 'bg-[#4a1016] border-[#8b1e24] text-[#f5c2c7]'
@@ -73,7 +73,7 @@ export default function RoleHolderBanner({
           </div>
 
           <div className="min-w-0 flex items-center flex-wrap gap-1.5">
-            <span className="text-[11px] sm:text-xs font-semibold text-slate-400 shrink-0">
+            <span className="text-[10px] sm:text-caption font-bold uppercase tracking-wider text-[#b9a88f] shrink-0">
               {isWolfStep ? 'Bầy Sói:' : isRoleCursedOut ? 'Vai bị loại:' : 'Giữ vai:'}
             </span>
 
@@ -88,19 +88,20 @@ export default function RoleHolderBanner({
               holders.map(p => (
                 <span
                   key={p.id}
-                  className={`inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-lg border truncate ${
+                  className={`inline-flex max-w-full items-center gap-1.5 text-sm font-bold px-2 py-1 rounded-[3px] border truncate ${
                     p.isAlive
                       ? isWolfStep || isWolfPlayer(p)
-                        ? 'bg-[#4a1016] text-[#f5c2c7] border-[#8b1e24]'
-                        : 'bg-[#2c2218] text-[#f3e7d3] border-[#c59b5f]'
-                      : 'bg-[#1a1614] text-[#9e9389] border-[#2d2629] line-through'
+                        ? 'bg-[#351719] text-[#f0d8d0] border-[#754247]'
+                        : 'bg-[#2b2117] text-[#f5e6cc] border-[#806341]'
+                      : 'bg-[#171311] text-[#a99b8c] border-[#443833]'
                   }`}
                 >
-                  <span className="truncate">{p.name} (#{p.id})</span>
+                  <span className={`truncate ${p.isAlive ? 'font-bold' : 'line-through'}`}>{p.name}</span>
+                  <span className="text-[10px] font-mono font-medium text-[#c5a878] shrink-0">#{p.id}</span>
                   {p.isAlive ? (
-                    <span className="text-[9px] text-emerald-400 font-normal shrink-0">● Sống</span>
+                    <span className="text-[9px] text-[#b2b18e] font-medium shrink-0">● Sống</span>
                   ) : (
-                    <span className="text-[9px] text-rose-400 font-normal shrink-0">✕ Chết</span>
+                    <span className="text-[9px] text-[#c58b82] font-medium shrink-0">✕ Chết</span>
                   )}
                 </span>
               ))
@@ -115,7 +116,7 @@ export default function RoleHolderBanner({
               <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded border shrink-0 ${
                 isOverCapacity
                   ? 'bg-rose-950 border-rose-500 text-rose-300 font-bold'
-                  : 'bg-black/40 border-slate-800 text-slate-400'
+                  : 'bg-[#120e0b] border-[#5b4631] text-[#bba98e]'
               }`} title="Số người giữ vai / Tối đa theo bộ bài">
                 {holders.length - aliveHolders.length > 0
                   ? `${holders.length}/${capacity} (${aliveHolders.length} sống, ${holders.length - aliveHolders.length} đã chết)`

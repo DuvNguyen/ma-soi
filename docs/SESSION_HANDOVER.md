@@ -1,5 +1,13 @@
 # Session Handover - Werewolf Moderator Web App
 
+## 0. Phiên Mới Nhất (2026-12-07) — Hoàn Thiện Các Màn Hình Đêm Theo Phong Cách Gothic
+- **Nhấn mạnh người đang giữ vai** tại [RoleHolderBanner.jsx](file:///projects/werewolf/src/components/RoleHolderBanner.jsx): tăng độ rõ của tên, giảm trọng lượng trang trí; số ghế và trạng thái sống/chết thành thông tin phụ.
+- **Bảng Bảo Vệ** tại [NightBodyguardStep.jsx](file:///projects/werewolf/src/components/night/NightBodyguardStep.jsx): bỏ xanh teal sáng, chuyển sang da thuộc tối, viền đồng, trạng thái bị cấm đỏ máu trầm; nút bỏ qua/chọn lại dùng chung kiểu nút Gothic.
+- **Bước Cáo** tại [NightSpecialRolesStep.jsx](file:///projects/werewolf/src/components/night/NightSpecialRolesStep.jsx): thay xanh emerald và hồng neon bằng hai thẻ kết quả nền da thuộc; “Sói trong nhóm” dùng vàng đồng, “Không có Sói” dùng đỏ rượu vang. Trạng thái chọn có viền và tương phản rõ, không còn quầng sáng mạnh.
+- **CSS**: bổ sung các biến thể bề mặt thẻ Cáo trong [index.css](file:///projects/werewolf/src/index.css).
+- **Kiểm tra**: `git diff --check` và `npm run build` PASS; chưa chạy test suite trong lượt này.
+- **GitNexus**: impact bị chặn do LadybugDB index version mismatch (DB v42, runtime v40); kết quả `risk: UNKNOWN`, không xem là mức rủi ro thấp. Cần ghi nhận trạng thái này cùng kết quả `detect-changes` trước commit.
+
 ## 0. Phiên Mới Nhất (2026-12-06, đang chuẩn bị push) — Hoàn Thiện Gothic UI & Sửa Mobile
 - **Đồng bộ lại giao diện Gothic Bento**: Chuẩn hóa nút, modal, ô tìm kiếm, banner, bảng ngày/đêm và các màn hình setup/role theo tông obsidian, gỗ tối, vàng đồng; thêm asset nút trong `public/ui/` và cập nhật nền ngày/đêm trong [index.css](file:///projects/werewolf/src/index.css). Cập nhật cache asset tại [sw.js](file:///projects/werewolf/public/sw.js).
 - **Sửa thao tác mobile ở Sơ Đồ**: Đưa [PlayerJourneyModal.jsx](file:///projects/werewolf/src/components/PlayerJourneyModal.jsx) lên portal ở `document.body`, để modal không bị header sticky che; chuyển nút nhật ký khỏi phần tử `<button>` lồng nhau trong [PlayersGridView.jsx](file:///projects/werewolf/src/components/PlayersGridView.jsx), và giữ nội dung modal cuộn bên trong [GothicModalContainer.jsx](file:///projects/werewolf/src/components/ui/GothicModalContainer.jsx). Tăng vùng chạm cho hai chế độ Sơ Đồ Chuỗi / Dòng Thời Gian.

@@ -445,6 +445,71 @@ button, a, input, select, textarea, [role="button"] {
   background-image: linear-gradient(180deg, #49331bd9, #21170ff5), url('/ui/tabs/faction-woodcut.webp');
 }
 
+.fox-outcome-card {
+  --fox-accent: #d2b779;
+  --fox-line: #755d3b;
+  --fox-muted: #c2b398;
+  background-color: #17110d;
+  background-image: linear-gradient(145deg, #241b13ed, #100c09f5), url('/grimoire-leather.jpg');
+  background-position: center;
+  background-size: cover;
+  border: 1px solid var(--fox-line);
+  color: #efe2c9;
+  box-shadow: inset 0 0 0 1px #100b08, inset 0 0 16px #080503a6, 0 3px 0 #080604;
+}
+
+.fox-outcome-card[data-fox-outcome='lost'] {
+  --fox-accent: #d59b91;
+  --fox-line: #754447;
+  --fox-muted: #cbb1a8;
+}
+
+.fox-outcome-card:not(:disabled):hover {
+  border-color: var(--fox-accent);
+  box-shadow: inset 0 0 0 1px #100b08, inset 0 0 16px #080503a6, 0 0 10px #c59b5f2e;
+}
+
+.fox-outcome-card[aria-pressed='true'] {
+  background-image: linear-gradient(145deg, #3a2b18f2, #171109f5), url('/grimoire-leather.jpg');
+  border-color: #d5b77b;
+  box-shadow: inset 0 0 0 1px #e8cc9566, inset 0 0 18px #080503a6, 0 0 0 1px #100a07, 0 0 12px #c59b5f30;
+}
+
+.fox-outcome-card[data-fox-outcome='lost'][aria-pressed='true'] {
+  background-image: linear-gradient(145deg, #43191cf2, #180d0ef5), url('/grimoire-leather.jpg');
+  border-color: #c57e78;
+  box-shadow: inset 0 0 0 1px #e0aaa044, inset 0 0 18px #080503a6, 0 0 0 1px #100a07, 0 0 12px #7c1d2330;
+}
+
+.fox-outcome-icon {
+  background: #2c2115;
+  border-color: var(--fox-line);
+  color: var(--fox-accent);
+}
+
+.fox-outcome-card[data-fox-outcome='lost'] .fox-outcome-icon {
+  background: #2a1516;
+}
+
+.fox-outcome-title,
+.fox-outcome-card .fox-outcome-badge,
+.fox-outcome-card .fox-outcome-selected {
+  color: var(--fox-accent);
+}
+
+.fox-outcome-badge {
+  background: #20180f;
+  border-color: var(--fox-line);
+}
+
+.fox-outcome-description {
+  color: var(--fox-muted);
+}
+
+.fox-outcome-selected {
+  border-color: var(--fox-line);
+}
+
 @layer components {
   .grimoire-button {
     --button-plate: url('/ui/btn/iron.webp');
