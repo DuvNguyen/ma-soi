@@ -2,7 +2,6 @@ import React from 'react';
 import { Skull } from 'lucide-react';
 import PlayerSeatPicker from '../PlayerSeatPicker';
 import WolfIcon from '../ui/WolfIcon';
-import WolfWhisperBox from '../WolfWhisperBox';
 import { getPlayerOriginalRole } from '../../utils/roleUtils';
 
 export default function NightWerewolvesStep({
@@ -13,10 +12,6 @@ export default function NightWerewolvesStep({
   canWolvesKillTeammates,
   canCursedWolfInfect,
   wolfVictim,
-  showWolfWhisper,
-  setShowWolfWhisper,
-  wolfLogs,
-  setWolfLogs,
   onSaveAction,
   isWolfPlayer
 }) {
@@ -40,91 +35,22 @@ export default function NightWerewolvesStep({
 
   return (
     <div className="space-y-4">
-      {/* Collapsible Secret Hand-off Accordion Toggle (Clean & unobtrusive) */}
-      <div className="p-2 sm:p-2.5 rounded-xl bg-gradient-to-r from-rose-950/60 via-[#180306] to-[#100103] border border-rose-900/60 flex items-center justify-between gap-2 shadow-sm">
-        <div className="flex items-center gap-2 min-w-0">
-          <span className="text-base shrink-0">🤫</span>
-          <div className="min-w-0">
-            <div className="text-xs font-bold text-rose-200 truncate">
-              Chuyền máy bí mật cho bầy Sói
-            </div>
-            <div className="text-[10px] text-rose-400/80 truncate">
-              {showWolfWhisper ? 'Chế độ chuyền máy đang mở' : 'Chế độ chuyền máy bí mật'}
-            </div>
-          </div>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setShowWolfWhisper(true)}
-          data-button-variant="secondary"
-          className="grimoire-button inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-3 shrink-0"
-        >
-          <span>Mở Chuyền Máy 📱</span>
-        </button>
-      </div>
-
-      {/* Secret Wolf Hand-off Box - Full-screen modal to isolate secrets */}
-      {showWolfWhisper && (
-        <WolfWhisperBox
-          players={players}
-          nightState={nightState}
-          canWolvesKillTeammates={canWolvesKillTeammates}
-          wolfLogs={wolfLogs}
-          setWolfLogs={setWolfLogs}
-          onClose={() => setShowWolfWhisper(false)}
-        />
-      )}
-
-      {/* Wolf Discussion Results Summary for Game Master */}
-      {wolfLogs.length > 0 && (
-        <div className="p-3 rounded-2xl bg-gradient-to-r from-[#180306] to-[#0d0103] border border-rose-900/80 shadow-md space-y-1.5">
-          <div className="flex items-center justify-between text-xs font-bold text-rose-300">
-            <span className="flex items-center gap-1.5 uppercase tracking-wider text-[11px] text-rose-400">
-              <span>🐺 Thảo luận từ bầy Sói ({wolfLogs.length}):</span>
-            </span>
-            <button
-              type="button"
-              onClick={() => setWolfLogs([])}
-              className="text-[10px] text-rose-500 hover:text-rose-300 underline cursor-pointer"
-            >
-              Xóa lịch sử
-            </button>
-          </div>
-          <div className="space-y-1 max-h-32 overflow-y-auto pr-1">
-            {wolfLogs.map(log => (
-              <div key={log.id} className="text-xs bg-[#240509]/80 border border-rose-950 rounded-lg p-2 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5 min-w-0">
-                  <span className="font-bold text-rose-200 shrink-0">{log.wolfName}:</span>
-                  {log.text && <span className="text-rose-100 truncate">{log.text}</span>}
-                </div>
-                {log.targetName && (
-                  <span className="text-[11px] font-bold text-rose-200 bg-rose-950 px-2 py-0.5 rounded border border-rose-800 shrink-0">
-                    🎯 Đề xuất: {log.targetName}
-                  </span>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
       <div className="space-y-4 pt-1">
         <div className="flex items-center gap-2">
-          <Skull className="w-5 h-5 text-rose-500 drop-shadow-[0_0_8px_rgba(225,29,72,0.7)]" />
-          <h4 className="font-bold text-sm text-rose-300 font-cinzel">
+          <Skull className="w-5 h-5 text-[#a65349] drop-shadow-[0_0_4px_rgba(124,53,42,0.35)]" />
+          <h4 className="font-bold text-sm text-[#c8a88c] font-cinzel">
             Mục tiêu bầy Sói cắn
           </h4>
         </div>
 
-        {/* Summary Box of Wolf Hunt - Red Rose Theme */}
-        <div className="p-3.5 rounded-2xl bg-gradient-to-r from-rose-950/80 via-[#26050a] to-[#140205] border border-rose-600/80 shadow-lg">
+        {/* Summary Box of Wolf Hunt - Muted Blood Theme */}
+        <div className="p-3.5 rounded-2xl bg-gradient-to-r from-[#2b1110] via-[#1c0c0b] to-[#120807] border border-[#75433a] shadow-[0_0_14px_rgba(106,51,43,0.2)]">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-rose-300">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#c8a88c]">
               Con mồi đêm nay ({hasTarget ? `${selectedWolfTargets.length}/${wolfCanKillDouble ? 2 : 1}` : nightState.wolfSkipped ? 'Không cắn' : `0/${wolfCanKillDouble ? 2 : 1}`}):
             </span>
             {hasTarget ? (
-              <span className="text-xs font-bold text-rose-400 flex items-center gap-1">
+              <span className="text-xs font-bold text-[#bd8d70] flex items-center gap-1">
                 🩸 Đã chọn mục tiêu cắn
               </span>
             ) : nightState.wolfSkipped ? (
@@ -139,27 +65,27 @@ export default function NightWerewolvesStep({
           </div>
 
           <div className={`grid gap-2 ${wolfCanKillDouble ? 'grid-cols-2' : 'grid-cols-1'}`}>
-            <div className="p-2.5 rounded-xl bg-black/50 border border-rose-700/60 flex items-center justify-between">
+            <div className="p-2.5 rounded-xl bg-[#100a09]/85 border border-[#704139]/80 flex items-center justify-between">
               <div>
-                <div className="text-[10px] uppercase font-bold text-rose-400">
+                <div className="text-[10px] uppercase font-bold text-[#b27f6b]">
                   {wolfCanKillDouble ? 'Mục tiêu 1' : 'Con mồi bị cắn'}
                 </div>
                 <div className="font-bold text-sm text-white">
                   {target1 && !nightState.wolfSkipped ? `${target1.name} (#${target1.id})` : nightState.wolfSkipped ? 'Bầy Sói không cắn ai' : 'Chưa chọn'}
                 </div>
               </div>
-              {target1 && !nightState.wolfSkipped && <Skull className="w-5 h-5 text-rose-500 fill-rose-500 drop-shadow-[0_0_8px_rgba(225,29,72,0.8)]" />}
+              {target1 && !nightState.wolfSkipped && <Skull className="w-5 h-5 text-[#a65349] fill-[#a65349] drop-shadow-[0_0_4px_rgba(124,53,42,0.35)]" />}
             </div>
 
             {wolfCanKillDouble && (
-              <div className="p-2.5 rounded-xl bg-black/50 border border-rose-700/60 flex items-center justify-between">
+              <div className="p-2.5 rounded-xl bg-[#100a09]/85 border border-[#704139]/80 flex items-center justify-between">
                 <div>
-                  <div className="text-[10px] uppercase font-bold text-rose-400">Mục tiêu 2 (Cuồng nộ)</div>
+                  <div className="text-[10px] uppercase font-bold text-[#b27f6b]">Mục tiêu 2 (Cuồng nộ)</div>
                   <div className="font-bold text-sm text-white">
                     {target2 && !nightState.wolfSkipped ? `${target2.name} (#${target2.id})` : 'Chưa chọn'}
                   </div>
                 </div>
-                {target2 && !nightState.wolfSkipped && <Skull className="w-5 h-5 text-rose-500 fill-rose-500 drop-shadow-[0_0_8px_rgba(225,29,72,0.8)]" />}
+                {target2 && !nightState.wolfSkipped && <Skull className="w-5 h-5 text-[#a65349] fill-[#a65349] drop-shadow-[0_0_4px_rgba(124,53,42,0.35)]" />}
               </div>
             )}
           </div>
@@ -231,19 +157,6 @@ export default function NightWerewolvesStep({
             </div>
           );
         })()}
-
-        {/* SÓI CẮN ĐỒNG LOẠI BADGE NẾU BẬT RULE */}
-        {canWolvesKillTeammates && (
-          <div className="p-2 sm:p-2.5 rounded-[3px] bg-[#2a2016] border border-[#c59b5f] text-[#e8cfa8] text-xs flex items-center justify-between gap-2 shadow-sm">
-            <div className="flex items-center gap-1.5 font-bold">
-              <span>🐺⚡</span>
-              <span>Đã bật luật: Ma Sói có thể cắn chính đồng loại</span>
-            </div>
-            <span className="text-[10px] px-2 py-0.5 rounded-[2px] bg-[#1a1410] border border-[#8a6d43] font-mono text-[#f0d6ab]">
-              Cắn tự do
-            </span>
-          </div>
-        )}
 
         {/* Seat Picker for Werewolves */}
         <PlayerSeatPicker

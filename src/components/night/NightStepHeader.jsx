@@ -132,9 +132,9 @@ export default function NightStepHeader({
                   [{currentRole.teamCode}] {currentRole.team}
                 </span>
               </div>
-              {currentRole.gmCall && (
-                <p className="text-caption sm:text-body text-[#4a392a] italic mt-1">
-                  "{currentRole.gmCall}"
+              {currentRole.shortDesc && (
+                <p className="text-caption sm:text-body text-[#4a392a] mt-1">
+                  {currentRole.shortDesc}
                 </p>
               )}
             </div>

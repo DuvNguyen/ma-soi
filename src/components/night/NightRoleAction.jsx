@@ -18,10 +18,6 @@ export default function NightRoleAction({
   canWolvesKillTeammates,
   canCursedWolfInfect,
   wolfVictim,
-  showWolfWhisper,
-  setShowWolfWhisper,
-  wolfLogs,
-  setWolfLogs,
   selectedSeerTarget,
   setSelectedSeerTarget,
   onSaveAction,
@@ -51,10 +47,6 @@ export default function NightRoleAction({
         canWolvesKillTeammates={canWolvesKillTeammates}
         canCursedWolfInfect={canCursedWolfInfect}
         wolfVictim={wolfVictim}
-        showWolfWhisper={showWolfWhisper}
-        setShowWolfWhisper={setShowWolfWhisper}
-        wolfLogs={wolfLogs}
-        setWolfLogs={setWolfLogs}
         onSaveAction={onSaveAction}
         isWolfPlayer={isWolfPlayer}
       />

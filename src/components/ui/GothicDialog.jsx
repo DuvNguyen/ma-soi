@@ -99,7 +99,7 @@ export default function GothicDialog({
         </div>
 
         {/* Action Buttons */}
-        <div className="flex items-center justify-end gap-3 pt-2">
+        <div className="flex items-stretch justify-end gap-3 pt-2">
           {type === 'confirm' && (
             <GothicButton
               variant="dark"

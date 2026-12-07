@@ -268,18 +268,27 @@ button, a, input, select, textarea, [role="button"] {
   content: '';
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 35;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at center, transparent 46%, #08060526 76%, #0806058c 100%),
-    radial-gradient(ellipse at 50% 105%, #6f231b18, transparent 58%);
-  opacity: 0.72;
-  animation: night-veil-drift 13s ease-in-out infinite alternate;
+    radial-gradient(ellipse 62% 84% at 50% 50%, transparent 38%, #08060540 74%, #050403bf 100%),
+    radial-gradient(ellipse 68% 25% at 0% 48%, #a77b4b52, transparent 100%),
+    radial-gradient(ellipse 72% 26% at 100% 62%, #782f3b45, transparent 100%);
+  background-size: 100% 100%, 150% 140%, 150% 140%;
+  background-position: center, 0% 50%, 100% 50%;
+  opacity: 0.92;
+  animation: night-veil-drift 11s ease-in-out infinite alternate;
 }
 
 @keyframes night-veil-drift {
-  from { opacity: 0.58; }
-  to { opacity: 0.82; }
+  from {
+    opacity: 0.76;
+    background-position: center, 0% 44%, 100% 58%;
+  }
+  to {
+    opacity: 0.98;
+    background-position: center, 34% 58%, 66% 44%;
+  }
 }
 
 .grimoire-masthead {
@@ -428,9 +437,31 @@ button, a, input, select, textarea, [role="button"] {
 
 .grimoire-seat[data-seat-skin='night'][aria-pressed='true'] {
   color: #fff0dc;
-  background-image: radial-gradient(ellipse at 50% 0%, #f2d8a52b, transparent 64%), linear-gradient(145deg, #581d28f5, #241015f7);
-  border-color: #e1b775;
-  box-shadow: inset 0 0 0 1px #f0d6ab66, inset 0 0 0 3px #4a1d2340, inset 0 0 18px #120609a6, 0 0 0 1px #100a07, 0 0 14px #c59b5f45;
+  background-image: radial-gradient(ellipse at 50% 0%, #f2d8a545, transparent 64%), linear-gradient(145deg, #581d28f5, #241015f7);
+  border-color: #f0cc83;
+  box-shadow: inset 0 0 0 1px #f0d6ab99, inset 0 0 0 3px #4a1d2370, inset 0 0 18px #120609a6, 0 0 0 1px #100a07, 0 0 16px #c59b5f75;
+}
+
+.grimoire-seat[data-seat-skin='night'][aria-pressed='true'] > div:nth-child(2) > div:last-child {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: 0 0 1.75rem;
+  place-items: center;
+  border: 2px solid #e8c77f;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 25%, #9d5b53 0%, #641e28 60%, #351117 100%);
+  box-shadow: 0 0 0 2px #241014, inset 0 1px 3px #fff1c45c, 0 0 12px #d0a45a9c;
+}
+
+.grimoire-seat[data-seat-skin='night'][data-seat-variant='protect'][aria-pressed='true'] > div:nth-child(2) > div:last-child {
+  background: radial-gradient(circle at 34% 25%, #8a9160 0%, #435238 60%, #1b281d 100%);
+}
+
+.grimoire-seat[data-seat-skin='night'][data-seat-variant='cupid'][aria-pressed='true'] > div:nth-child(2) > div:last-child {
+  background: radial-gradient(circle at 34% 25%, #ac5870 0%, #702641 60%, #35131f 100%);
 }
 
 .grimoire-seat[data-seat-skin='night'][data-seat-variant='protect'][aria-pressed='true'] {
@@ -495,7 +526,8 @@ button, a, input, select, textarea, [role="button"] {
 @media (prefers-reduced-motion: reduce) {
   .grimoire-app[data-phase='night']::after {
     animation: none;
-    opacity: 0.68;
+    opacity: 0.88;
+    background-position: center, 0% 50%, 100% 50%;
   }
 
   .grimoire-seat[data-seat-skin='night'] {

@@ -341,8 +341,6 @@ export default function NightPhaseView({
   // Local state helpers
   const [selectedSeerTarget, setSelectedSeerTarget] = useState(null);
   const [showAssignDropdown, setShowAssignDropdown] = useState(false);
-  const [showWolfWhisper, setShowWolfWhisper] = useState(false);
-  const [wolfLogs, setWolfLogs] = useState([]);
 
   // Gatekeeper validation
   const isSkipped = (nightState?.skippedRoles || []).includes(currentRole?.id);
@@ -1013,10 +1011,6 @@ export default function NightPhaseView({
                 canWolvesKillTeammates={canWolvesKillTeammates}
                 canCursedWolfInfect={canCursedWolfInfect}
                 wolfVictim={wolfVictim}
-                showWolfWhisper={showWolfWhisper}
-                setShowWolfWhisper={setShowWolfWhisper}
-                wolfLogs={wolfLogs}
-                setWolfLogs={setWolfLogs}
                 selectedSeerTarget={selectedSeerTarget}
                 setSelectedSeerTarget={setSelectedSeerTarget}
                 onSaveAction={onSaveAction}
