@@ -1,5 +1,5 @@
 // Service Worker for Quản Trò Ma Sói PWA
-const CACHE_NAME = 'werewolf-pwa-v6';
+const CACHE_NAME = 'werewolf-pwa-v7';
 
 const STATIC_ASSETS = [
   '/',
@@ -22,7 +22,8 @@ const STATIC_ASSETS = [
   '/wolf-icon.png',
   '/ui/btn/wax.webp',
   '/ui/btn/iron.webp',
-  '/ui/btn/blood.webp'
+  '/ui/btn/blood.webp',
+  '/ui/tabs/faction-woodcut.webp'
 ];
 
 self.addEventListener('install', (event) => {

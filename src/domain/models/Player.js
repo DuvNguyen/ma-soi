@@ -63,7 +63,7 @@ export class Player {
     this.cultGroup = data.cultGroup ?? null;
     this.isLittleBrother = Boolean(data.isLittleBrother);
     this.isPowerBurned = Boolean(data.isPowerBurned);
-    this.roleHistory = Array.isArray(data.roleHistory) ? data.roleHistory : [];
+    this.roleHistory = Array.isArray(data.roleHistory) ? [...data.roleHistory] : [];
   }
 
   /**
@@ -315,6 +315,18 @@ export class Player {
     return new Player({
       ...this.toJSON(),
       ...patch
+    });
+  }
+
+  /**
+   * Khôi phục toàn bộ trạng thái ván đấu của người chơi về mặc định, giữ nguyên id và tên
+   */
+  reset() {
+    return new Player({
+      ...DEFAULT_PLAYER_PROPS,
+      id: this.id,
+      name: this.name,
+      roleHistory: []
     });
   }
 

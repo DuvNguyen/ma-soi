@@ -452,55 +452,14 @@ export default function App() {
 
   // THỰC THI RESET GAME VỀ 0
   const executeResetGame = () => {
-    setPlayers(prev => prev.map((p) => {
-      const resetProps = {
-        currentRoleId: null,
-        roleId: null,
-        originalRoleId: null,
-        role: null,
-        isAlive: true,
-        deathReason: null,
-        deathPhase: null,
-        loverId: null,
-        elderLives: undefined,
-        isRevealedIdiot: false,
-        isSheriff: false,
-        isCursedWolf: false,
-        curseNight: null,
-        poisonedByRustySword: false,
-        rustySwordPoisonRound: null,
-        hasUsedKnightDuel: false,
-        shadowHostId: null,
-        isHypnotized: false,
-        idolId: null
-      };
-      return p instanceof Player ? p.clone(resetProps) : new Player({ ...p, ...resetProps });
-    }));
+    setPlayers(prev => prev.map((p) => (
+      p instanceof Player
+        ? p.reset()
+        : Player.fromJSON({ id: p.id, name: p.name, roleHistory: [] })
+    )));
 
-    setRoundNumber(1);
-    setIsNight(true);
-    setActiveTab('night');
-    setNightLogs([]);
-    setGameEndResult(null);
-    savedMatchIdRef.current = null;
-    setLynchedTodayPlayerId(null);
-    setIsVillageCursed(false);
-    setWolfCanKillDouble(false);
-    setPendingHunterShot(null);
-    setScapegoatBannedVoterIds([]);
-    setScapegoatBannedRound(null);
-    setScapegoatNominatedId(null);
-    setScapegoatNominatedRound(null);
-    setPreLynchSnapshot(null);
-    setCurrentNightStepIdx(0);
-    setGameDiary([]);
-    setNightState({ ...DEFAULT_NIGHT_STATE });
-
-    try {
-      localStorage.removeItem(STORAGE_KEY);
-    } catch (e) {
-      console.error(e);
-    }
+    resetRoundAndPhaseState();
+    safeRemoveStorageItem(STORAGE_KEY);
   };
 
   // RESET GAME DATA TO 0 (CHƠI LẠI TỪ ĐẦU)

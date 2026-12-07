@@ -11,6 +11,7 @@ export default function PlayerSeatPicker({
   maxSelect = 1,
   disabledIds = [],
   variant = 'default', // 'cupid' | 'protect' | 'wolf' | 'seer' | 'witch' | 'default'
+  skin = 'night',
   isWolfPlayer = () => false,
   showRole = true,
   actionLabel = 'Chọn'
@@ -35,6 +36,7 @@ export default function PlayerSeatPicker({
         selected={isSelected}
         disabled={isDisabled}
         variant={variant}
+        skin={skin}
         showRole={showRole}
         onClick={() => {
           triggerHaptic('tap');
@@ -48,7 +50,7 @@ export default function PlayerSeatPicker({
     <div className="space-y-2.5">
       {/* Search & Counter Bar */}
       <div className="flex items-center justify-between gap-2 text-xs">
-        <span className="text-[11px] text-slate-400 uppercase font-black tracking-wider flex items-center gap-1.5 shrink-0">
+        <span className="text-[11px] text-[#d0b17d] uppercase font-black tracking-wider flex items-center gap-1.5 shrink-0">
           <span>Ghế: {selectedIds.length}/{maxSelect}</span>
         </span>
 

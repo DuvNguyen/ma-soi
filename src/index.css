@@ -392,6 +392,59 @@ button, a, input, select, textarea, [role="button"] {
   outline-offset: 2px;
 }
 
+.grimoire-seat[data-seat-skin='night'] {
+  background-color: #17110d;
+  background-image: linear-gradient(145deg, #241a13ed, #100c09f2), url('/bg-night-woodcut-mobile-v1.webp');
+  background-position: center;
+  background-size: cover;
+  border-color: #705235;
+  box-shadow: inset 0 0 0 1px #120c08, inset 0 0 14px #080503a6, 0 2px 0 #080604;
+}
+
+.grimoire-seat[data-seat-skin='night']:not(:disabled):hover {
+  border-color: #c59b5f;
+  box-shadow: inset 0 0 0 1px #120c08, inset 0 0 14px #080503a6, 0 0 12px #c59b5f36;
+  transform: translateY(-1px);
+}
+
+.grimoire-seat[data-seat-skin='night'][aria-pressed='true'] {
+  background-image: linear-gradient(145deg, #5b1826f5, #281015f7);
+  border-color: #e1b775;
+  box-shadow: inset 0 0 0 1px #f0d6ab40, inset 0 0 18px #120609a6, 0 0 0 1px #100a07, 0 0 14px #c59b5f45;
+}
+
+.grimoire-seat[data-seat-skin='night'][data-seat-variant='protect'][aria-pressed='true'] {
+  background-image: linear-gradient(145deg, #1c4b40f5, #10241ff7);
+}
+
+.grimoire-seat[data-seat-skin='night'][data-seat-variant='wolf'][aria-pressed='true'] {
+  background-image: linear-gradient(145deg, #64151bf5, #280c10f7);
+}
+
+.grimoire-seat[data-seat-skin='night']:focus-visible {
+  outline-color: #e0b56f;
+}
+
+.role-faction-tab {
+  background-color: #19120e;
+  background-image: linear-gradient(180deg, #160f0bcf, #130d0be8), url('/ui/tabs/faction-woodcut.webp');
+  background-position: center;
+  background-size: cover;
+  box-shadow: inset 0 0 0 1px #0c0806a6;
+}
+
+.role-faction-tab:is(:hover, [aria-pressed='true']) {
+  background-image: linear-gradient(180deg, #44291dcc, #1d120ff2), url('/ui/tabs/faction-woodcut.webp');
+}
+
+.role-faction-tab[data-team-filter='W'][aria-pressed='true'] {
+  background-image: linear-gradient(180deg, #591b20e0, #211012f5), url('/ui/tabs/faction-woodcut.webp');
+}
+
+.role-faction-tab[data-team-filter='3'][aria-pressed='true'] {
+  background-image: linear-gradient(180deg, #49331bd9, #21170ff5), url('/ui/tabs/faction-woodcut.webp');
+}
+
 @layer components {
   .grimoire-button {
     --button-plate: url('/ui/btn/iron.webp');

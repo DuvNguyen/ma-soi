@@ -18,6 +18,7 @@ export default function PlayerSeatCard({
   variant = 'default', // 'default' | 'wolf' | 'seer' | 'cupid' | 'protect' | 'witch'
   showRole = false,
   showAvatar = false,
+  skin = 'parchment',
   subtext = null,
   badges = null,
   onClick = null,
@@ -33,9 +34,19 @@ export default function PlayerSeatCard({
   // Faction identifier for CSS token mapping
   const faction = isWolf ? 'wolf' : resolvedRole?.teamCode === '3' ? 'neutral' : 'village';
 
-  // Base card surface and border styles (Vintage Woodcut Parchment)
+  // Keep the parchment seat style outside the night target picker.
   let cardStyles = '';
-  if (!isAlive) {
+  if (skin === 'night') {
+    if (!isAlive) {
+      cardStyles = 'opacity-50 grayscale cursor-not-allowed';
+    } else if (selected) {
+      cardStyles = 'text-[#fff0dc]';
+    } else if (disabled) {
+      cardStyles = 'opacity-40 cursor-not-allowed';
+    } else {
+      cardStyles = 'text-[#ead9bc]';
+    }
+  } else if (!isAlive) {
     cardStyles = 'bg-[#cfc1a5] border-[#3a2e22]/50 text-[#57493a] grayscale opacity-60 cursor-not-allowed';
   } else if (selected) {
     if (variant === 'wolf' || isWolf) {
@@ -99,6 +110,8 @@ export default function PlayerSeatCard({
       disabled={disabled}
       onClick={onClick}
       data-faction={faction}
+      data-seat-skin={skin}
+      data-seat-variant={variant}
       aria-pressed={selected}
       aria-label={`Ghế ${p.id}, ${p.name}, ${statusLabel}`}
       className={`grimoire-seat relative p-2 sm:p-2.5 rounded-[4px] border-2 text-left transition-colors duration-100 select-none touch-manipulation active:scale-[0.98] cursor-pointer flex flex-col justify-between min-h-[72px] sm:min-h-[84px] overflow-hidden ${cardStyles} ${className}`}
@@ -110,7 +123,7 @@ export default function PlayerSeatCard({
       <div className="flex items-center justify-between w-full shrink-0 gap-1">
         <div className="flex items-center gap-1 min-w-0">
           <span className={`font-mono font-bold text-caption ${
-            !isAlive ? 'line-through text-[#57493a]' : selected ? 'text-[#efe2c9] font-black' : isWolf ? 'text-[#7c1d23]' : 'text-[#3a2e22]'
+            !isAlive ? 'line-through text-[#57493a]' : selected ? 'text-[#efe2c9] font-black' : skin === 'night' ? 'text-[#c8a876]' : isWolf ? 'text-[#7c1d23]' : 'text-[#3a2e22]'
           }`}>
             #{p.id < 10 ? `0${p.id}` : p.id}
           </span>
@@ -143,7 +156,7 @@ export default function PlayerSeatCard({
           )
         )}
         <div className={`text-body font-bold flex-1 min-w-0 ${mode === 'view' ? 'wrap-anywhere' : 'truncate'} ${
-          !isAlive ? 'line-through text-[#57493a]' : selected ? 'text-[#efe2c9]' : isWolf ? 'text-[#4a0e13]' : 'text-[#1a1410]'
+          !isAlive ? 'line-through text-[#57493a]' : selected ? 'text-[#efe2c9]' : skin === 'night' ? 'text-[#f0dfc3]' : isWolf ? 'text-[#4a0e13]' : 'text-[#1a1410]'
         }`}>
           {p.name}
         </div>
@@ -154,7 +167,7 @@ export default function PlayerSeatCard({
         {subtext !== null ? (
           <div className="truncate">{subtext}</div>
         ) : showRole ? (
-          <span className={`truncate block font-medium ${!isAlive ? 'text-[#57493a]' : selected ? 'text-[#d9c5a0]' : 'text-[#4a392a]'}`}>
+          <span className={`truncate block font-medium ${!isAlive ? 'text-[#57493a]' : selected ? 'text-[#d9c5a0]' : skin === 'night' ? 'text-[#b8a48a]' : 'text-[#4a392a]'}`}>
             {resolvedRole?.name || (!isAlive ? 'Tử trận' : disabled ? 'Bị cấm' : 'Chưa lộ vai')}
           </span>
         ) : !isAlive ? (

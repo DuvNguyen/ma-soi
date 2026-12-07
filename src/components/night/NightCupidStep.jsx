@@ -93,17 +93,6 @@ export default function NightCupidStep({
         isWolfPlayer={isWolfPlayer}
       />
 
-      {chosen.length > 0 && (
-        <div className="flex justify-end pt-1">
-          <button
-            type="button"
-            onClick={() => onSaveAction('cupid', [])}
-            className="text-xs text-slate-400 hover:text-pink-300 flex items-center gap-1 font-medium cursor-pointer transition-colors"
-          >
-            ✕ Xóa chọn lại
-          </button>
-        </div>
-      )}
     </div>
   );
 }

@@ -151,22 +151,25 @@ export default function RoleLibraryModal({ isOpen, onClose }) {
             {/* Faction Filter Pills */}
             <div className="flex items-center gap-1.5 w-full sm:w-auto overflow-x-auto pb-0.5 scrollbar-none shrink-0">
               {[
-                { id: 'ALL', label: `Tất Cả (${teamCounts.ALL})` },
-                { id: 'V', label: `Phe Dân (${teamCounts.V})`, color: 'text-blue-300' },
-                { id: 'W', label: `Phe Sói (${teamCounts.W})`, color: 'text-rose-300' },
-                { id: '3', label: `Phe Thứ 3 (${teamCounts['3']})`, color: 'text-amber-300' },
-                { id: '?', label: `Tùy Biến (${teamCounts['?']})`, color: 'text-emerald-300' }
+                { id: 'ALL', label: `Tất Cả (${teamCounts.ALL})`, icon: BookOpen, tone: 'text-[#e8d5b5]' },
+                { id: 'V', label: `Phe Dân (${teamCounts.V})`, icon: Shield, tone: 'text-[#c9b98f]' },
+                { id: 'W', label: `Phe Sói (${teamCounts.W})`, icon: Skull, tone: 'text-[#e2a0a0]' },
+                { id: '3', label: `Phe Thứ 3 (${teamCounts['3']})`, icon: Sparkles, tone: 'text-[#d9b66e]' },
+                { id: '?', label: `Tùy Biến (${teamCounts['?']})`, icon: Eye, tone: 'text-[#c3ad8c]' }
               ].map(f => {
                 const isSelected = selectedTeam === f.id;
+                const FilterIcon = f.icon;
                 return (
                   <button
                     key={f.id}
                     type="button"
                     onClick={() => setSelectedTeam(f.id)}
                     aria-pressed={selectedTeam === f.id}
-                    className="grimoire-choice inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-2.5 whitespace-nowrap"
+                    data-team-filter={f.id}
+                    className="role-faction-tab grimoire-choice inline-flex items-center justify-center gap-1.5 text-caption font-semibold px-2.5 whitespace-nowrap"
                   >
-                    {f.label}
+                    <FilterIcon className={`w-3.5 h-3.5 shrink-0 ${f.tone}`} aria-hidden="true" />
+                    <span>{f.label}</span>
                   </button>
                 );
               })}

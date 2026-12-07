@@ -1906,6 +1906,60 @@ console.log('🧪 Starting Phase 1 Domain Model & Strategy Tests...\n');
       console.log('✅ Test 79: Multi-round complex cascade stress test passed.');
     }
 
-    console.log('\n🎉 ALL 79 DOMAIN ENGINE TESTS PASSED PERFECTLY!\n');
+    // 80. Player.reset() clears roleHistory and all per-match flags while preserving seat id & name
+    {
+      const dirtyPlayer = new Player({
+        id: 9,
+        name: 'Hà Minh',
+        currentRoleId: 'soi-thuong',
+        originalRoleId: 'dan-lang',
+        isAlive: false,
+        deathReason: 'Treo cổ',
+        deathPhase: 'Ngày 1',
+        loverId: 12,
+        elderLives: 1,
+        isRevealedIdiot: true,
+        isSheriff: true,
+        isCursedWolf: true,
+        curseNight: 1,
+        poisonedByRustySword: true,
+        rustySwordPoisonRound: 2,
+        hasUsedKnightDuel: true,
+        shadowHostId: 3,
+        inheritedFromHostId: 4,
+        isHypnotized: true,
+        idolId: 5,
+        isAsleepByApothecary: true,
+        avengerFaction: 'W',
+        wolfdogFaction: 'W',
+        cultGroup: 'A',
+        isLittleBrother: true,
+        isPowerBurned: true,
+        roleHistory: [
+          { phase: 'Đêm 1', type: 'CURSED_WOLF_INFECT', title: 'Bị Sói Quỷ Nguyền Rủa' },
+          { phase: 'Ngày 1', type: 'GM_REVIVE', title: 'Quản Trò Hồi Sinh' }
+        ]
+      });
+
+      const resetPlayer = dirtyPlayer.reset();
+      assert.strictEqual(resetPlayer.id, 9);
+      assert.strictEqual(resetPlayer.name, 'Hà Minh');
+      assert.strictEqual(resetPlayer.currentRoleId, null);
+      assert.strictEqual(resetPlayer.roleId, null);
+      assert.strictEqual(resetPlayer.originalRoleId, null);
+      assert.strictEqual(resetPlayer.isAlive, true);
+      assert.strictEqual(resetPlayer.isCursedWolf, false);
+      assert.strictEqual(resetPlayer.isPowerBurned, false);
+      assert.strictEqual(resetPlayer.isAsleepByApothecary, false);
+      assert.strictEqual(resetPlayer.avengerFaction, null);
+      assert.strictEqual(resetPlayer.wolfdogFaction, null);
+      assert.strictEqual(resetPlayer.cultGroup, null);
+      assert.strictEqual(resetPlayer.isLittleBrother, false);
+      assert.strictEqual(resetPlayer.inheritedFromHostId, null);
+      assert.deepStrictEqual(resetPlayer.roleHistory, [], 'Player.reset() must clear roleHistory');
+      console.log('✅ Test 80: Player.reset() clears roleHistory & all per-match state passed.');
+    }
+
+    console.log('\n🎉 ALL 80 DOMAIN ENGINE TESTS PASSED PERFECTLY!\n');
   });
 }

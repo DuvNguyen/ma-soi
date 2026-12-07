@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Skull } from 'lucide-react';
 import DeckInventoryRadar from './DeckInventoryRadar';
 import NightStepHeader from './night/NightStepHeader';
 import NightRoleAction from './night/NightRoleAction';
@@ -1047,10 +1047,14 @@ export default function NightPhaseView({
                       }
                     });
                   }}
-                  className="text-xs font-bold text-amber-400/90 hover:text-amber-300 flex items-center gap-1 cursor-pointer transition-colors px-2 py-1 rounded-lg bg-amber-950/40 border border-amber-800/50"
+                  data-button-variant="blood"
+                  aria-label="Bỏ qua bước này; Quản trò ghi đè"
+                  className="grimoire-button inline-flex items-center gap-1.5 px-2.5 sm:px-3 text-caption font-bold text-[#ffdeda]"
                 >
-                  <span>Bỏ qua bước này (Quản trò ghi đè)</span>
-                  <ArrowRight className="w-3 h-3" />
+                  <Skull className="w-3.5 h-3.5 text-[#f0b9bd]" aria-hidden="true" />
+                  <span>Bỏ qua bước này</span>
+                  <span className="rounded-sm border border-[#c37b68]/60 bg-[#250b0d]/70 px-1 py-0.5 text-[9px] uppercase tracking-wider text-[#e3aaa0]">GM</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               </div>
             )}
