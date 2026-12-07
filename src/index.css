@@ -242,7 +242,7 @@ button, a, input, select, textarea, [role="button"] {
 }
 
 .grimoire-app {
-  --phase-art: url('/bg-night-wolf-woodcut-mobile-v2.webp');
+  --phase-art: url('/bg-night-woodcut-mobile-v1.webp');
   --phase-wash: linear-gradient(180deg, #10192718 20%, #12152152 58%, #100c09b3);
   --chapter-line: #9f5945;
   isolation: isolate;
@@ -778,7 +778,7 @@ button, a, input, select, textarea, [role="button"] {
 
 @media (min-width: 48rem) {
   .grimoire-app {
-    --phase-art: url('/bg-night-wolf-woodcut-v2.webp');
+    --phase-art: url('/bg-night-woodcut-v1.webp');
   }
 
   .grimoire-app[data-phase='day'] {
